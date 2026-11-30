@@ -26,9 +26,17 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Latest product release: Tlamatini 1.97.0
+### Latest product release: Tlamatini 1.99.0
 
-English and Spanish present the same released version. Keep up to **32 documents**
+English and Spanish present the same released version. **Voice Mode** (Talk, between
+Mic and Send, or Ctrl+Alt+V) holds a hands-free spoken conversation: the browser
+sends sound only while you speak, Tlamatini decides when you have finished, and
+your words go through the ordinary chat. It uses the microphone of the device
+showing the page, so it needs `localhost` or HTTPS. The local Remote-Controller
+page begins with the xaiht.org phone setup, and the companion **Tlachihuani 1.2.0**
+keeps a computer key while its Google account waits for approval.
+
+Carried from 1.97.0: keep up to **32 documents**
 in the Canvas, with independent edits, undo history, Markdown views and PDF reading
 positions. Choose which documents become chat context; opening a tab alone never
 shares it. Context badges identify accepted snapshots, and an older snapshot stays
@@ -39,9 +47,10 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-1.97.0.md) for scope and validation.
+See [the website release notes](docs/tlamatini-1.99.0.md) and the
+[1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish download controls use their respective **v1.97.0**
+The English and Spanish download controls use their respective **v1.99.0**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
@@ -78,7 +87,7 @@ The header selects both the website language and the application edition:
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **1.97.0**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **1.99.0**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.

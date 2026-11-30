@@ -18,7 +18,7 @@ Website root: `C:\Development\XAIHT\web-app`
 
 | Claim | Evidence | Qualification |
 | --- | --- | --- |
-| Latest released version is `1.97.0` | Existing product release documentation and manifests | No version bump in this review |
+| Latest released version is `1.99.0` | Existing product release documentation and manifests | Bumped on 30 November 2026; catalog unchanged |
 | 87 workflow agents | Current `collect_facts()` inventory | Separate from tools and skills |
 | 111 built-in Multi-Turn tools | 68 wrapped + 21 core + 12 ACPX/Skill + 10 MCP supervisors | External MCP tools are additional |
 | 29 skills | Current package inventory | Playbooks, not workflow agents |
@@ -44,7 +44,7 @@ Source: `complete_project_docs.py::collect_facts()`, 23 November 2026. Counts in
 
 | Metric | Current value |
 | --- | ---: |
-| Release | 1.97.0 |
+| Release | 1.99.0 |
 | Tracked files | 1,920 |
 | Effective authored lines | 385,010 |
 | Physical text lines | 634,736 |
@@ -116,6 +116,6 @@ These are contextual evidence, not measured Tlamatini outcomes.
 
 ## Canvas and hosted remote claims
 
-Product documentation reconciled on **23 November 2026** from the English and Spanish development sources and the matching Tlachihuani/website evidence. **Tlamatini 1.97.0 remains the latest released version.** The documentation refresh does not change runtime code or version metadata. The existing website design is unchanged.
+Product documentation reconciled on **23 November 2026** from the English and Spanish development sources and the matching Tlachihuani/website evidence. **Tlamatini 1.99.0 is the latest released version** (30 November 2026; the catalog is unchanged). The documentation refresh does not change runtime code or version metadata. The existing website design is unchanged.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).

@@ -6,8 +6,8 @@ import { developerInstallation, installationSteps } from '@/i18n/installation';
 import { translations } from '@/i18n/translations';
 
 describe('language selects the application edition', () => {
-  it('advertises 1.97.0 as the one latest release for both editions', () => {
-    expect(LATEST_RELEASE).toBe('1.97.0');
+  it('advertises 1.99.0 as the one latest release for both editions', () => {
+    expect(LATEST_RELEASE).toBe('1.99.0');
     expect(editions.en.version).toBe(LATEST_RELEASE);
     expect(editions.es.version).toBe(LATEST_RELEASE);
   });

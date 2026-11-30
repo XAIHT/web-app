@@ -25,7 +25,7 @@ const en = {
   edition: {
     selector: 'Website language and application edition',
     title: 'Tlamatini. In your language.',
-    description: `Tlamatini ${editions.en.version} is the latest release. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
+    description: `Tlamatini ${editions.en.version} is the latest release. Talk with her hands-free in Voice Mode, keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
     download: 'Download Windows · EN',
     source: 'Source ZIP · EN',
     guide: 'English guide',
@@ -712,7 +712,7 @@ const es: Translations = {
   edition: {
     selector: 'Idioma del sitio y edición de la aplicación',
     title: 'Tlamatini. Ahora también en español.',
-    description: `Tlamatini ${editions.es.version} es la última versión publicada. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
+    description: `Tlamatini ${editions.es.version} es la última versión publicada. Conversa con ella sin usar las manos en el Modo de voz, mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
     download: 'Descargar Windows · ES',
     source: 'Código ZIP · ES',
     guide: 'Guía en español',
