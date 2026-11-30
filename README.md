@@ -46,6 +46,19 @@ Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
 
+### Approved Google users and remote access
+
+Tlamatini-RC now has a database-backed approval list for a small group (20 approved
+members by default). Administrators approve email invitations or sign-in requests
+and suspend access from **Manage remote access**. Each member connects only their
+own computers; XT still requires explicit approval of each local Tlamatini account.
+Suspension invalidates existing computer keys, including after reapproval.
+English and Spanish share the same setup and ownership rules.
+
+See [approved-user setup, administration and rollout](docs/rc-approved-users.md).
+The source changes require matching website/native updates; local checks do not
+claim a production deployment or Google sign-in from a physical phone.
+
 ### Phone prompts with Tlamatini-RC
 
 The signed-in Tlamatini-RC page now includes an account-scoped prompt and answer
@@ -425,7 +438,9 @@ The root router (`api/router.ts`) composes:
 | `auth` (`auth-router.ts`) | `me`, `logout` | Current session user; clears the session cookie. |
 | `notes` (`notes-router.ts`) | `list`, `create`, `read`, `update`, `delete`, `graph` | Per-user note CRUD + a wiki-link graph projection (carried from the project's note-app lineage; backed by the `notes` table). |
 
-`middleware.ts` defines the public vs. authenticated procedures; `context.ts` builds the per-request context (DB handle + session user) from the cookie.
+The `rc` router owns computer connections and diagnostics; `rcCommands` owns remote prompts/results; `rcAccess` provides membership status, requests, administrator approval and suspension.
+
+`middleware.ts` defines public, authenticated, administrator and approved-RC procedures, with same-origin enforcement on RC mutations; `context.ts` builds the per-request context (DB handle + session user) from the cookie.
 
 ### 5.3. The auth flow (Google OAuth)
 
@@ -435,18 +450,18 @@ Browser ─► GET /api/oauth/start
            Google consent screen
               │  redirect back with ?code&state ▼
         GET /api/oauth/callback
-              │  verify state · exchange code → tokens (api/kimi/auth.ts)
-              │  fetch profile sub/name/email/picture (platform.ts)
+              │  verify state · exchange code + PKCE verifier → tokens (api/kimi/auth.ts)
+              │  validate signed Google ID token: issuer/audience/nonce/expiry/verified email
               │  upsert users row by unionId (queries/users.ts)
               │  sign HS256 JWT (session.ts) · set `kimi_sid` cookie (7 days)
-              ▼  redirect to /
+              ▼  redirect to /tlamatini-rc (membership approval required)
 ```
 
 Hardening baked in: `PUBLIC_BASE_URL` is required in production (blocks Host-header injection on the redirect URI), the session cookie is capped at **7 days**, and the OAuth `state` is held in an httpOnly cookie for CSRF protection. The account whose Google `sub` equals `OWNER_GOOGLE_SUB` is auto-promoted to `role=admin`.
 
 ### 5.4. Database schema
 
-Two MySQL tables in `db/schema.ts`:
+MySQL tables in `db/schema.ts` include the original `users` and `notes`, the remote connection tables `rc_computers`, `rc_messages`, `rc_commands`, and the access-policy tables `rc_access_members`, `rc_computer_access`, `rc_access_policy`. See [membership administration](docs/rc-approved-users.md) for the access lifecycle.
 
 | Table | Columns |
 |---|---|
@@ -468,7 +483,8 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `GOOGLE_CLIENT_ID` | ✅* | Google OAuth Web client ID. |
 | `GOOGLE_CLIENT_SECRET` | ✅* | Google OAuth Web client secret. |
 | `PUBLIC_BASE_URL` | ✅* | Public origin used to build the OAuth `redirect_uri`. Must **exactly** match the registered URI (`http://localhost:3000` in dev, `https://xaiht.org` in prod). |
-| `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on first sign-in. |
+| `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on sign-in. |
+| `RC_MAX_MEMBERS` | — | Approved RC membership capacity; default `20`, valid range `1..100`. |
 
 <sub>* Required to exercise sign-in. The landing pages render without auth.</sub>
 

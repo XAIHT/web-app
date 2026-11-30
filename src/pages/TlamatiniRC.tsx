@@ -9,6 +9,8 @@ import Navigation from '@/components/Navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { useT, useLanguage } from '@/i18n/context';
 import RemoteChat from '@/components/RemoteChat';
+import RcAccessGate from '@/components/RcAccessGate';
+import RcSetupGuide from '@/components/RcSetupGuide';
 import { trpc } from '@/lib/trpc';
 import {
   RC_LEVELS, RC_LIMITS, RC_TARGETS, RC_TTL_MINUTES, RC_TYPES, buildRcPayload,
@@ -25,6 +27,13 @@ function time(value: Date | string | null | undefined): string {
 }
 
 export default function TlamatiniRC() {
+  const { isAuthenticated, isLoading } = useAuth({ redirectOnUnauthenticated: true });
+  return <div className="min-h-screen bg-[#0a0a0a]"><Navigation />
+    {!isLoading && isAuthenticated && <RcAccessGate><RcWorkspace /></RcAccessGate>}
+  </div>;
+}
+
+function RcWorkspace() {
   const { user, isAuthenticated, isLoading } = useAuth({ redirectOnUnauthenticated: true });
   const t = useT();
   const { lang } = useLanguage();
@@ -90,11 +99,11 @@ export default function TlamatiniRC() {
     return <div className="min-h-screen" style={{ background: '#0a0a0a' }}><Navigation /></div>;
   }
 
-  const canSend = chosen !== null && message.trim().length > 0 && !send.isPending;
+  const canSend = chosen !== null && !chosen.accessRevoked && message.trim().length > 0 && !send.isPending;
 
   return (
     <div className="min-h-screen" style={{ background: '#0a0a0a', color: '#f0f0f0' }}>
-      <Navigation />
+
       <main className="mx-auto max-w-6xl px-6 pb-16 pt-28" data-testid="rc-page">
         <span className="font-mono text-xs uppercase tracking-[0.15em]" style={{ color: '#c9a96e' }}>Tlamatini-RC</span>
         <h1 className="mb-3 mt-2 text-3xl font-bold">{r.title}</h1>
@@ -102,6 +111,7 @@ export default function TlamatiniRC() {
           ? 'Envía instrucciones a Tlamatini en tu computadora y recibe sus respuestas aquí. Elige una cuenta autorizada y conserva el control de las acciones que requieren tu permiso.'
           : 'Send prompts to Tlamatini on your computer and receive her answers here. Choose an approved account and stay in control of actions that need your permission.'}</p>
 
+        <RcSetupGuide />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <section className="flex flex-col gap-6">
             <div className={card} data-testid="rc-computers">
@@ -123,6 +133,9 @@ export default function TlamatiniRC() {
                           {c.online ? r.online : c.everConnected ? r.offline : r.neverConnected}
                         </span>
                       </div>
+                      {c.accessRevoked && <p className="mt-2 text-sm text-[#f6a59c]" data-testid="rc-key-revoked">{lang === 'es' ? 'Clave revocada. Elimina esta conexión y agrégala de nuevo para obtener una clave nueva.' : 'Key revoked. Remove this connection and add it again for a new key.'}</p>}
+                      <button type="button" className="mt-2 text-sm text-[#c9a96e] underline" disabled={chatPending}
+                        onClick={() => setComputerId(c.id)}>{lang === 'es' ? 'Elegir computadora' : 'Select computer'}</button>
                       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs text-[#888]">
                         <dt>{r.lastSeen}</dt><dd>{seenAgo === null ? r.never : `${time(c.lastSeenAt)} (${seenAgo}${r.secondsAgo})`}</dd>
                         {c.hostName && <><dt>{r.host}</dt><dd>{c.hostName}</dd></>}
@@ -150,7 +163,7 @@ export default function TlamatiniRC() {
                   disabled={chatPending}
                   placeholder={r.addPlaceholder} onChange={(event) => setNewName(event.target.value)} />
                 <button type="submit" className="xaiht-btn xaiht-btn-outline self-start" style={{ fontSize: '1rem' }}
-                  disabled={!newName.trim() || add.isPending || chatPending}>{r.addButton}</button>
+                  disabled={!newName.trim() || add.isPending || chatPending || newKey !== null}>{r.addButton}</button>
               </form>
               {newKey && (
                 <div className="mt-4 rounded-md border border-[#c9a96e] p-3" data-testid="rc-new-key">
@@ -159,7 +172,7 @@ export default function TlamatiniRC() {
                   <p className="mt-2 text-sm text-[#aaa]">{r.keyWarning}</p>
                   <div className="mt-3 flex gap-3">
                     <button type="button" className="xaiht-btn xaiht-btn-filled" style={{ fontSize: '0.95rem', padding: '0.5rem 1rem' }}
-                      onClick={async () => { await navigator.clipboard.writeText(newKey); setCopied(true); }}>{copied ? r.copied : r.copy}</button>
+                      onClick={async () => { try { await navigator.clipboard.writeText(newKey); setCopied(true); } catch { setNotice(lang === 'es' ? 'No se pudo copiar automáticamente. Selecciona y copia la clave de arriba.' : 'Automatic copying failed. Select and copy the key above.'); } }}>{copied ? r.copied : r.copy}</button>
                     <button type="button" className="xaiht-btn xaiht-btn-outline" style={{ fontSize: '0.95rem', padding: '0.5rem 1rem' }}
                       onClick={() => setNewKey(null)}>{r.done}</button>
                   </div>
@@ -169,7 +182,7 @@ export default function TlamatiniRC() {
           </section>
 
           <div className="min-w-0 space-y-6">
-          {chosen && <RemoteChat key={chosen.id} computer={chosen} computers={list} onComputerChange={setComputerId} onPendingChange={setChatPending} />}
+          {chosen && !chosen.accessRevoked && <RemoteChat key={chosen.id} computer={chosen} computers={list} onComputerChange={setComputerId} onPendingChange={setChatPending} />}
           <details className={card}>
             <summary className="cursor-pointer font-semibold">{lang === 'es' ? 'Diagnóstico de conexión: mensajes de prueba' : 'Connection diagnostics: test messages'}</summary>
           <section className="mt-5">

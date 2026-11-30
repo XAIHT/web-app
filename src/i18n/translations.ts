@@ -390,7 +390,7 @@ const en = {
   },
 
   rc: {
-    title: 'Send a message to your computer',
+    title: 'Control Tlamatini remotely',
     intro: 'Tlachihuani on your computer asks xaiht.org for new messages over HTTPS, from any network. While it asks, your computer shows as online here, and every message you send is written to Tlachihuani.log (Tlachihuani → Services → See log).',
     computersTitle: 'Your computers',
     noComputers: 'No computer is connected yet. Add one below, then paste its key in Tlachihuani.',
@@ -1078,7 +1078,7 @@ const es: Translations = {
   },
 
   rc: {
-    title: 'Envía un mensaje a tu computadora',
+    title: 'Controla Tlamatini a distancia',
     intro: 'Tlachihuani en tu computadora le pregunta a xaiht.org por mensajes nuevos mediante HTTPS, desde cualquier red. Mientras pregunta, tu computadora aparece aquí como en línea, y cada mensaje que envíes se escribe en Tlachihuani.log (Tlachihuani → Services → See log).',
     computersTitle: 'Tus computadoras',
     noComputers: 'Todavía no hay ninguna computadora conectada. Agrega una abajo y pega su llave en Tlachihuani.',

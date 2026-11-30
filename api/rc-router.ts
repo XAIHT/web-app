@@ -9,10 +9,11 @@ import { TRPCError } from "@trpc/server";
 import {
   RC_LEVELS, RC_LIMITS, RC_TARGETS, RC_TTL_MINUTES, RC_TYPES, buildRcPayload,
 } from "@contracts/rc";
-import { createRouter, authedQuery } from "./middleware";
+import { createRouter, rcQuery, rcMutation } from "./middleware";
+import { getRcAccessStore } from "./rc/access-store";
 import { isPolling, notifyComputer } from "./rc/hub";
 import { newComputerKey } from "./rc/keys";
-import { getRcStore, type RcComputer, type RcMessage } from "./rc/store";
+import { getRcStore, RcComputerLimitError, type RcComputer, type RcMessage } from "./rc/store";
 
 function describeComputer(computer: RcComputer, now = Date.now()) {
   const asking = isPolling(computer.id);
@@ -55,13 +56,15 @@ function describeMessage(message: RcMessage, names: Map<number, string>, now = n
 }
 
 export const rcRouter = createRouter({
-  computers: authedQuery.query(async ({ ctx }) => {
+  computers: rcQuery.query(async ({ ctx }) => {
     const rows = await getRcStore().listComputers(ctx.user.id);
     const now = Date.now();
-    return rows.map((row) => describeComputer(row, now));
+    return Promise.all(rows.map(async row => ({ ...describeComputer(row, now),
+      accessRevoked: await getRcAccessStore().computerRevision(row.id) !== ctx.rcAccess.revision,
+    })));
   }),
 
-  addComputer: authedQuery
+  addComputer: rcMutation
     .input(z.object({ name: z.string().trim().min(1).max(RC_LIMITS.computerName) }))
     .mutation(async ({ ctx, input }) => {
       const store = getRcStore();
@@ -70,12 +73,18 @@ export const rcRouter = createRouter({
         throw new TRPCError({ code: "BAD_REQUEST", message: `You can connect up to ${RC_LIMITS.computersPerUser} computers.` });
       }
       const { key, hash, hint } = newComputerKey();
-      const computer = await store.createComputer(ctx.user.id, input.name, hash, hint);
+      let computer: RcComputer;
+      try { computer = await store.createComputer(ctx.user.id, input.name, hash, hint); }
+      catch (error) {
+        if (error instanceof RcComputerLimitError) throw new TRPCError({ code: "BAD_REQUEST", message: error.message });
+        throw error;
+      }
+      await getRcAccessStore().stampComputer(computer.id, ctx.rcAccess.revision);
       // The key is returned once and never stored; only its SHA-256 is kept.
       return { computer: describeComputer(computer), key };
     }),
 
-  removeComputer: authedQuery
+  removeComputer: rcMutation
     .input(z.object({ id: z.number().int().positive() }))
     .mutation(async ({ ctx, input }) => {
       const removed = await getRcStore().removeComputer(ctx.user.id, input.id);
@@ -84,7 +93,7 @@ export const rcRouter = createRouter({
       return { removed: true };
     }),
 
-  send: authedQuery
+  send: rcMutation
     .input(z.object({
       computerId: z.number().int().positive(),
       target: z.enum(RC_TARGETS),
@@ -98,6 +107,8 @@ export const rcRouter = createRouter({
       const store = getRcStore();
       const computer = await store.getComputer(ctx.user.id, input.computerId);
       if (!computer) throw new TRPCError({ code: "NOT_FOUND", message: "That computer is not connected to your account." });
+      if (await getRcAccessStore().computerRevision(computer.id) !== ctx.rcAccess.revision)
+        throw new TRPCError({ code: "FORBIDDEN", message: "This computer's authorization was revoked. Remove it and add it again to issue a new key." });
       const sentAt = new Date();
       if (await store.countQueued(computer.id, sentAt) >= RC_LIMITS.queuedPerComputer) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Too many messages are waiting for this computer. Wait until it is online." });
@@ -114,7 +125,7 @@ export const rcRouter = createRouter({
       return describeMessage(created, new Map([[computer.id, computer.name]]));
     }),
 
-  messages: authedQuery.query(async ({ ctx }) => {
+  messages: rcQuery.query(async ({ ctx }) => {
     const store = getRcStore();
     const [rows, computers] = await Promise.all([store.listMessages(ctx.user.id, 25), store.listComputers(ctx.user.id)]);
     const names = new Map(computers.map((c) => [c.id, c.name]));

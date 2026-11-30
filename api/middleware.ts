@@ -2,6 +2,8 @@ import { ErrorMessages } from "@contracts/constants";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
+import { env } from "./lib/env";
+import { accessForUser } from "./rc/access-store";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
@@ -40,3 +42,20 @@ function requireRole(role: string) {
 
 export const authedQuery = t.procedure.use(requireAuth);
 export const adminQuery = authedQuery.use(requireRole("admin"));
+
+export const requireSameOrigin = t.middleware(async ({ ctx, next }) => {
+  const expected = new URL(env.publicBaseUrl || ctx.req.url).origin;
+  if (ctx.req.method !== "POST" || ctx.req.headers.get("origin") !== expected || ctx.req.headers.get("sec-fetch-site") === "cross-site")
+    throw new TRPCError({ code: "FORBIDDEN", message: "Use this website's signed-in page for this action." });
+  return next();
+});
+
+export const rcQuery = authedQuery.use(async ({ ctx, next }) => {
+  ctx.resHeaders.set("Cache-Control", "no-store");
+  const access = await accessForUser(ctx.user);
+  if (access.status !== "approved") throw new TRPCError({ code: "FORBIDDEN", message: access.status === "revoked"
+    ? "Remote access has been revoked. Contact the administrator."
+    : "Administrator approval is required for Tlamatini-RC." });
+  return next({ ctx: { ...ctx, rcAccess: access } });
+});
+export const rcMutation = rcQuery.use(requireSameOrigin);

@@ -25,4 +25,5 @@ export type GoogleUserProfile = {
   email?: string;
   email_verified?: boolean;
   locale?: string;
+  hd?: string;
 };

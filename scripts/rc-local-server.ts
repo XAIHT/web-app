@@ -24,6 +24,9 @@ import { rcCommandRouter } from "../api/rc-command-router";
 import { createMemoryRcCommandStore } from "../api/rc/memory-command-store";
 import { setRcCommandStore } from "../api/rc/command-store";
 import { env } from "../api/lib/env";
+import { rcAccessRouter } from "../api/rc-access-router";
+import { setRcAccessStore } from "../api/rc/access-store";
+import { createMemoryRcAccessStore } from "../api/rc/memory-access-store";
 
 const port = Number.parseInt(process.argv[2] ?? "8095", 10);
 if (!Number.isInteger(port) || [8000, 8052, 12064, 3000].includes(port)) {
@@ -44,6 +47,7 @@ const testUser: User = {
 };
 setRcStore(createMemoryRcStore());
 setRcCommandStore(createMemoryRcCommandStore());
+setRcAccessStore(createMemoryRcAccessStore([testUser], [testUser.id]));
 // Isolated local harness only: production keeps its configured public origin.
 env.publicBaseUrl = `http://127.0.0.1:${port}`;
 
@@ -52,6 +56,7 @@ const router = createRouter({
   auth: authRouter,
   rc: rcRouter,
   rcCommands: rcCommandRouter,
+  rcAccess: rcAccessRouter,
 });
 
 const app = new Hono();

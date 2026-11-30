@@ -3,6 +3,7 @@
 // A memory copy of the database store, for vitest and the local check harness
 // only. Production code never imports this file.
 import type { RcComputer, RcMessage, RcStore } from "./store";
+import { RcComputerLimitError } from "./store";
 import { RC_LIMITS } from "@contracts/rc";
 
 export function createMemoryRcStore(): RcStore {
@@ -12,6 +13,7 @@ export function createMemoryRcStore(): RcStore {
   let nextMessage = 1;
   return {
     async createComputer(userId, name, tokenHash, tokenHint) {
+      if (computers.filter(computer => computer.userId === userId).length >= RC_LIMITS.computersPerUser) throw new RcComputerLimitError();
       const row: RcComputer = {
         id: nextComputer++, userId, name, tokenHash, tokenHint, hostName: null, clientVersion: null,
         lastIp: null, lastSeenAt: null, createdAt: new Date(),

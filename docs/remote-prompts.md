@@ -1,5 +1,10 @@
 # Phone prompts through Tlachihuani
 
+For the current administrator-approved Google membership and per-person setup,
+start with [Approved Google users and their computers](rc-approved-users.md).
+The dated acceptance below describes the earlier deployed bridge; it does not
+claim deployment of the new membership policy.
+
 The signed-in `/tlamatini-rc` page sends prompts to a running Tlamatini account
 and retrieves its answers through XT's existing outgoing website connection.
 English and Spanish accounts remain distinct. Selecting a computer does not grant

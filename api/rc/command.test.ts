@@ -11,6 +11,8 @@ import { createMemoryRcStore } from "./memory-store";
 import { createMemoryRcCommandStore } from "./memory-command-store";
 import { setRcStore } from "./store";
 import { setRcCommandStore, type RcCommandStore } from "./command-store";
+import { setRcAccessStore } from "./access-store";
+import { createMemoryRcAccessStore } from "./memory-access-store";
 
 const bindingId = "b".repeat(32);
 const origin = env.publicBaseUrl ? new URL(env.publicBaseUrl).origin : "http://localhost";
@@ -32,8 +34,9 @@ function input(computerId: number, requestId = "1".repeat(32)): Extract<RcComman
   } };
 }
 let commands: RcCommandStore;
-beforeEach(() => { setRcStore(createMemoryRcStore()); commands = createMemoryRcCommandStore(); setRcCommandStore(commands); });
-afterEach(() => { setRcCommandStore(null); setRcStore(null); });
+beforeEach(() => { setRcStore(createMemoryRcStore()); commands = createMemoryRcCommandStore(); setRcCommandStore(commands);
+  setRcAccessStore(createMemoryRcAccessStore([user(1), user(2)], [1, 2])); });
+afterEach(() => { setRcCommandStore(null); setRcStore(null); setRcAccessStore(null); });
 async function computer(id = 1) { return oldCaller(id).addComputer({ name: `QA computer ${id}` }); }
 function headers(key: string, capable = true) {
   return { authorization: `Bearer ${key}`, ...(capable ? { "x-tlachihuani-command-protocol": "1" } : {}) };

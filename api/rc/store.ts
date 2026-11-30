@@ -1,10 +1,13 @@
 // Tlamatini-RC — Angela López Mendoza · XAIHT
 import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
 import { getDb } from "../queries/connection";
-import { rcComputers, rcMessages, type RcComputer, type RcMessage } from "../../db/schema";
+import { rcComputers, rcMessages, users, type RcComputer, type RcMessage } from "../../db/schema";
 import { RC_LIMITS } from "@contracts/rc";
 
 export type { RcComputer, RcMessage };
+export class RcComputerLimitError extends Error {
+  constructor() { super(`You can connect up to ${RC_LIMITS.computersPerUser} computers.`); }
+}
 
 export type ComputerSeen = { ip: string | null; version: string | null; hostName: string | null };
 
@@ -80,9 +83,14 @@ export function createMysqlRcStore(): RcStore {
   return {
     async createComputer(userId, name, tokenHash, tokenHint) {
       const d = await db();
-      const [created] = await d.insert(rcComputers).values({ userId, name, tokenHash, tokenHint }).$returningId();
-      const [row] = await d.select().from(rcComputers).where(eq(rcComputers.id, created.id)).limit(1);
-      return row;
+      return d.transaction(async tx => {
+        const owner = await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for("update");
+        if (owner.length === 0) throw new Error("The computer owner no longer exists.");
+        const existing = await tx.select({ id: rcComputers.id }).from(rcComputers).where(eq(rcComputers.userId, userId));
+        if (existing.length >= RC_LIMITS.computersPerUser) throw new RcComputerLimitError();
+        const [created] = await tx.insert(rcComputers).values({ userId, name, tokenHash, tokenHint }).$returningId();
+        return (await tx.select().from(rcComputers).where(eq(rcComputers.id, created.id)).limit(1))[0];
+      });
     },
     async listComputers(userId) {
       const d = await db();

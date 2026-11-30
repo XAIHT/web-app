@@ -8,6 +8,9 @@ import { registerRcRoutes } from "./http";
 import { hashComputerKey, keyFromAuthorization, newComputerKey } from "./keys";
 import { createMemoryRcStore } from "./memory-store";
 import { setRcStore, type RcStore } from "./store";
+import { setRcAccessStore } from "./access-store";
+import { createMemoryRcAccessStore } from "./memory-access-store";
+import { env } from "../lib/env";
 
 function user(id: number, name: string): User {
   const now = new Date();
@@ -15,7 +18,8 @@ function user(id: number, name: string): User {
 }
 
 function caller(who: User) {
-  return rcRouter.createCaller({ req: new Request("http://localhost/api/trpc"), resHeaders: new Headers(), user: who });
+  const origin = env.publicBaseUrl ? new URL(env.publicBaseUrl).origin : "http://localhost";
+  return rcRouter.createCaller({ req: new Request(`${origin}/api/trpc`, { method: "POST", headers: { origin } }), resHeaders: new Headers(), user: who });
 }
 
 function app() {
@@ -31,8 +35,9 @@ let store: RcStore;
 beforeEach(() => {
   store = createMemoryRcStore();
   setRcStore(store);
+  setRcAccessStore(createMemoryRcAccessStore([angela, other], [angela.id, other.id]));
 });
-afterEach(() => setRcStore(null));
+afterEach(() => { setRcStore(null); setRcAccessStore(null); });
 
 async function poll(hono: Hono, key: string, wait = 0) {
   const response = await hono.request(`/api/rc/poll?wait=${wait}`, {

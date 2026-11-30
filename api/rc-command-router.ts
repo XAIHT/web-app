@@ -2,22 +2,14 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { rcCommandInput, rcIdentity, type RcCommandEnvelope, type RcCommandResponse } from "@contracts/rc-command";
-import { createRouter, authedQuery } from "./middleware";
-import { env } from "./lib/env";
+import { createRouter, rcQuery, rcMutation } from "./middleware";
+import { getRcAccessStore } from "./rc/access-store";
 import { notifyComputer } from "./rc/hub";
 import { getRcCommandStore, RcCommandStoreError, type RcCommand } from "./rc/command-store";
 import { getRcStore } from "./rc/store";
 
-const owned = authedQuery.use(async ({ ctx, next }) => {
-  ctx.resHeaders.set("Cache-Control", "no-store");
-  return next();
-});
-const mutation = owned.use(async ({ ctx, next }) => {
-  const expected = new URL(env.publicBaseUrl || ctx.req.url).origin;
-  if (ctx.req.method !== "POST" || ctx.req.headers.get("origin") !== expected || ctx.req.headers.get("sec-fetch-site") === "cross-site")
-    throw new TRPCError({ code: "FORBIDDEN", message: "Send remote operations from this website's signed-in page." });
-  return next();
-});
+const owned = rcQuery;
+const mutation = rcMutation;
 
 export function describeCommand(row: RcCommand, now = new Date()) {
   const envelope = JSON.parse(row.payload) as RcCommandEnvelope;
@@ -32,6 +24,10 @@ export function describeCommand(row: RcCommand, now = new Date()) {
 
 export const rcCommandRouter = createRouter({
   send: mutation.input(rcCommandInput).mutation(async ({ ctx, input }) => {
+    const computer = await getRcStore().getComputer(ctx.user.id, input.computerId);
+    if (!computer) throw new TRPCError({ code: "NOT_FOUND", message: "That computer is not connected to your account." });
+    if (await getRcAccessStore().computerRevision(computer.id) !== ctx.rcAccess.revision)
+      throw new TRPCError({ code: "FORBIDDEN", message: "This computer's authorization was revoked. Remove it and add it again to issue a new key." });
     try {
       const row = await getRcCommandStore().create(ctx.user.id, ctx.user.name ?? null, input, new Date());
       notifyComputer(row.computerId);

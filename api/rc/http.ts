@@ -14,6 +14,7 @@ import { hashComputerKey, keyFromAuthorization } from "./keys";
 import { getRcStore, type RcComputer } from "./store";
 import { getRcCommandStore } from "./command-store";
 import { RC_COMMAND_LIMITS, rcCommandResultInput } from "@contracts/rc-command";
+import { getRcAccessStore, type UserAccess } from "./access-store";
 
 type NodeBindings = { incoming?: { socket?: { remoteAddress?: string } } };
 
@@ -28,7 +29,16 @@ function clientIp(c: Context): string | null {
 async function computerFor(c: Context): Promise<RcComputer | null> {
   const key = keyFromAuthorization(c.req.header("authorization"));
   if (!key) return null;
-  return (await getRcStore().findComputerByTokenHash(hashComputerKey(key))) ?? null;
+  const computer = await getRcStore().findComputerByTokenHash(hashComputerKey(key));
+  if (!computer) return null;
+  const access = await getRcAccessStore().userAccess(computer.userId);
+  const revision = await getRcAccessStore().computerRevision(computer.id);
+  if (access.status !== "approved" || revision !== access.revision) {
+    c.set("rcAccessDenied", access.status === "pending" ? "rc_access_pending" : "rc_access_revoked");
+    return null;
+  }
+  c.set("rcOwner", access.owner);
+  return computer;
 }
 
 function seen(c: Context) {
@@ -39,8 +49,16 @@ function seen(c: Context) {
   };
 }
 
+function verifiedOwner(c: Context): UserAccess["owner"] {
+  return c.get("rcOwner") as UserAccess["owner"];
+}
+
 const unauthorized = (c: Context) => {
   c.header("Cache-Control", "no-store");
+  const denied = c.get("rcAccessDenied");
+  if (denied) return c.json({ error: denied, message: denied === "rc_access_pending"
+    ? "The computer owner needs administrator approval for Tlamatini-RC."
+    : "Remote access or this computer's authorization has been revoked. Sign in to xaiht.org to review access." }, 403);
   c.header("WWW-Authenticate", 'Bearer realm="xaiht.org Tlamatini-RC"');
   return c.json({ error: "This computer key is not known. Create a new key on xaiht.org → Tlamatini-RC." }, 401);
 };
@@ -70,11 +88,12 @@ export function registerRcRoutes<E extends Env>(app: Hono<E>, options: { checkEv
           ? await getRcCommandStore().takeDeliverable(computer.id, now) : [];
         const remaining = deadline - Date.now();
         if (ready.length > 0 || commands.length > 0 || remaining <= 0 || signal?.aborted) {
-          if ((await computerFor(c))?.id !== computer.id) return unauthorized(c);
           await store.touchComputer(computer.id, seen(c), new Date());
+          if ((await computerFor(c))?.id !== computer.id) return unauthorized(c);
           c.header("Cache-Control", "no-store");
           return c.json({
             computer: { id: computer.id, name: computer.name, user_id: computer.userId },
+            owner: verifiedOwner(c),
             server_time: new Date().toISOString(),
             messages: ready.map((m) => ({ id: m.id, payload: JSON.parse(m.payload) as unknown })),
             commands: commands.map(command => ({ id: command.id, delivery_id: command.deliveryId,
@@ -100,6 +119,7 @@ export function registerRcRoutes<E extends Env>(app: Hono<E>, options: { checkEv
     const raw = (body as { ids?: unknown })?.ids;
     const ids = Array.isArray(raw) ? raw.filter((id): id is number => Number.isSafeInteger(id) && id > 0).slice(0, 100) : [];
     if (ids.length === 0) return c.json({ error: "No message ids." }, 400);
+    if ((await computerFor(c))?.id !== computer.id) return unauthorized(c);
     const acknowledged = await getRcStore().acknowledge(computer.id, ids, new Date());
     await getRcStore().touchComputer(computer.id, seen(c), new Date());
     c.header("Cache-Control", "no-store");

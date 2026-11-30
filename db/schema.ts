@@ -31,6 +31,32 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
+// Google sign-in identifies a person; RC membership independently grants access.
+// Invitations bind once to the immutable Google subject's local user row.
+export const rcAccessMembers = mysqlTable("rc_access_members", {
+  id: serial("id").primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  userId: bigint("userId", { mode: "number", unsigned: true }).unique(),
+  name: varchar("name", { length: 255 }),
+  status: mysqlEnum("status", ["pending", "approved", "revoked"]).notNull().default("pending"),
+  revision: int("revision", { unsigned: true }).notNull().default(0),
+  requestedAt: timestamp("requestedAt"),
+  decidedBy: bigint("decidedBy", { mode: "number", unsigned: true }),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+});
+export type RcAccessMember = typeof rcAccessMembers.$inferSelect;
+
+export const rcComputerAccess = mysqlTable("rc_computer_access", {
+  computerId: bigint("computerId", { mode: "number", unsigned: true }).primaryKey(),
+  revision: int("revision", { unsigned: true }).notNull(),
+});
+
+// Serializes membership admissions across website instances.
+export const rcAccessPolicy = mysqlTable("rc_access_policy", {
+  id: int("id").primaryKey(),
+});
+
 export const notes = mysqlTable("notes", {
   id: serial("id").primaryKey(),
   userId: bigint("userId", { mode: "number", unsigned: true }).notNull(),

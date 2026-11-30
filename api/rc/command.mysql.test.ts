@@ -7,6 +7,8 @@ import { env } from "../lib/env";
 import { getDb } from "../queries/connection";
 import { createMysqlRcStore, type RcComputer } from "./store";
 import { createMysqlRcCommandStore, type RcCommandStore } from "./command-store";
+import { createMysqlRcAccessStore, ensureAccessTables, memberLimit } from "./access-store";
+import { RC_LIMITS } from "@contracts/rc";
 
 const target = process.env.RC_MYSQL_TEST_URL;
 const database = `xaiht_rc_qa_${randomBytes(8).toString("hex")}`;
@@ -19,6 +21,7 @@ let storeOpened = false;
 let computer: RcComputer;
 let commands: RcCommandStore;
 const computers = createMysqlRcStore();
+const membership = createMysqlRcAccessStore();
 const requestId = () => randomBytes(16).toString("hex");
 function request(id = requestId()): Extract<RcCommandInput, { operation: "conversation.submit" }> {
   return { computerId: computer.id, requestId: id, bindingId, operation: "conversation.submit",
@@ -38,10 +41,24 @@ describe.skipIf(!target)("real MySQL executable-command persistence", () => {
     url.pathname = `/${database}`;
     env.databaseUrl = url.toString();
     commands = createMysqlRcCommandStore();
+    await administrator.query(`CREATE TABLE \`${database}\`.users (
+      id bigint unsigned NOT NULL PRIMARY KEY, unionId varchar(255) NOT NULL UNIQUE,
+      name varchar(255), email varchar(320), avatar text, role enum('user','admin') NOT NULL DEFAULT 'user',
+      createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP, updatedAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      lastSignInAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+    await administrator.query(`INSERT INTO \`${database}\`.users (id,unionId,name,email,role) VALUES
+      (?, 'qa-owner', 'SQL Alice', 'sql-alice@example.test', 'user'),
+      (?, 'qa-other', 'SQL Bob', 'sql-bob@example.test', 'user'),
+      (?, 'qa-admin', 'SQL Admin', 'sql-admin@example.test', 'admin')`, [owner, owner + 1, owner + 2]);
+    await ensureAccessTables();
   }, 30_000);
 
   beforeEach(async () => {
     storeOpened = true;
+    await administrator!.query(`DELETE FROM \`${database}\`.rc_access_members`);
+    await administrator!.query(`DELETE FROM \`${database}\`.rc_computer_access`);
+    await administrator!.query(`UPDATE \`${database}\`.users SET role = 'user' WHERE id IN (?, ?)`, [owner, owner + 1]);
+    for (const id of [owner, owner + 1, owner + 2]) for (const previous of await computers.listComputers(id)) await computers.removeComputer(id, previous.id);
     computer = await computers.createComputer(owner, "Isolated SQL verification", randomBytes(32).toString("hex"), "qa-only");
   });
 
@@ -165,5 +182,67 @@ describe.skipIf(!target)("real MySQL executable-command persistence", () => {
     expect(await commands.saveResult(computer.id, { id: lease.id, request_id: lease.requestId, delivery_id: lease.deliveryId!, sequence: 1, status: "completed", ok: true }, now)).toBe(false);
     const [rows] = await administrator!.query<RowDataPacket[]>(`SELECT COUNT(*) AS remaining FROM \`${database}\`.rc_commands WHERE computerId = ?`, [computer.id]);
     expect(Number(rows[0].remaining)).toBe(0);
+  });
+
+  it("serializes the real SQL membership capacity across concurrent invitations", async () => {
+    const attempts = await Promise.allSettled(Array.from({ length: memberLimit() + 5 }, (_, index) =>
+      membership.invite(`capacity-${index}@example.test`, owner + 2)));
+    expect(attempts.filter(item => item.status === "fulfilled")).toHaveLength(memberLimit());
+    expect(attempts.filter(item => item.status === "rejected")).toHaveLength(5);
+    expect((await membership.list()).filter(item => item.status === "approved")).toHaveLength(memberLimit());
+  }, 30_000);
+
+  it("binds invitations to stable identities and cannot transfer one to another subject", async () => {
+    const invitation = await membership.invite("sql-alice@example.test", owner + 2);
+    expect((await membership.userAccess(owner)).status).toBe("pending");
+    await membership.verifiedLogin({ id: owner, email: "sql-alice@example.test", name: "SQL Alice", role: "user" }, true);
+    expect((await membership.userAccess(owner)).status).toBe("approved");
+    await expect(membership.verifiedLogin({ id: owner + 1, email: "sql-alice@example.test", name: "SQL Bob", role: "user" }, true)).rejects.toThrow("different Google account");
+    await membership.verifiedLogin({ id: owner, email: "renamed-alice@example.test", name: "Renamed Alice", role: "user" }, true);
+    expect(await membership.member(owner)).toMatchObject({ id: invitation.id, email: "renamed-alice@example.test", status: "approved" });
+  });
+
+  it("persists revocation generations so reapproval never reactivates old computer credentials", async () => {
+    await membership.verifiedLogin({ id: owner, email: "sql-alice@example.test", name: "SQL Alice", role: "user" }, true);
+    const member = await membership.invite("sql-alice@example.test", owner + 2);
+    await membership.stampComputer(computer.id, member.revision);
+    await membership.setStatus(member.id, "revoked", owner + 2);
+    expect((await membership.userAccess(owner)).status).toBe("revoked");
+    await membership.request(owner);
+    await membership.verifiedLogin({ id: owner, email: "sql-alice@example.test", name: "SQL Alice", role: "user" }, true);
+    expect((await membership.userAccess(owner)).status).toBe("revoked");
+    await membership.setStatus(member.id, "approved", owner + 2);
+    const reopened = createMysqlRcAccessStore();
+    expect(await reopened.computerRevision(computer.id)).toBe(0);
+    expect(await reopened.userAccess(owner)).toMatchObject({ status: "approved", revision: 1 });
+  });
+
+  it("keeps non-authoritative email claims pending and protects administrator access", async () => {
+    await membership.invite("sql-alice@example.test", owner + 2);
+    await membership.verifiedLogin({ id: owner, email: "sql-alice@example.test", name: "SQL Alice", role: "user" }, false);
+    expect((await membership.userAccess(owner)).status).toBe("pending");
+    await membership.verifiedLogin({ id: owner + 2, email: "sql-admin@example.test", name: "SQL Admin", role: "admin" }, true);
+    const member = (await membership.member(owner + 2))!;
+    await expect(membership.setStatus(member.id, "revoked", owner)).rejects.toThrow("Administrator");
+    expect((await membership.userAccess(owner + 2)).status).toBe("approved");
+  });
+
+  it("serializes the per-user computer quota without blocking another approved owner", async () => {
+    const attempts = await Promise.allSettled(Array.from({ length: RC_LIMITS.computersPerUser + 5 }, (_, index) =>
+      computers.createComputer(owner, `Concurrent ${index}`, randomBytes(32).toString("hex"), "qa-only")));
+    expect(attempts.filter(item => item.status === "fulfilled")).toHaveLength(RC_LIMITS.computersPerUser - 1);
+    expect(attempts.filter(item => item.status === "rejected")).toHaveLength(6);
+    expect(await computers.listComputers(owner)).toHaveLength(RC_LIMITS.computersPerUser);
+    await expect(computers.createComputer(owner + 1, "Other owner remains independent", randomBytes(32).toString("hex"), "qa-only"))
+      .resolves.toMatchObject({ userId: owner + 1 });
+  });
+
+  it("excludes a newly promoted administrator from the SQL membership capacity", async () => {
+    await membership.verifiedLogin({ id: owner, email: "sql-alice@example.test", name: "SQL Alice", role: "user" }, true);
+    await membership.invite("sql-alice@example.test", owner + 2);
+    await administrator!.query(`UPDATE \`${database}\`.users SET role = 'admin' WHERE id = ?`, [owner]);
+    for (let i = 0; i < memberLimit(); i++) await membership.invite(`admin-capacity-${i}@example.test`, owner + 2);
+    expect(await membership.list()).toHaveLength(memberLimit());
+    await expect(membership.invite("overflow@example.test", owner + 2)).rejects.toThrow("limit");
   });
 });

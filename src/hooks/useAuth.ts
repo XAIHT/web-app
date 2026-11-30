@@ -1,4 +1,6 @@
 import { trpc } from "@/lib/trpc";
+import { useQueryClient } from "@tanstack/react-query";
+import { isRcPrivateQuery } from "@/lib/rc-query-cache";
 import { useCallback, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router";
 import { LOGIN_PATH } from "@/const";
@@ -18,6 +20,7 @@ export function useAuth(options?: UseAuthOptions) {
   const { lang } = useLanguage();
 
   const utils = trpc.useUtils();
+  const queryClient = useQueryClient();
 
   const {
     data: user,
@@ -31,6 +34,8 @@ export function useAuth(options?: UseAuthOptions) {
 
   const logoutMutation = trpc.auth.logout.useMutation({
     onSuccess: async () => {
+      await queryClient.cancelQueries({ predicate: isRcPrivateQuery });
+      queryClient.removeQueries({ predicate: isRcPrivateQuery });
       await utils.invalidate();
       navigate(localizePath(redirectPath, lang));
     },

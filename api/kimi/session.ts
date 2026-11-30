@@ -36,7 +36,8 @@ export async function verifySessionToken(
       algorithms: [JWT_ALG],
     });
     const { unionId, clientId } = payload;
-    if (!unionId || !clientId) {
+    if (typeof unionId !== "string" || !unionId || unionId.length > 255 || typeof clientId !== "string" ||
+        !clientId || clientId !== env.googleClientId || typeof payload.iat !== "number" || payload.iat > Date.now() / 1000 + 30) {
       console.warn("[session] JWT payload missing required fields.");
       return null;
     }
