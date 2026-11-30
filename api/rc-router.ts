@@ -4,12 +4,18 @@
 // through Tlachihuani (and whether each is online now), add or remove one,
 // send a JSON message, and follow every message until Tlachihuani confirms it
 // is written to Tlachihuani.log. Every query is limited to the signed-in user.
+//
+// Tlamatini-RC is by invitation (rc/access.ts): `access` tells the page where
+// the signed-in person stands and `consent` records their agreement to the
+// terms. Everything else needs an invited member who agreed (rc/gate.ts).
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import {
-  RC_LEVELS, RC_LIMITS, RC_TARGETS, RC_TTL_MINUTES, RC_TYPES, buildRcPayload,
+  RC_LEVELS, RC_LIMITS, RC_TARGETS, RC_TERMS_VERSION, RC_TTL_MINUTES, RC_TYPES, buildRcPayload,
 } from "@contracts/rc";
-import { createRouter, authedQuery } from "./middleware";
+import { createRouter, sameSiteOnly } from "./middleware";
+import { getRcAccessStore, resolveAccess } from "./rc/access";
+import { accessMessage, rcMember, rcMemberMutation, rcSignedIn } from "./rc/gate";
 import { isPolling, notifyComputer } from "./rc/hub";
 import { newComputerKey } from "./rc/keys";
 import { getRcStore, type RcComputer, type RcMessage } from "./rc/store";
@@ -55,13 +61,41 @@ function describeMessage(message: RcMessage, names: Map<number, string>, now = n
 }
 
 export const rcRouter = createRouter({
-  computers: authedQuery.query(async ({ ctx }) => {
+  // Where the signed-in person stands. Never refused, so the page can explain.
+  access: rcSignedIn.query(async ({ ctx }) => {
+    const decision = await resolveAccess(ctx.user);
+    return {
+      status: decision.status,
+      admitted: decision.admitted,
+      ready: decision.ready,
+      admin: decision.admin,
+      termsVersion: RC_TERMS_VERSION,
+      consentedAt: decision.invitation?.consentedAt ?? null,
+      // The address Google verified at the last sign-in; the one an invitation must name.
+      email: ctx.user.email ?? null,
+    };
+  }),
+
+  consent: rcSignedIn
+    .use(sameSiteOnly("Accept the terms on this website's signed-in page."))
+    .input(z.object({ termsVersion: z.literal(RC_TERMS_VERSION) }).strict())
+    .mutation(async ({ ctx, input }) => {
+      const decision = await resolveAccess(ctx.user);
+      if (decision.admin) return { ready: true };
+      if (!decision.admitted || !decision.invitation) {
+        throw new TRPCError({ code: "FORBIDDEN", message: accessMessage(decision.status) });
+      }
+      await getRcAccessStore().consent(decision.invitation.id, input.termsVersion, new Date());
+      return { ready: true };
+    }),
+
+  computers: rcMember.query(async ({ ctx }) => {
     const rows = await getRcStore().listComputers(ctx.user.id);
     const now = Date.now();
     return rows.map((row) => describeComputer(row, now));
   }),
 
-  addComputer: authedQuery
+  addComputer: rcMemberMutation
     .input(z.object({ name: z.string().trim().min(1).max(RC_LIMITS.computerName) }))
     .mutation(async ({ ctx, input }) => {
       const store = getRcStore();
@@ -75,7 +109,7 @@ export const rcRouter = createRouter({
       return { computer: describeComputer(computer), key };
     }),
 
-  removeComputer: authedQuery
+  removeComputer: rcMemberMutation
     .input(z.object({ id: z.number().int().positive() }))
     .mutation(async ({ ctx, input }) => {
       const removed = await getRcStore().removeComputer(ctx.user.id, input.id);
@@ -84,7 +118,7 @@ export const rcRouter = createRouter({
       return { removed: true };
     }),
 
-  send: authedQuery
+  send: rcMemberMutation
     .input(z.object({
       computerId: z.number().int().positive(),
       target: z.enum(RC_TARGETS),
@@ -114,7 +148,7 @@ export const rcRouter = createRouter({
       return describeMessage(created, new Map([[computer.id, computer.name]]));
     }),
 
-  messages: authedQuery.query(async ({ ctx }) => {
+  messages: rcMember.query(async ({ ctx }) => {
     const store = getRcStore();
     const [rows, computers] = await Promise.all([store.listMessages(ctx.user.id, 25), store.listComputers(ctx.user.id)]);
     const names = new Map(computers.map((c) => [c.id, c.name]));

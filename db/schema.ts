@@ -117,6 +117,33 @@ export const rcCommands = mysqlTable("rc_commands", {
   index("rc_commands_owner_idx").on(table.userId, table.computerId, table.createdAt),
 ]);
 export type RcCommand = typeof rcCommands.$inferSelect;
+
+// Who may use Tlamatini-RC. The administrator adds a Google email here; the
+// first signed-in account whose Google-verified email matches claims the row
+// (userId), and from then on the row belongs to that account only. Consent to
+// the current terms is recorded per row. Admins need no row.
+// api/rc/access.ts creates the table on first use (same columns).
+export const rcAccess = mysqlTable(
+  "rc_access",
+  {
+    id: serial("id").primaryKey(),
+    email: varchar("email", { length: 320 }).notNull().unique(),
+    status: mysqlEnum("status", ["active", "suspended"]).default("active").notNull(),
+    note: varchar("note", { length: 200 }),
+    addedBy: bigint("addedBy", { mode: "number", unsigned: true }),
+    userId: bigint("userId", { mode: "number", unsigned: true }),
+    termsVersion: varchar("termsVersion", { length: 16 }),
+    consentedAt: timestamp("consentedAt"),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    updatedAt: timestamp("updatedAt")
+      .defaultNow()
+      .notNull()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [index("rc_access_user_idx").on(table.userId)],
+);
+
+export type RcAccess = typeof rcAccess.$inferSelect;
 //
 // Example:
 // export const posts = mysqlTable("posts", {

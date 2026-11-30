@@ -55,6 +55,11 @@ local accounts in XT before using them from the website. This is an HTTPS relay,
 not the planned post-quantum transport. See the [setup and integration guide](docs/remote-prompts.md),
 including deployment requirements and the Spanish quick start.
 
+Tlamatini-RC is by invitation. The administrator adds each person's Google email
+under **RC invitations**; that person signs in with Google, accepts the terms and
+links their own computers. Each person sees and controls only their own computers
+and Tlamatini accounts. See [who may use Tlamatini-RC](docs/remote-prompts.md#who-may-use-tlamatini-rc).
+
 ### Application Editions
 
 The header selects both the website language and the application edition:
@@ -164,6 +169,19 @@ Prefer the production path? Jump to [§7 Build &amp; Deploy](#7-build--deploy).
 </p>
 
 ---
+
+## Tlamatini-RC for invited people · 30 November
+
+Tlamatini-RC now serves up to 100 invited people instead of one owner. The
+administrator keeps their Google addresses under **RC invitations**
+(`/tlamatini-rc/admin`) or in the `rc_access` table. An invitation belongs to the
+first account that signs in with the matching Google-verified address; that
+account accepts the terms and links its own computers. A computer receives work
+only while its owner is invited and not paused, and Pause or Remove takes effect
+on a waiting computer at once. Before XT saves a key it calls `/api/rc/whoami`,
+which names the owner with a masked email so the person connecting the computer
+can tell whose account it is. Prompts, answers and approval requests are deleted
+after 30 days. See [who may use Tlamatini-RC](docs/remote-prompts.md#who-may-use-tlamatini-rc).
 
 ## Current website and remote prompts · 23 November
 
@@ -296,14 +314,15 @@ npm run db:generate    # emit a SQL migration from schema changes
 npm run db:migrate     # apply pending migrations
 ```
 
-The schema (`db/schema.ts`) defines two tables — `users` and `notes` — described in [§5.4](#54-database-schema). A seed helper lives at `db/seed.ts`.
+The schema (`db/schema.ts`) defines `users`, `notes` and the four Tlamatini-RC tables, described in [§5.4](#54-database-schema). A seed helper lives at `db/seed.ts`.
 
 ### 2.5. Google OAuth setup
 
 1. Create a **Web application** OAuth client in the [GCP credentials console](https://console.cloud.google.com/apis/credentials).
 2. Add the redirect URI: `${PUBLIC_BASE_URL}/api/oauth/callback` — for dev that's `http://localhost:3000/api/oauth/callback`.
 3. Put the Client ID/Secret in `.env`, and set `PUBLIC_BASE_URL` to **exactly** the origin you registered.
-4. Sign in once, then read the `unionId` column of your `users` row (it stores the Google `sub`) and set `OWNER_GOOGLE_SUB` to it — that account auto-promotes to `role=admin` on its next sign-in.
+4. Sign in once, then read the `unionId` column of your `users` row (it stores the Google `sub`) and set `OWNER_GOOGLE_SUB` to it — that account auto-promotes to `role=admin` on its next sign-in. The administrator manages who may use Tlamatini-RC (see [the guide](docs/remote-prompts.md#become-the-administrator)).
+5. While the OAuth consent screen is in testing, Google lets only its listed test users sign in. Add each person you invite to Tlamatini-RC as a test user, or publish the app.
 
 ### 2.6. Run the dev server
 
@@ -424,8 +443,11 @@ The root router (`api/router.ts`) composes:
 | *(root)* | `ping` | Health check — returns `{ ok, ts }`. |
 | `auth` (`auth-router.ts`) | `me`, `logout` | Current session user; clears the session cookie. |
 | `notes` (`notes-router.ts`) | `list`, `create`, `read`, `update`, `delete`, `graph` | Per-user note CRUD + a wiki-link graph projection (carried from the project's note-app lineage; backed by the `notes` table). |
+| `rc` (`rc-router.ts`) | `access`, `consent`, `computers`, `addComputer`, `removeComputer`, `send`, `messages` | Tlamatini-RC: whether this account is invited, terms acceptance, the account's own computers and their test messages. Everything except `access` and `consent` needs an invitation and the current terms. |
+| `rcCommands` (`rc-command-router.ts`) | `send`, `cancelQueued`, `get`, `recent` | Tlamatini-RC prompts, approvals, cancellation and answers, for the account's own computers. |
+| `rcAdmin` (`rc-admin-router.ts`) | `list`, `add`, `update`, `remove` | Administrators only: the Tlamatini-RC invitation list. |
 
-`middleware.ts` defines the public vs. authenticated procedures; `context.ts` builds the per-request context (DB handle + session user) from the cookie.
+`middleware.ts` defines the public vs. authenticated procedures; `context.ts` builds the per-request context (DB handle + session user) from the cookie. Every change to Tlamatini-RC must be a POST from this site's own origin. Computers do not use tRPC: XT reaches `/api/rc/poll`, `/api/rc/ack`, `/api/rc/result` and `/api/rc/whoami` with its computer key (`api/rc/http.ts`).
 
 ### 5.3. The auth flow (Google OAuth)
 
@@ -446,12 +468,16 @@ Hardening baked in: `PUBLIC_BASE_URL` is required in production (blocks Host-hea
 
 ### 5.4. Database schema
 
-Two MySQL tables in `db/schema.ts`:
+MySQL tables in `db/schema.ts`. The four Tlamatini-RC tables are also created by the server the first time it uses them:
 
 | Table | Columns |
 |---|---|
 | **`users`** | `id` (PK), `unionId` (Google `sub`, unique), `name`, `email`, `avatar`, `role` (`user`\|`admin`), `createdAt`, `updatedAt`, `lastSignInAt` |
 | **`notes`** | `id` (PK), `userId`, `title`, `content`, `tags` (JSON), `source`, `createdAt`, `updatedAt` |
+| **`rc_access`** | `id` (PK), `email` (unique), `status` (`active`\|`suspended`), `note`, `addedBy`, `userId` (the account that claimed it), `termsVersion`, `consentedAt`, `createdAt`, `updatedAt` |
+| **`rc_computers`** | `id` (PK), `userId`, `name`, `tokenHash` (SHA-256 of the key, unique), `tokenHint`, `hostName`, `clientVersion`, `lastIp`, `lastSeenAt`, `createdAt` |
+| **`rc_messages`** | Diagnostic test messages: `id`, `computerId`, `userId`, `payload`, `status`, `createdAt`, `expiresAt`, `deliveredAt`, `acknowledgedAt` |
+| **`rc_commands`** | Prompts and their answers: `id`, `computerId`, `userId`, `requestId`, `requestHash`, `operation`, `bindingId`, `payload`, `status`, `deliveryId`, `sequence`, `response`, `createdAt`, `updatedAt`, `expiresAt`, `leaseUntil` |
 
 ---
 
@@ -468,7 +494,7 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `GOOGLE_CLIENT_ID` | ✅* | Google OAuth Web client ID. |
 | `GOOGLE_CLIENT_SECRET` | ✅* | Google OAuth Web client secret. |
 | `PUBLIC_BASE_URL` | ✅* | Public origin used to build the OAuth `redirect_uri`. Must **exactly** match the registered URI (`http://localhost:3000` in dev, `https://xaiht.org` in prod). |
-| `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on first sign-in. |
+| `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on first sign-in. The administrator manages the Tlamatini-RC invitations. |
 
 <sub>* Required to exercise sign-in. The landing pages render without auth.</sub>
 
@@ -598,7 +624,9 @@ encoding policy, measured savings, and verification scope.
 | `npm run dev` exits immediately | Almost always a missing/invalid `DATABASE_URL`. Confirm MySQL is up and the DSN is reachable. |
 | OAuth `redirect_uri_mismatch` | `PUBLIC_BASE_URL` must **exactly** match the redirect URI registered in the GCP OAuth client, including scheme and port. |
 | Signed in but `auth.me` returns null | Check the `kimi_sid` cookie is set and `APP_SECRET` is identical to the one that signed it (rotating it logs everyone out). |
-| Owner account isn't admin | Set `OWNER_GOOGLE_SUB` to the `unionId` value of your `users` row, then sign in again. |
+| Owner account isn't admin | Set `OWNER_GOOGLE_SUB` to the `unionId` value of your `users` row, then sign in again, or run `UPDATE users SET role = 'admin' WHERE id = …`. The server logs a warning at start-up while no account is an administrator. |
+| A person sees "Tlamatini-RC is by invitation" | Their Google email is not on **RC invitations**, they signed in before it was added (sign out and in again), or Google did not report the email as verified. The page shows which address they signed in with. |
+| A person's computer is connected but receives nothing | The person's access is paused or was removed. A person who has not accepted the current terms cannot send prompts until they accept them on the Tlamatini-RC page. |
 | Type errors after editing copy | A translation key exists in `en` but not `es` (or vice versa). Run `npm run check` — the dictionary shape is enforced. |
 | Schema changes don't take | Re-run `npm run db:push` (dev) or generate + migrate (prod). Confirm `drizzle.config.ts` points at the right DB. |
 | Deploy "active" never reached | Slow Artifact Registry pull on the VM; the Jenkins poller waits 3 min. Check `journalctl -u xaiht-app` on the box. |

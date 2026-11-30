@@ -12,6 +12,7 @@ import { Errors } from "@contracts/errors";
 import { signSessionToken, verifySessionToken } from "./session";
 import { fetchGoogleUserInfo } from "./platform";
 import { findUserByUnionId, upsertUser } from "../queries/users";
+import { claimAtSignIn } from "../rc/access";
 import type { TokenResponse } from "./types";
 
 const GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -171,13 +172,29 @@ export function createOAuthCallbackHandler() {
         throw new Error("Failed to fetch Google user profile");
       }
 
+      // Tlamatini-RC grants access by email, so only an address Google
+      // verified is stored. An unverified one is not kept, even as a name.
+      const verified = profile.email_verified === true || String(profile.email_verified) === "true";
+      const verifiedEmail = verified ? (profile.email ?? null) : null;
+      const signedInAt = new Date();
       await upsertUser({
         unionId: profile.sub,
-        name: profile.name ?? profile.email ?? "Google user",
-        email: profile.email,
+        name: profile.name ?? verifiedEmail ?? "Google user",
+        email: verifiedEmail,
         avatar: profile.picture,
-        lastSignInAt: new Date(),
+        lastSignInAt: signedInAt,
       });
+
+      // A Tlamatini-RC invitation for this address now belongs to this account.
+      // Sign-in never fails because of it; the Tlamatini-RC page tries again.
+      if (verifiedEmail) {
+        try {
+          const account = await findUserByUnionId(profile.sub);
+          if (account) await claimAtSignIn(account, signedInAt);
+        } catch (claimError) {
+          console.warn("[OAuth] Tlamatini-RC invitation not checked at sign-in", claimError);
+        }
+      }
 
       const token = await signSessionToken({
         unionId: profile.sub,

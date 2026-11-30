@@ -5,6 +5,11 @@ and retrieves its answers through XT's existing outgoing website connection.
 English and Spanish accounts remain distinct. Selecting a computer does not grant
 access to every account on it.
 
+Tlamatini-RC is by invitation. Anyone can sign in to xaiht.org with Google, but
+only an invited account can open the Tlamatini-RC page or have its computers
+receive work. Each person links their own computers and controls only their own
+Tlamatini accounts; nobody sees another person's computers, prompts or answers.
+
 ## Recorded rollout and acceptance · 23 November
 
 The matching website and native update were deployed and verified before phone
@@ -28,15 +33,104 @@ Angela resumes testing. The detailed installed/source/phone evidence is in
 Tlachihuani's `docs/verification/2026-11-23-hosted-prompts.md`. This documentation
 pass neither deploys nor changes versions.
 
+## Who may use Tlamatini-RC
+
+The administrator keeps a list of up to 100 Google email addresses, stored in the
+`rc_access` table. Administrators (`users.role = 'admin'`) need no invitation.
+
+### Invite someone
+
+1. Sign in as the administrator and open **RC invitations** in the navigation bar,
+   or **Manage invitations** on the Tlamatini-RC page (`/tlamatini-rc/admin`).
+2. Enter the person's Google email and, if you like, a note such as their name.
+   Gmail ignores dots and `+tags`, so `first.last@gmail.com` and
+   `firstlast+rc@gmail.com` are the same invitation. Other domains, Google
+   Workspace included, must match exactly.
+3. The person signs in to xaiht.org with that Google account. Someone who signed
+   in before you invited them signs out and signs in again.
+4. On the Tlamatini-RC page they read and accept the terms. When the terms
+   change, the page asks again before it sends new prompts.
+5. They create a computer key on the page and paste it into XT. XT shows whose
+   xaiht.org account the key belongs to before it saves the key.
+
+The first account that signs in with a Google-verified address matching an
+invitation claims it. From then on the invitation belongs to that account, even
+if the address later changes at Google. An address Google has not verified never
+claims an invitation.
+
+The list shows each person's name, address, terms acceptance and how many of
+their computers are linked and online. It never shows keys, prompts or answers.
+
+### Pause or remove
+
+- **Pause** keeps the invitation, the account and its computers. The person sees
+  that access is paused, the page sends nothing new, and work already queued
+  waits. **Resume** restores access. A computer waiting for work notices the
+  change at once.
+- **Remove** deletes the invitation. The account and its computers stay, but the
+  computers receive nothing until the person is invited again and signs in
+  again with that address.
+- Neither one undoes actions that already ran. In XT, the person decides which
+  of their Tlamatini accounts a computer may use, and can uncheck them at any
+  time.
+
+### Manage the list with SQL
+
+The table is created the first time the server uses it. Write addresses in lower
+case:
+
+```sql
+INSERT INTO rc_access (email, note) VALUES ('person@example.com', 'Who this is');
+SELECT id, email, status, userId, termsVersion, consentedAt FROM rc_access;
+UPDATE rc_access SET status = 'suspended', updatedAt = NOW() WHERE id = 7;
+UPDATE rc_access SET status = 'active', updatedAt = NOW() WHERE id = 7;
+DELETE FROM rc_access WHERE id = 7;
+```
+
+SQL skips the checks the page makes: it neither folds Gmail dots and `+tags`
+nor enforces the limit of 100. A change made in SQL reaches a waiting computer
+on its next check, within about 30 seconds.
+
+### Become the administrator
+
+The administrator is any account with `users.role = 'admin'`. Either set
+`OWNER_GOOGLE_SUB` to the `unionId` of your `users` row and sign in again, or set
+the role directly:
+
+```sql
+SELECT id, unionId, name, email, role FROM users ORDER BY lastSignInAt DESC LIMIT 5;
+UPDATE users SET role = 'admin' WHERE id = 1;
+```
+
+Signing in never resets a role, and the change takes effect on the next page
+load. While no account is an administrator, the server logs a warning at start-up
+and the list can be changed only with SQL.
+
+### Google sign-in for testers
+
+While the Google OAuth consent screen is in testing, Google lets only the test
+users listed for the app sign in. Add each invited address as a test user in
+Google Cloud Console, or publish the app.
+
+### What is kept
+
+xaiht.org deletes prompts, answers and approval requests after 30 days; the
+server checks every hour. Removing a computer on the Tlamatini-RC page deletes
+everything stored for it at once. Removing an invitation deletes nothing; those
+records expire on the same schedule.
+
 ## Prepare the computer
 
-1. Install the Tlachihuani version containing the executable website-command
+1. Be on the invitation list, sign in to xaiht.org with that Google account, and
+   accept the Tlamatini-RC terms.
+2. Install the Tlachihuani version containing the executable website-command
    bridge and deploy the matching website client and backend together.
-2. Start Remote-Controller in XT. Start Tlamatini normally, sign in to the intended
+3. Start Remote-Controller in XT. Start Tlamatini normally, sign in to the intended
    local account, and enable that account's Remote-Controller integration.
-3. Keep the existing XT → xaiht.org connection. Open its **Accounts…** dialog and
+4. Create a computer key on the Tlamatini-RC page and connect XT to xaiht.org
+   with it, or keep the existing connection. Open its **Accounts…** dialog and
    check only the accounts that this website connection may control. Save.
-4. On the signed-in website, select the computer, refresh accounts, and select the
+5. On the signed-in website, select the computer, refresh accounts, and select the
    exact account and edition. Its state must be ready before sending a new prompt.
 
 No incoming router port or public local-service listener is required. This feature
@@ -71,6 +165,20 @@ may continue. Reconnect to retrieve its status, rather than sending it again.
 
 ## Español: preparación y uso
 
+Tlamatini-RC es solo por invitación. La administración de xaiht.org agrega hasta
+100 correos de Google en **Invitaciones RC** (`/tlamatini-rc/admin`) o en la tabla
+`rc_access`. Gmail no distingue puntos ni `+etiquetas`; los demás dominios deben
+coincidir exactamente. La persona invitada entra con esa cuenta de Google (si ya
+había entrado antes de la invitación, sale y vuelve a entrar), acepta los términos
+y crea la clave de su computadora. Cada persona solo ve y controla sus propias
+computadoras y cuentas de Tlamatini. **Pausar** detiene las instrucciones nuevas y
+retiene el trabajo pendiente; **Quitar** borra la invitación, pero conserva la
+cuenta y sus computadoras. Ninguna de las dos deshace acciones ya ejecutadas.
+Para ser administradora, define `OWNER_GOOGLE_SUB` con el `unionId` de tu fila de
+`users` y vuelve a entrar, o ejecuta `UPDATE users SET role = 'admin' WHERE id = …`.
+Mientras la pantalla de consentimiento de Google esté en pruebas, agrega cada
+correo invitado como usuario de prueba o publica la aplicación.
+
 Inicia Remote-Controller en XT y Tlamatini en la computadora. Inicia sesión en la
 cuenta deseada y habilita su integración de Remote-Controller. En la conexión
 **xaiht.org** de XT, abre **Accounts…**, marca las cuentas autorizadas y guarda.
@@ -99,6 +207,15 @@ local grant tied to the website origin, computer credential, website user and
 immutable Tlamatini account binding. Revocation removes that grant; it cannot
 undo actions that already completed.
 
+Work is handed out only while the computer's owner is admitted: invited and not
+paused, or an administrator. Otherwise the computer stays connected and receives
+nothing; the answer is never 401 or 403, which XT would read as a rejected key or
+a firewall. Before XT saves a key it calls `GET /api/rc/whoami`. That answer, like
+every poll answer, carries the computer, the owner's display name (at most 60
+characters), a masked email such as `p•••@example.com` and whether the owner is
+admitted. It never includes the full address, the Google identifier or anything
+about other people.
+
 Website commands use `xaiht.tlamatini-rc.command/1`, separately from inert log
 messages. The browser uses authenticated same-origin `rcCommands` procedures.
 Only an upgraded XT that advertises `X-Tlachihuani-Command-Protocol: 1` receives
@@ -120,7 +237,14 @@ the foreign key cascade. Completed local chat history remains owned by Tlamatini
 Run `npm run check`, `npm run lint`, `npm test` and `npm run build`. The local
 `scripts/rc-local-server.ts` harness serves the real page and API on loopback with
 an isolated signed-in test user and in-memory storage; it is never part of the
-production server. Real MySQL transaction tests require an isolated test database.
+production server. Its last argument chooses that user: `member` (invited, terms
+accepted; the default), `terms` (invited, terms not yet accepted), `guest` (not
+invited) or `admin`:
+
+```bash
+npx tsx --tsconfig tsconfig.server.json scripts/rc-local-server.ts 8095 terms
+```
+ Real MySQL transaction tests require an isolated test database.
 
 Local browser/model checks do not prove Google sign-in, production Cloud SQL,
 installed-service upgrades or a physical phone connection. After the matching

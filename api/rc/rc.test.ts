@@ -3,19 +3,28 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Hono } from "hono";
 import type { User } from "../../db/schema";
 import { RC_SCHEMA } from "@contracts/rc";
+import { env } from "../lib/env";
 import { rcRouter } from "../rc-router";
+import { setRcAccessStore } from "./access";
 import { registerRcRoutes } from "./http";
 import { hashComputerKey, keyFromAuthorization, newComputerKey } from "./keys";
+import { admitMember, createMemoryRcAccessStore } from "./memory-access-store";
 import { createMemoryRcStore } from "./memory-store";
 import { setRcStore, type RcStore } from "./store";
+
+const origin = env.publicBaseUrl ? new URL(env.publicBaseUrl).origin : "http://localhost";
 
 function user(id: number, name: string): User {
   const now = new Date();
   return { id, unionId: `google-${id}`, name, email: null, avatar: null, role: "user", createdAt: now, updatedAt: now, lastSignInAt: now };
 }
 
+// A POST from this website's own page, as the browser sends a mutation.
 function caller(who: User) {
-  return rcRouter.createCaller({ req: new Request("http://localhost/api/trpc"), resHeaders: new Headers(), user: who });
+  return rcRouter.createCaller({
+    req: new Request(`${origin}/api/trpc`, { method: "POST", headers: { origin } }),
+    resHeaders: new Headers(), user: who,
+  });
 }
 
 function app() {
@@ -28,11 +37,20 @@ const angela = user(1, "Angela López Mendoza");
 const other = user(2, "Someone Else");
 let store: RcStore;
 
-beforeEach(() => {
+// Both people are invited members who accepted the terms (access.test.ts
+// covers everyone else).
+beforeEach(async () => {
   store = createMemoryRcStore();
   setRcStore(store);
+  const access = createMemoryRcAccessStore();
+  setRcAccessStore(access);
+  await admitMember(access, angela);
+  await admitMember(access, other);
 });
-afterEach(() => setRcStore(null));
+afterEach(() => {
+  setRcStore(null);
+  setRcAccessStore(null);
+});
 
 async function poll(hono: Hono, key: string, wait = 0) {
   const response = await hono.request(`/api/rc/poll?wait=${wait}`, {

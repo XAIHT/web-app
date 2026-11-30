@@ -62,6 +62,8 @@ export default function Navigation({ dark = false }: NavigationProps) {
       <Link to="/tlamatini" onClick={closeMenu} className={`nav-link ${isTlamatini ? 'active' : ''}`}>{t.nav.tlamatini}</Link>
       {isAuthenticated && <Link to="/tlamatini-rc" onClick={closeMenu}
         className={`nav-link ${location.pathname === '/tlamatini-rc' ? 'active' : ''}`}>{t.nav.remote}</Link>}
+      {user?.role === 'admin' && <Link to="/tlamatini-rc/admin" onClick={closeMenu}
+        className={`nav-link ${location.pathname === '/tlamatini-rc/admin' ? 'active' : ''}`}>{t.nav.rcAdmin}</Link>}
     </>
   );
   const account = isAuthenticated && user ? (

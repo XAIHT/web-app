@@ -33,6 +33,24 @@ export const RC_LIMITS = {
   redeliverAfterMs: 60_000,
 } as const;
 
+// Who may use Tlamatini-RC (api/rc/access.ts). Raise RC_TERMS_VERSION when the
+// consent text on the Tlamatini-RC page changes in substance: every invited
+// account is then asked to agree again before it can send anything.
+export const RC_TERMS_VERSION = "2026-11-30";
+// Prompts, answers and approval requests are kept at most this long on
+// xaiht.org (api/rc/upkeep.ts). Removing a computer deletes its records at once.
+export const RC_RETENTION_DAYS = 30;
+export const RC_ACCESS_STATUSES = ["active", "needs_consent", "suspended", "not_invited"] as const;
+export type RcAccessStatus = (typeof RC_ACCESS_STATUSES)[number];
+export const RC_ACCESS_LIMITS = {
+  // The allowlist is meant for a few dozen people, not for public sign-up.
+  invitations: 100,
+  email: 320,
+  note: 200,
+  // The owner's name as Tlachihuani shows it on the computer.
+  displayName: 60,
+} as const;
+
 export type RcPayloadInput = {
   id: number | null;
   sentAt: Date;

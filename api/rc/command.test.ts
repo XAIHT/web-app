@@ -6,7 +6,9 @@ import type { User } from "../../db/schema";
 import { env } from "../lib/env";
 import { rcCommandRouter } from "../rc-command-router";
 import { rcRouter } from "../rc-router";
+import { setRcAccessStore } from "./access";
 import { registerRcRoutes } from "./http";
+import { admitMember, createMemoryRcAccessStore } from "./memory-access-store";
 import { createMemoryRcStore } from "./memory-store";
 import { createMemoryRcCommandStore } from "./memory-command-store";
 import { setRcStore } from "./store";
@@ -32,8 +34,13 @@ function input(computerId: number, requestId = "1".repeat(32)): Extract<RcComman
   } };
 }
 let commands: RcCommandStore;
-beforeEach(() => { setRcStore(createMemoryRcStore()); commands = createMemoryRcCommandStore(); setRcCommandStore(commands); });
-afterEach(() => { setRcCommandStore(null); setRcStore(null); });
+// QA 1 and QA 2 are invited members who accepted the terms.
+beforeEach(async () => {
+  setRcStore(createMemoryRcStore()); commands = createMemoryRcCommandStore(); setRcCommandStore(commands);
+  const access = createMemoryRcAccessStore(); setRcAccessStore(access);
+  await admitMember(access, user(1)); await admitMember(access, user(2));
+});
+afterEach(() => { setRcCommandStore(null); setRcStore(null); setRcAccessStore(null); });
 async function computer(id = 1) { return oldCaller(id).addComputer({ name: `QA computer ${id}` }); }
 function headers(key: string, capable = true) {
   return { authorization: `Bearer ${key}`, ...(capable ? { "x-tlachihuani-command-protocol": "1" } : {}) };

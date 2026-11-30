@@ -2,22 +2,16 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { rcCommandInput, rcIdentity, type RcCommandEnvelope, type RcCommandResponse } from "@contracts/rc-command";
-import { createRouter, authedQuery } from "./middleware";
-import { env } from "./lib/env";
+import { createRouter } from "./middleware";
+import { rcMember, rcMemberMutation } from "./rc/gate";
 import { notifyComputer } from "./rc/hub";
 import { getRcCommandStore, RcCommandStoreError, type RcCommand } from "./rc/command-store";
 import { getRcStore } from "./rc/store";
 
-const owned = authedQuery.use(async ({ ctx, next }) => {
-  ctx.resHeaders.set("Cache-Control", "no-store");
-  return next();
-});
-const mutation = owned.use(async ({ ctx, next }) => {
-  const expected = new URL(env.publicBaseUrl || ctx.req.url).origin;
-  if (ctx.req.method !== "POST" || ctx.req.headers.get("origin") !== expected || ctx.req.headers.get("sec-fetch-site") === "cross-site")
-    throw new TRPCError({ code: "FORBIDDEN", message: "Send remote operations from this website's signed-in page." });
-  return next();
-});
+// Only invited members who accepted the current terms (rc/gate.ts); a
+// mutation must also come from this website's own signed-in page.
+const owned = rcMember;
+const mutation = rcMemberMutation;
 
 export function describeCommand(row: RcCommand, now = new Date()) {
   const envelope = JSON.parse(row.payload) as RcCommandEnvelope;

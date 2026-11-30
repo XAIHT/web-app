@@ -11,6 +11,7 @@ import {
 } from "./kimi/auth";
 import { Paths } from "@contracts/constants";
 import { registerRcRoutes } from "./rc/http";
+import { startRcUpkeep } from "./rc/upkeep";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
 
@@ -44,4 +45,6 @@ async function startServer() {
   serve({ fetch: app.fetch, port }, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
+  // Tlamatini-RC: the 30-day record limit and the administrator check.
+  startRcUpkeep();
 }
