@@ -7,7 +7,7 @@ approval never grants Windows administrator rights or access to another person's
 local Tlamatini accounts.
 
 This implementation ships in Tlachihuani **1.2.0** and works with both Tlamatini
-editions at their latest released version, **1.99.0**. Publishing the matching
+editions at their latest released version, **1.103.0**. Publishing the matching
 website and installing rebuilt native binaries are separate rollout steps.
 
 ## Connection model

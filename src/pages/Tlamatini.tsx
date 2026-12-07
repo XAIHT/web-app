@@ -7,6 +7,7 @@ import SetupVideo from '@/components/SetupVideo';
 import Footer from '@/components/Footer';
 import TerminaterShowcase from '@/components/TerminaterShowcase';
 import LiveEditorShowcase from '@/components/LiveEditorShowcase';
+import VoiceModeShowcase from '@/components/VoiceModeShowcase';
 import { developerInstallation, installationSteps } from '@/i18n/installation';
 import EditionDetails, { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useLanguage, useT } from '@/i18n/context';
@@ -18,6 +19,7 @@ export default function Tlamatini() {
     <div className="min-h-screen" style={{ background: '#0a0a0a' }}>
       <Navigation dark />
       <TlamatiniHero />
+      <VoiceModeShowcase />
       <LiveEditorShowcase />
       <TerminaterShowcase />
       <TlamatiniPresence />

@@ -1,6 +1,7 @@
 # Website refresh — Tlamatini 1.99.0
 
-**Tlamatini 1.99.0 is the latest released version** in English and Spanish, with
+Historical record: the latest released version is now [Tlamatini 1.103.0](tlamatini-1.103.0.md).
+This refresh presented **1.99.0** in English and Spanish, with
 **Tlachihuani 1.2.0** as its companion for phone prompts. The website uses one
 version with edition-specific release, installer, source archive and documentation
 links. Its existing design, components, imagery and animations are preserved.

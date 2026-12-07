@@ -251,7 +251,7 @@ describe('Tlamatini current release website truth contract', () => {
       editions.en.tag, '87 agents', '111 built-in Multi-Turn tools', '29 skills',
       'NetSpeed-Calculator', 'Blue-hat', 'WAL-safe', 'Googler', 'MCP Adder',
       'Unreal Engine', 'Blender', 'STM32er', 'ESP32er', 'Talker', 'Whisperer',
-      'PPTXer', 'Context Governor', '256-call', 'Compact mode',
+      'PPTXer', 'Context Governor', '256-call', 'Compact mode', 'Voice Mode',
     ]) {
       expect(english).toContain(required);
     }
