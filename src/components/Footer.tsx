@@ -1,10 +1,18 @@
 import { Download } from 'lucide-react';
+import { useLocation } from 'react-router';
+import Link from '@/components/LocalizedLink';
+import CompanionDownload from '@/components/CompanionDownload';
 import { EditionLabel } from '@/components/EditionDetails';
-import { useEdition, useT } from '@/i18n/context';
+import { useEdition, useT, useLanguage } from '@/i18n/context';
+import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
+import { tlachihuaniCopy } from '@/i18n/tlachihuani';
 
 export default function Footer() {
   const t = useT();
   const edition = useEdition();
+  const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const isCompanion = pathname === '/tlachihuani';
   return (
     <footer style={{ background: '#111', borderTop: '1px solid #222' }}>
       {/* CTA Area */}
@@ -34,6 +42,7 @@ export default function Footer() {
           </a>
           <a href={edition.docsUrl} target="_blank" rel="noopener noreferrer" className="xaiht-btn xaiht-btn-outline">{t.edition.guide}</a>
         </div>
+        {pathname !== '/tlachihuani' && <CompanionDownload />}
       </div>
 
       {/* Footer Row */}
@@ -45,17 +54,20 @@ export default function Footer() {
           XAIHT
         </span>
         <div className="flex items-center justify-center flex-wrap gap-6">
+          <Link to="/tlachihuani" className="text-sm text-[#7ddfcf] hover:text-[#f0f0f0] transition-colors">Tlachihuani</Link>
           <a
-            href={edition.repoUrl}
+            href={isCompanion ? tlachihuaniRelease.repoUrl : edition.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors"
           >
-            {t.edition.repository}
+            {isCompanion ? tlachihuaniCopy[lang].repository : t.edition.repository}
           </a>
-          <a href={edition.docsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors">{t.edition.guide}</a>
+          {isCompanion
+            ? <Link to={tlachihuaniRelease.guideUrl} className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors">{tlachihuaniCopy[lang].guide}</Link>
+            : <a href={edition.docsUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors">{t.edition.guide}</a>}
           <a
-            href={edition.issuesUrl}
+            href={isCompanion ? tlachihuaniRelease.issuesUrl : edition.issuesUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors"

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LanguageContext } from './context';
 import { editions, isLang, localizePath, type Lang } from './editions';
+import { tlachihuaniCopy } from './tlachihuani';
 
 const STORAGE_KEY = 'xaiht-lang';
 
@@ -24,12 +25,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = `XAIHT | Tlamatini | ${editions[lang].label}`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', lang === 'es'
+    const isCompanion = location.pathname === '/tlachihuani';
+    document.title = isCompanion
+      ? `XAIHT | Tlachihuani | ${tlachihuaniCopy[lang].label}`
+      : `XAIHT | Tlamatini | ${editions[lang].label}`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', isCompanion
+      ? tlachihuaniCopy[lang].intro
+      : lang === 'es'
       ? `Tlamatini ${editions.es.tag} en español: trabaja con documentos en pestañas, elige el contexto del chat y aprende con Live Editor. Controla Unreal Engine y Blender, programa STM32 y ESP32, habla y escucha.`
       : `Tlamatini ${editions.en.tag} in English: work across document tabs, choose chat context, and learn with Live Editor. Control Unreal Engine and Blender, program STM32 and ESP32, speak and listen.`);
     try { window.localStorage.setItem(STORAGE_KEY, lang); } catch { /* Optional persistence. */ }
-  }, [lang]);
+  }, [lang, location.pathname]);
 
   useEffect(() => {
     if (!isLang(requested)) {

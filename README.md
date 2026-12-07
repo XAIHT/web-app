@@ -39,7 +39,7 @@ needs a fitting NVIDIA card (she offers her voice files once); other computers u
 browser voice. Voice Mode uses the microphone of the device showing the page, so it
 needs `localhost` or HTTPS. The Home, Tlamatini and Launch pages open their showcases
 with the animated Voice Mode stage. The local Remote-Controller page begins with the
-xaiht.org phone setup, and the companion **Tlachihuani 1.2.0** keeps a computer key
+xaiht.org phone setup, and the companion **Tlachihuani 1.2.1** keeps a computer key
 while its Google account waits for approval.
 
 Carried from 1.97.0: keep up to **32 documents**
@@ -63,6 +63,22 @@ edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
 
 ### Approved Google users and remote access
+
+The public **Tlachihuani** page at `/tlachihuani?lang=en` or
+`/tlachihuani?lang=es` introduces the optional Windows companion without requiring
+sign-in. The homepage promotes it near the overview and after the existing Voice
+Mode, Live Editor and Terminater showcases. Navigation, footer and Tlamatini's
+installation area link to the page while preserving the selected language.
+
+It explains Remote-Controller, Torrenter, Flow Pills, XT controls and HandGI,
+with administrator installation requirements, local account consent, setup steps
+and an accurate HTTPS privacy explanation. The original XT artwork is retained;
+the connection diagram is illustrative, not a live status display.
+
+Companion links are centralized in `src/lib/tlachihuani-release.ts`, independently
+of the two Tlamatini installers. They open the verified GitHub release list rather
+than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
+for publication and validation details.
 
 Tlamatini-RC now has a database-backed approval list for a small group (20 approved
 members by default). Administrators approve email invitations or sign-in requests
@@ -406,6 +422,14 @@ The landing page (`src/pages/Home.tsx`). A GSAP `ScrollTrigger` storyboard: an A
 ### 4.2. Tlamatini (`/tlamatini`)
 
 The product page (`src/pages/Tlamatini.tsx`): a hero, an overview, feature cards (each with imagery from `public/images/`), a step-by-step installation walkthrough mirroring the app's own Quickstart (Ollama, model pulls, clone/venv/migrate/run), the agent families, and a tech-stack grid. This page is the on-site copy of the [product README](https://github.com/XAIHT/Tlamatini).
+
+### 4.2.1. Tlachihuani (`/tlachihuani`)
+
+`src/pages/Tlachihuani.tsx` is the public companion product page. Bilingual copy is
+typed in `src/i18n/tlachihuani.ts`; its responsive showcase and teaser share scoped
+styles in `src/components/TlachihuaniShowcase.css`. It uses the existing navigation,
+language switch and footer, with a Tlachihuani-specific GitHub destination in the
+header. `/tlamatini-rc` remains the separately authorized remote-control interface.
 
 ### 4.3. Login (`/login`) and NotFound
 

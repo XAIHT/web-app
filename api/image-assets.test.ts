@@ -14,6 +14,7 @@ type ImageAsset = {
   outputBytes: number;
   sourceSha256: string;
   outputSha256: string;
+  lossless?: boolean;
 };
 
 const manifest = JSON.parse(readFileSync(resolve('assets/image-manifest.json'), 'utf8')) as {
@@ -29,8 +30,8 @@ describe('WebP delivery', () => {
   it('ships every raster image as WebP, without duplicate PNG/JPEG payloads', () => {
     const publicFiles = files('public/images');
     expect(publicFiles.filter((file) => /\.(png|jpe?g|gif|bmp|tiff?)$/i.test(file))).toEqual([]);
-    expect(manifest.assets).toHaveLength(38);
-    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(38);
+    expect(manifest.assets).toHaveLength(39);
+    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(39);
     expect(publicFiles.filter((file) => file.endsWith('.webp')).sort())
       .toEqual(manifest.assets.map((asset) => asset.destination).sort());
     expect(manifest.outputBytes).toBeLessThan(manifest.sourceBytes * 0.5);
@@ -61,9 +62,19 @@ describe('WebP delivery', () => {
       const originalAlpha = await sharp(source).autoOrient().ensureAlpha().extractChannel('alpha').raw().toBuffer();
       const outputAlpha = await sharp(output).ensureAlpha().extractChannel('alpha').raw().toBuffer();
       expect(outputAlpha.equals(originalAlpha)).toBe(true);
+      if (asset.lossless) {
+        const originalPixels = await sharp(source).autoOrient().ensureAlpha().raw().toBuffer();
+        const outputPixels = await sharp(output).ensureAlpha().raw().toBuffer();
+        expect(outputPixels.equals(originalPixels)).toBe(true);
+      }
       await expect(sharp(output).raw().toBuffer()).resolves.toBeInstanceOf(Buffer);
     });
   }
+
+  it('delivers the original XT artwork with lossless encoding', () => {
+    expect(manifest.assets.find((asset) => asset.destination === 'public/images/tlachihuani/xt.webp'))
+      .toMatchObject({ source: 'assets/image-sources/tlachihuani/xt.png', width: 128, height: 128, lossless: true });
+  });
 
   it('resolves literal and dynamically assembled gallery references', () => {
     for (const file of [...files('src').filter((file) => /\.(tsx?|css)$/.test(file)), 'index.html', 'README.md']) {

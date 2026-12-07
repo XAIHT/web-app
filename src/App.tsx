@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router';
 import Home from './pages/Home';
 import Tlamatini from './pages/Tlamatini';
+import Tlachihuani from './pages/Tlachihuani';
 import Launch from './pages/Launch';
 import Login from './pages/Login';
 import TlamatiniRC from './pages/TlamatiniRC';
@@ -11,6 +12,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/tlamatini" element={<Tlamatini />} />
+      <Route path="/tlachihuani" element={<Tlachihuani />} />
       <Route path="/launch" element={<Launch />} />
       <Route path="/login" element={<Login />} />
       <Route path="/tlamatini-rc" element={<TlamatiniRC />} />

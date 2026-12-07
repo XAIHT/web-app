@@ -9,6 +9,7 @@ import TerminaterShowcase from '@/components/TerminaterShowcase';
 import LiveEditorShowcase from '@/components/LiveEditorShowcase';
 import VoiceModeShowcase from '@/components/VoiceModeShowcase';
 import { developerInstallation, installationSteps } from '@/i18n/installation';
+import CompanionDownload from '@/components/CompanionDownload';
 import EditionDetails, { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useLanguage, useT } from '@/i18n/context';
 
@@ -420,6 +421,7 @@ function TlamatiniInstallation() {
       </p>
       <SetupVideo featured />
       <EditionDetails />
+      <CompanionDownload />
       <div className="space-y-8">
         {steps.map((step, i) => (
           <div key={step.id} className="reveal-item">

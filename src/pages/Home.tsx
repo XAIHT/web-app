@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import TerminaterShowcase from '@/components/TerminaterShowcase';
 import LiveEditorShowcase from '@/components/LiveEditorShowcase';
 import VoiceModeShowcase from '@/components/VoiceModeShowcase';
+import TlachihuaniShowcase, { TlachihuaniTeaser } from '@/components/TlachihuaniShowcase';
 import AsciiIntro from '@/components/AsciiIntro';
 import { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useT } from '@/i18n/context';
@@ -21,9 +22,11 @@ export default function Home() {
       <Navigation />
       <AsciiIntro />
       <OverviewSection />
+      <TlachihuaniTeaser />
       <VoiceModeShowcase />
       <LiveEditorShowcase />
       <TerminaterShowcase />
+      <TlachihuaniShowcase />
       <VisionMissionSection />
       <ArchitectureSection />
       <WorkflowSection />

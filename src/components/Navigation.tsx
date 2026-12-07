@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useEdition, useLanguage, useT } from '@/i18n/context';
 import LanguageSwitch from '@/components/LanguageSwitch';
 import './Navigation.css';
+import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 
 interface NavigationProps {
   dark?: boolean;
@@ -23,6 +24,9 @@ export default function Navigation({ dark = false }: NavigationProps) {
   const edition = useEdition();
   const isHome = location.pathname === '/';
   const isTlamatini = location.pathname === '/tlamatini';
+  const isTlachihuani = location.pathname === '/tlachihuani';
+  const repositoryUrl = isTlachihuani ? tlachihuaniRelease.repoUrl : edition.repoUrl;
+  const repositoryName = isTlachihuani ? 'Tlachihuani' : edition.repository;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 80);
@@ -60,6 +64,7 @@ export default function Navigation({ dark = false }: NavigationProps) {
         {lang === 'es' ? 'Lanzamiento' : 'Launch'}
       </Link>
       <Link to="/tlamatini" onClick={closeMenu} className={`nav-link ${isTlamatini ? 'active' : ''}`}>{t.nav.tlamatini}</Link>
+      <Link to="/tlachihuani" onClick={closeMenu} className={`nav-link ${isTlachihuani ? 'active' : ''}`} aria-current={isTlachihuani ? 'page' : undefined}>Tlachihuani</Link>
       {isAuthenticated && <Link to="/tlamatini-rc" onClick={closeMenu}
         className={`nav-link ${location.pathname === '/tlamatini-rc' ? 'active' : ''}`}>{t.nav.remote}</Link>}
     </>
@@ -83,8 +88,8 @@ export default function Navigation({ dark = false }: NavigationProps) {
         <div className="site-navigation-links">{pageLinks}</div>
         <div className="site-navigation-actions">
           <LanguageSwitch />
-          <a href={edition.repoUrl} target="_blank" rel="noopener noreferrer" className="site-github"
-            aria-label={`GitHub · ${edition.repository} · ${edition.language}`} title={`XAIHT / ${edition.repository}`}>
+          <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="site-github"
+            aria-label={`GitHub · ${repositoryName}`} title={`XAIHT / ${repositoryName}`}>
             <Github size={18} aria-hidden="true" /><span>GitHub</span>
           </a>
           <div className="site-account">{account}</div>
@@ -98,9 +103,9 @@ export default function Navigation({ dark = false }: NavigationProps) {
       {menuOpen && <div id="site-mobile-menu" className="site-mobile-menu">
         <div className="site-mobile-links">{pageLinks}</div>
         <div className="site-mobile-product">
-          <span>{edition.label} · {edition.tag}</span>
-          <a href={edition.repoUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
-            <Github size={17} aria-hidden="true" />{edition.repository}
+          <span>{isTlachihuani ? `Tlachihuani · v${tlachihuaniRelease.version}` : `${edition.label} · ${edition.tag}`}</span>
+          <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+            <Github size={17} aria-hidden="true" />{repositoryName}
           </a>
           {account}
         </div>

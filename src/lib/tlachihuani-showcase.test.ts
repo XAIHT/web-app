@@ -1,0 +1,53 @@
+import { createElement, type ComponentType } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import TlachihuaniShowcase, { CompanionFeatures, TlachihuaniTeaser } from '@/components/TlachihuaniShowcase';
+import CompanionDownload from '@/components/CompanionDownload';
+import { LanguageContext } from '@/i18n/context';
+import { tlachihuaniCopy } from '@/i18n/tlachihuani';
+import { editions, type Lang } from '@/i18n/editions';
+import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
+
+function render(lang: Lang, component: ComponentType<{ compact?: boolean }>) {
+  return renderToStaticMarkup(createElement(LanguageContext.Provider, {
+    value: { lang, setLang: () => {}, toggle: () => {} },
+  }, createElement(MemoryRouter, {}, createElement(component))));
+}
+
+describe('Tlachihuani public companion', () => {
+  it.each(['en', 'es'] as const)('keeps %s on the public product and RC routes', lang => {
+    const html = render(lang, TlachihuaniShowcase);
+    expect(html).toContain(`href="/tlachihuani?lang=${lang}"`);
+    expect(html).toContain(`href="/tlamatini-rc?lang=${lang}"`);
+    expect(html).toContain(tlachihuaniCopy[lang].requirement);
+    expect(html).toContain('aria-labelledby="xt-showcase-title"');
+    for (const component of [TlachihuaniTeaser, CompanionDownload]) {
+      const entry = render(lang, component);
+      expect(entry).toContain(`href="/tlachihuani?lang=${lang}"`);
+      expect(entry).toContain('/images/tlachihuani/xt.webp');
+      expect(entry).not.toContain('href="/login');
+    }
+  });
+
+  it.each(['en', 'es'] as const)('renders every capability with its paired %s description', lang => {
+    const html = render(lang, CompanionFeatures);
+    expect(tlachihuaniCopy[lang].features.map(f => f.id)).toEqual(['remote', 'downloads', 'flows', 'tray', 'gestures']);
+    for (const feature of tlachihuaniCopy[lang].features) {
+      expect(html).toContain(feature.title);
+      expect(feature.desc.trim().length).toBeGreaterThan(40);
+    }
+    expect(html.match(/<article\b/g)).toHaveLength(5);
+    expect(html).not.toMatch(/undefined|\[object Object\]/);
+  });
+
+  it('keeps the companion download separate from either Tlamatini installer', () => {
+    const url = new URL(tlachihuaniRelease.downloadUrl);
+    expect(url.protocol).toBe('https:');
+    expect(url.hostname).toBe('github.com');
+    expect(url.pathname).toBe('/angelahack1/Tlachihuani/releases');
+    expect(tlachihuaniRelease.guideUrl).toBe('/tlachihuani#setup');
+    expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.en.installerUrl);
+    expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
+  });
+});

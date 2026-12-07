@@ -187,9 +187,12 @@ describe('Tlamatini current release website truth contract', () => {
       expect(translations[lang].terminater.requirement).toBe('Windows 11 x64');
       expect(translations[lang].home.tools.items.find(item => item.id === 'browser_desktop')?.desc).toContain('Windows 11 x64');
     }
-    for (const path of ['src/components/Navigation.tsx', 'src/components/Footer.tsx', 'src/pages/Home.tsx']) {
-      expect(readFileSync(resolve(path), 'utf8')).toContain('href={edition.repoUrl}');
-    }
+    expect(readFileSync(resolve('src/pages/Home.tsx'), 'utf8')).toContain('href={edition.repoUrl}');
+    const navigation = readFileSync(resolve('src/components/Navigation.tsx'), 'utf8');
+    expect(navigation).toContain('isTlachihuani ? tlachihuaniRelease.repoUrl : edition.repoUrl');
+    expect(navigation).toContain('href={repositoryUrl}');
+    const footer = readFileSync(resolve('src/components/Footer.tsx'), 'utf8');
+    expect(footer).toContain('href={isCompanion ? tlachihuaniRelease.repoUrl : edition.repoUrl}');
     for (const path of ['src/components/LiveEditorShowcase.tsx', 'src/components/TerminaterShowcase.tsx']) {
       expect(readFileSync(resolve(path), 'utf8')).toContain('href={edition.installerUrl}');
     }
