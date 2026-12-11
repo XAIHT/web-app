@@ -6,8 +6,9 @@ Each person owns their website computer entries and conversations. Website
 approval never grants Windows administrator rights or access to another person's
 local Tlamatini accounts.
 
-This implementation ships in Tlachihuani **1.2.0** and works with both Tlamatini
-editions at their latest released version, **1.103.0**. Publishing the matching
+This implementation first shipped in Tlachihuani **1.2.0**; the latest Tlachihuani
+release is **1.4.0**. It works with both Tlamatini editions at their latest released
+version, **1.105.1**. Publishing the matching
 website and installing rebuilt native binaries are separate rollout steps.
 
 ## Connection model
@@ -78,7 +79,7 @@ workflow. Capacity admission is serialized in MySQL across server instances.
 ## Member: connect a computer
 
 1. Sign in with Google, request access if needed, and wait for approval.
-2. Install Tlachihuani 1.2.0 and the desired Tlamatini edition. Open XT and start
+2. Install Tlachihuani 1.4.0 and the desired Tlamatini edition. Open XT and start
    **Services → Remote-Controller → Start server**. Open Tlamatini normally and
    sign into the intended local account.
 3. In Tlamatini, open **Panels → Tlachihuani · Remote-Controller**, then enable the
@@ -126,7 +127,7 @@ permiso, selecciona **Solicitar acceso**. Una persona administradora puede aprob
 tu solicitud o autorizar tu correo desde **Administrar acceso remoto**. El límite
 inicial es de 20 personas autorizadas; autorizar un correo no envía mensajes.
 
-Cada persona conecta sus propias computadoras. Instala Tlachihuani 1.2.0, inicia
+Cada persona conecta sus propias computadoras. Instala Tlachihuani 1.4.0, inicia
 Remote-Controller en XT, abre Tlamatini e inicia sesión con tu cuenta local. En
 **Paneles → Tlachihuani · Remote-Controller**, habilita esa cuenta. Agrega la
 computadora en el sitio, copia su clave de conexión en XT y autoriza únicamente

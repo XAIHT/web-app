@@ -43,6 +43,9 @@ and HandGI. Maintain these distinctions when updating the copy:
   or Tlamatini chat.
 - HandGI processes camera images locally and needs compatible camera/hardware.
   It can be paused or stopped. Do not promise that starting all services excludes it.
+- In Tlachihuani 1.4.0 a new Windows user starts with three HandGI gestures, Close,
+  Maximize-Window and Open Start, and hand control starts paused. An existing gesture
+  library takes precedence. Live-camera accuracy still depends on the user's camera.
 - English and Spanish account bindings are distinct even with matching usernames.
 
 The diagram is an illustration of the connection, not a live dashboard or an
@@ -61,17 +64,20 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.2.1** and Tlamatini **1.103.0** retain their separate version
-numbers. This addition does not bump either product.
+Tlachihuani **1.4.0** and Tlamatini **1.105.1** retain their separate version
+numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
+the Tlamatini-RC setup guide; the 10 December 2026 refresh presents both versions.
 
-The companion repository is `angelahack1/Tlachihuani`. The CTA says **View Windows
+The companion repository is `XAIHT/Tlachihuani`. The former `angelahack1/Tlachihuani`
+repository was retired on 10 December 2026 and its links now return 404, so every
+companion link comes from `src/lib/tlachihuani-release.ts`. The CTA says **View Windows
 releases / Ver versiones para Windows** and opens its releases index. Do not
 construct an unverified ZIP filename or point to a Tlamatini installer. The setup
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-On 7 December 2026, the public releases check exposed v0.2.1 but no v1.2.1 release
-asset. The neutral releases-index CTA deliberately avoids promising a nonexistent
+On 7 December 2026, the public releases check of the former repository exposed v0.2.1
+but no v1.2.1 release asset. The neutral releases-index CTA deliberately avoids promising a nonexistent
 direct download. Recheck actual asset URLs before replacing it with a direct ZIP.
 
 ## Branding and image maintenance
@@ -126,3 +132,12 @@ in to Google, send remote prompts, grant account access or deploy the website.
   the five viewport widths above, with no page JavaScript errors. This checks
   responsive browser layouts, not native Safari or physical phone execution.
 - Git whitespace check: passed. Nothing was committed or deployed.
+
+### Recorded result · 10 December 2026
+
+- Tlachihuani 1.4.0 and the move to `XAIHT/Tlachihuani`: TypeScript check, ESLint on
+  the changed files, the full test suite (259 passed, 13 skipped), the production
+  build and the Git whitespace check passed.
+- Headed Chrome against the production build: 46 checkpoints passed in both languages
+  at 1400 and 390 CSS pixels, with no page script error. See
+  [the 1.105.1 website refresh](tlamatini-1.105.1.md) for the full list.

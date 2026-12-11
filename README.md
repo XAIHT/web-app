@@ -26,21 +26,30 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Latest product release: Tlamatini 1.103.0
+### Latest product release: Tlamatini 1.105.1
 
 English and Spanish present the same released version. **Voice Mode is the crown
 jewel**: press **Talk** (between Mic and Send, or Ctrl+Alt+V) and talk with her like a
-person. She answers in her own voice sentence by sentence, keeps listening while she
-speaks, pauses within about a quarter of a second when you talk over her, lets a quick
-"mm-hm" pass and obeys spoken commands ("Stop", "Wait", "Repeat that"). With
-Multi-Turn on, a spoken request runs her full chain of tools, and you can steer her by
-voice, or with the new **Steer** button beside Cancel, while she works. Her own voice
-needs a fitting NVIDIA card (she offers her voice files once); other computers use the
-browser voice. Voice Mode uses the microphone of the device showing the page, so it
-needs `localhost` or HTTPS. The Home, Tlamatini and Launch pages open their showcases
-with the animated Voice Mode stage. The local Remote-Controller page begins with the
-xaiht.org phone setup, and the companion **Tlachihuani 1.2.1** keeps a computer key
-while its Google account waits for approval.
+person. New in 1.105.1, she waits until you finish a long request: after 5 seconds of
+speech only your preset's sound-gate silence ends the turn, for up to three minutes,
+and up to 12,000 characters of it reach her. Since 1.105.0, clicking **Talk** silences
+the avatar at once, and setup installs exactly in the folder you type, with **Abort
+installation** undoing every change. She answers in her own voice sentence by
+sentence, keeps listening while she speaks, pauses within about a quarter of a second
+when you talk over her, lets a quick "mm-hm" pass and obeys spoken commands ("Stop",
+"Wait", "Repeat that"). With Multi-Turn on, a spoken request runs her full chain of
+tools, and you can steer her by voice, or with the **Steer** button beside Cancel,
+while she works. Her own voice needs a fitting NVIDIA card (she offers her voice files
+once); other computers use the browser voice. Voice Mode uses the microphone of the
+device showing the page, so it needs `localhost` or HTTPS. The Home, Tlamatini and
+Launch pages open their showcases with the animated Voice Mode stage.
+
+The companion **Tlachihuani 1.4.0** starts new users with three HandGI gestures
+(Close, Maximize-Window and Open Start) and hand control paused. Its links point to
+[XAIHT/Tlachihuani](https://github.com/XAIHT/Tlachihuani); the former
+`angelahack1/Tlachihuani` repository was retired. The local Remote-Controller page
+begins with the xaiht.org phone setup, and XT keeps a computer key while its Google
+account waits for approval.
 
 Carried from 1.97.0: keep up to **32 documents**
 in the Canvas, with independent edits, undo history, Markdown views and PDF reading
@@ -53,11 +62,11 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-1.103.0.md), the
-[1.99.0 refresh](docs/tlamatini-1.99.0.md) and the [1.97.0 refresh](docs/tlamatini-1.97.0.md)
-for scope and validation.
+See [the website release notes](docs/tlamatini-1.105.1.md), the
+[1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
+and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish download controls use their respective **v1.103.0**
+The English and Spanish download controls use their respective **v1.105.1**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
@@ -75,8 +84,8 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts`, independently
-of the two Tlamatini installers. They open the verified GitHub release list rather
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.4.0**,
+repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
 than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
 for publication and validation details.
 
@@ -110,7 +119,7 @@ The header selects both the website language and the application edition:
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **1.103.0**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **1.105.1**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.

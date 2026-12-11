@@ -1,7 +1,7 @@
 # Website refresh — Tlamatini 1.103.0
 
-**Tlamatini 1.103.0 is the latest released version** (6 December 2026), in English
-and Spanish. This refresh makes **Voice Mode** the crown jewel of the website: a new
+Historical record: the latest released version is now [Tlamatini 1.105.1](tlamatini-1.105.1.md).
+**Tlamatini 1.103.0** was released on 6 December 2026, in English and Spanish. This refresh makes **Voice Mode** the crown jewel of the website: a new
 section, placed before the Live Editor and Terminater showcases on the Home,
 Tlamatini and Launch pages, shows her talking with you the way a person does. The
 site keeps one version, with edition-specific release, installer, source archive

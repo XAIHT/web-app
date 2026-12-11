@@ -45,9 +45,16 @@ describe('Tlachihuani public companion', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
     expect(url.hostname).toBe('github.com');
-    expect(url.pathname).toBe('/angelahack1/Tlachihuani/releases');
+    expect(url.pathname).toBe('/XAIHT/Tlachihuani/releases');
     expect(tlachihuaniRelease.guideUrl).toBe('/tlachihuani#setup');
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.en.installerUrl);
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
+  });
+
+  it('names Tlachihuani 1.4.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.4.0');
+    for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
+      expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
+    }
   });
 });
