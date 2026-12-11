@@ -46,6 +46,11 @@ Its design, imagery and animations are unchanged.
   campaign documents name 1.105.1 and 1.4.0. The claims ledger gains rows for the
   long-request sound gate, the avatar taking turns, the setup window and the HandGI
   gestures on first use.
+- The campaign research paper (`campaign/paper/`: Markdown, PDF and its text copy) and
+  both campaign decks (`campaign/decks/`) name Tlamatini 1.105.1 and the 10 December
+  2026 review instead of 1.97.0. The paper generator `generate_impact_paper.py` now
+  reproduces the published PDF: before the version change, its rebuilt text matched the
+  23 November PDF exactly on all 15 pages.
 - The earlier refresh records (1.92.4, 1.93.5, 1.97.0, 1.99.0 and 1.103.0) point here
   as the latest release. The 1.99.0 record's Tlachihuani 1.2.0 link now uses XAIHT.
 - Tests: `api/editions.test.ts` pins `1.105.1`; `src/lib/tlachihuani-showcase.test.ts`
@@ -85,6 +90,11 @@ deployment was performed.
   Vite reports the existing large-chunk warning: the main JavaScript bundle is about
   1,008 kB minified, 323 kB gzipped.
 - `git diff --check`: passed.
+- Campaign paper: rebuilt with the carried Tlamatini Python; a page-by-page text comparison
+  with the previous PDF shows only the five version and date lines changed, still 15 pages.
+  Campaign decks: only five slide labels and two file-property lines changed (same package
+  parts, same order); PowerPoint opened both decks (18 and 20 slides) and rendered every
+  changed slide with its new label on one line.
 - GitHub: both installer assets the site links exist in the v1.105.1 releases
   (`Tlamatini_Release_v1.105.1_Win11x64.zip`, 1,477,524,389 bytes;
   `Tlamatini-Spanish_Release_v1.105.1_Win11x64.zip`, 1,514,585,777 bytes).

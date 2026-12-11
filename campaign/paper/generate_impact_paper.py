@@ -88,7 +88,7 @@ def body_page(canvas, doc):
     canvas.setFillColor(MUTED)
     canvas.drawRightString(PAGE_W - MARGIN_X, PAGE_H - 10.2 * mm, "PROSPECTIVE IMPACT ASSESSMENT")
     canvas.line(MARGIN_X, 12 * mm, PAGE_W - MARGIN_X, 12 * mm)
-    canvas.drawString(MARGIN_X, 8.2 * mm, "Evidence snapshot: 15 July 2026")
+    canvas.drawString(MARGIN_X, 8.2 * mm, "External research: 15 July 2026")
     canvas.drawRightString(PAGE_W - MARGIN_X, 8.2 * mm, str(doc.page))
     canvas.restoreState()
 
@@ -97,7 +97,7 @@ def styles():
     sample = getSampleStyleSheet()
     return {
         "cover_kicker": ParagraphStyle("CoverKicker", fontName="Helvetica-Bold", fontSize=9, leading=11, textColor=JADE, spaceAfter=10),
-        "cover_title": ParagraphStyle("CoverTitle", fontName="Helvetica-Bold", fontSize=29, leading=31, textColor=CHALK, spaceAfter=14),
+        "cover_title": ParagraphStyle("CoverTitle", fontName="Helvetica-Bold", fontSize=22.17, leading=25.72, textColor=CHALK, spaceAfter=14),
         "cover_subtitle": ParagraphStyle("CoverSubtitle", fontName="Helvetica", fontSize=12.5, leading=18, textColor=colors.HexColor("#D4D9D5"), spaceAfter=16),
         "cover_meta": ParagraphStyle("CoverMeta", fontName="Helvetica", fontSize=8.5, leading=13, textColor=colors.HexColor("#AAB2AE")),
         "h1": ParagraphStyle("PaperH1", parent=sample["Heading1"], fontName="Helvetica-Bold", fontSize=19, leading=23, textColor=INK, spaceBefore=13, spaceAfter=8, keepWithNext=True),
@@ -182,11 +182,11 @@ def infrastructure_drawing():
 def snapshot_table(style):
     data = [
         ["Verified product snapshot", "Value", "Meaning"],
-        ["Release", "v1.41.3", "Live source/tag resolution"],
-        ["Workflow agents", "85", "Plain-Python agent programs"],
-        ["Multi-Turn tools", "94", "62 wrapped + 20 core + 12 ACPX/skill"],
-        ["Skills", "27", "Inspectable SKILL.md playbooks"],
-        ["Effective authored lines", "176,259", "Generator-derived source inventory"],
+        ["Release", "1.105.1", "Existing released version"],
+        ["Workflow agents", "87", "Plain-Python agent programs"],
+        ["Multi-Turn tools", "111", "68 wrapped + 21 core + 12 ACPX + 10 MCP"],
+        ["Skills", "29", "Inspectable SKILL.md playbooks"],
+        ["Effective authored lines", "385,010", "Generator-derived source inventory"],
     ]
     table = Table(data, colWidths=[50 * mm, 30 * mm, 84 * mm], repeatRows=1)
     table.setStyle(TableStyle([
@@ -351,9 +351,9 @@ def build():
     story = [
         Spacer(1, 24 * mm),
         Paragraph("XAIHT RESEARCH / PROSPECTIVE ASSESSMENT", style["cover_kicker"]),
-        Paragraph("Human-Commanded Agentic Operations and the Diffusion of Applied AI", style["cover_title"]),
+        Paragraph("Human-Commanded<br/>Agentic Operations<br/>and the Diffusion<br/>of Applied AI", style["cover_title"]),
         Paragraph("A prospective global and regional impact assessment of XAIHT Tlamatini", style["cover_subtitle"]),
-        Paragraph("Evidence snapshot: 15 July 2026<br/>Product snapshot: Tlamatini v1.41.3<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
+        Paragraph("External research: 15 July 2026<br/>Product review: Tlamatini 1.105.1, 10 December 2026<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
         NextPageTemplate("body"),
         PageBreak(),
     ]

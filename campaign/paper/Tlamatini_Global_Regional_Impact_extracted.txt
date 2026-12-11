@@ -7,7 +7,7 @@ of Applied AI
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 External research: 15 July 2026
-Product review: Tlamatini 1.97.0, 23 November 2026
+Product review: Tlamatini 1.105.1, 10 December 2026
 Status: scenarios and research hypotheses, not measured
 population-level outcomes
 
@@ -20,9 +20,9 @@ External research: 15 July 2026
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 Research paper and policy brief
-External research snapshot: 15 July 2026; product documentation refreshed 23 November 2026 Product
-snapshot: Tlamatini 1.97.0; 87 workflow agents; 111 built-in Multi-Turn tools; 29 skills Status: Prospective analysis.
-Tlamatini has not yet produced measured population-level economic or social outcomes.
+External research snapshot: 15 July 2026; product documentation refreshed 10 December 2026 Product
+snapshot: Tlamatini 1.105.1; 87 workflow agents; 111 built-in Multi-Turn tools; 29 skills Status: Prospective
+analysis. Tlamatini has not yet produced measured population-level economic or social outcomes.
 Abstract
 Agentic artificial intelligence is shifting the unit of value from generated content to bounded action
 across software, tools, and physical systems. This paper examines the possible global and regional
@@ -69,7 +69,7 @@ External research: 15 July 2026
 3
 action is unsafe, or the operator cannot inspect and stop the process. Conversely, a modest model can create value
 when paired with reliable tools, constrained workflows, domain knowledge, and clear responsibility.
-Tlamatini represents a broad implementation of this operating-layer thesis. The current 1.97.0 source inventory
+Tlamatini represents a broad implementation of this operating-layer thesis. The current 1.105.1 source inventory
 includes 87 workflow agents, 111 built-in Multi-Turn tools, and 29 skills. It combines hybrid project retrieval, file and
 development tools, visual workflows, explicit approval modes, hard cancellation, external Model Context Protocol
 (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct Unreal Engine and Blender
@@ -101,7 +101,7 @@ Verified product snapshot
 Value
 Meaning
 Release
-1.97.0
+1.105.1
 Existing released version
 Workflow agents
 87
@@ -646,5 +646,5 @@ United Nations Conference on Trade and Development. (2025). Technology and Innov
 Intelligence for Development. https://unctad.org/system/files/official-document/tir2025overview_en.pdf
 World Bank. (2025). Digital Progress and Trends Report 2025: Strengthening AI Foundations.
 https://www.worldbank.org/en/publication/dptr2025-ai-foundations/report
-XAIHT. (2026). Tlamatini 1.97.0 source repository and generated project dossier. Product inventory review, 23 November 2026.
+XAIHT. (2026). Tlamatini 1.105.1 source repository and generated project dossier. Product inventory review, 10 December 2026.
 https://github.com/XAIHT/Tlamatini
