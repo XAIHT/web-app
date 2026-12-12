@@ -26,7 +26,8 @@ const expectedAgentGroups = [
     'Monitor-Log', 'Monitor Netstat', 'FlowHypervisor',
   ],
   ['Parametrizer', 'FlowBacker', 'FlowCreator'],
-  ['Kyber-KeyGen', 'Kyber-Cipher', 'Kyber-DeCipher'],
+  ['KyberKeyGen', 'KyberEncryptor', 'KyberDecryptor', 'KyberSigner', 'KyberVerifSign',
+    'KyberCertIssuer', 'LegacyBufferKeys', 'Kyber-Cipher', 'Kyber-DeCipher'],
   ['TeleTlamatini'],
   ['ACPXer'],
 ] as const;
@@ -82,8 +83,8 @@ describe('Tlamatini current release website truth contract', () => {
       expect(tutor.desc).toMatch(/typing never saves or executes|escribir nunca guarda ni ejecuta/);
       expect(copy.ascii.phrases.some(phrase => phrase.includes('Interactor'))).toBe(true);
       expect(flattenAgentNames(lang).flat()).not.toContain('Interactor');
-      expect(flattenAgentNames(lang).flat()).toHaveLength(87);
-      expect(copy.home.architecture.multiTurn.desc).toContain('111');
+      expect(flattenAgentNames(lang).flat()).toHaveLength(93);
+      expect(copy.home.architecture.multiTurn.desc).toContain('117');
     }
     const launch = readFileSync(resolve('src/pages/Launch.tsx'), 'utf8');
     expect(launch.match(/Interactor/g)?.length).toBeGreaterThanOrEqual(4);
@@ -217,15 +218,38 @@ describe('Tlamatini current release website truth contract', () => {
     }
   });
 
-  it('keeps the exact 87-agent catalog in nine authoritative families', () => {
+  it('keeps the exact 93-agent catalog in nine authoritative families', () => {
     const english = flattenAgentNames('en');
     const spanish = flattenAgentNames('es');
 
     expect(english).toEqual(expectedAgentGroups);
     expect(spanish).toEqual(expectedAgentGroups);
-    expect(english.flat()).toHaveLength(87);
-    expect(new Set(english.flat()).size).toBe(87);
-    expect(english.map((group) => group.length)).toEqual([6, 4, 3, 58, 8, 3, 3, 1, 1]);
+    expect(english.flat()).toHaveLength(93);
+    expect(new Set(english.flat()).size).toBe(93);
+    expect(english.map((group) => group.length)).toEqual([6, 4, 3, 58, 8, 3, 9, 1, 1]);
+  });
+
+  it.each(['en', 'es'] as const)('keeps encryption, signatures and legacy buffers distinct in %s', lang => {
+    const copy = translations[lang];
+    const rows = copy.tlamatini.agents.groups.flatMap(group => group.agents);
+    const descriptions = new Map(rows.map(row => [row.name, row.desc]));
+    expect(rows.every(row => row.desc.trim())).toBe(true);
+    expect(descriptions.has('Kyber-KeyGen')).toBe(false);
+    expect(descriptions.get('KyberKeyGen')).toMatch(/ML-KEM-1024.*ML-DSA-87/);
+    expect(descriptions.get('KyberEncryptor')).toMatch(/ML-KEM-1024.*AES-256-GCM.*CMS/);
+    expect(descriptions.get('KyberDecryptor')).toMatch(/CMS.*(new path|otra ruta)/);
+    expect(descriptions.get('KyberSigner')).toMatch(/ML-DSA-87.*original/);
+    expect(descriptions.get('KyberVerifSign')).toMatch(/trust|confianza/);
+    expect(descriptions.get('KyberCertIssuer')).toMatch(/ML-DSA-87.*X\.509/);
+    expect(descriptions.get('LegacyBufferKeys')).toMatch(/Base64.*(private key|clave privada)/);
+    expect(descriptions.get('Kyber-Cipher')).toContain('KyberEncryptor');
+    expect(descriptions.get('Kyber-DeCipher')).toMatch(/log|registro/);
+    for (const name of ['Kyber-Cipher', 'Kyber-DeCipher', 'LegacyBufferKeys']) {
+      expect(descriptions.get(name)).not.toMatch(/AES|ML-KEM|ML-DSA/);
+    }
+    expect(copy.ascii.phrases.some(value => value.startsWith('74 '))).toBe(true);
+    expect(copy.ascii.phrases.some(value => value.startsWith('117 '))).toBe(true);
+    expect(copy.ascii.phrases.some(value => /post-quantum|poscuántic/i.test(value))).toBe(true);
   });
 
   it('keeps titles, descriptions, types, and media joined by stable identifiers', () => {
@@ -251,7 +275,7 @@ describe('Tlamatini current release website truth contract', () => {
   it('advertises the current release and crown jewels', () => {
     const english = JSON.stringify(translations.en);
     for (const required of [
-      editions.en.tag, '87 agents', '111 built-in Multi-Turn tools', '29 skills',
+      editions.en.tag, '93 agents', '117 built-in Multi-Turn tools', '29 skills',
       'NetSpeed-Calculator', 'Blue-hat', 'WAL-safe', 'Googler', 'MCP Adder',
       'Unreal Engine', 'Blender', 'STM32er', 'ESP32er', 'Talker', 'Whisperer',
       'PPTXer', 'Context Governor', '256-call', 'Compact mode', 'Voice Mode',
@@ -328,9 +352,9 @@ describe('Tlamatini current release website truth contract', () => {
   it('keeps version and inventory claims consistent on the home and launch pages', () => {
     const home = readFileSync(resolve('src/pages/Home.tsx'), 'utf8');
     const launch = readFileSync(resolve('src/pages/Launch.tsx'), 'utf8');
-    expect(home).toContain("value: '87'");
+    expect(home).toContain("value: '93'");
     expect(home).toContain("value: edition.tag");
-    expect(launch).toContain("['87', '111', '29', edition.tag]");
+    expect(launch).toContain("['93', '117', '29', edition.tag]");
     expect(launch).toContain('PPTXer');
   });
 
@@ -358,7 +382,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(copy.home.workflow.desc).toContain('.fpmt');
       expect(copy.ascii.phrases.some((phrase) => phrase.includes('Prompt Flow Panel'))).toBe(true);
       expect(copy.tlamatini.features.items.find((feature) => feature.id === 'visual_workflows')?.description).toContain('.fpmt');
-      expect(copy.tlamatini.agents.groups.flatMap((group) => group.agents)).toHaveLength(87);
+      expect(copy.tlamatini.agents.groups.flatMap((group) => group.agents)).toHaveLength(93);
     }
   });
 
@@ -673,7 +697,7 @@ describe('Tlamatini current release website truth contract', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       const visual = copy.tlamatini.features.items.find((item) => item.id === 'visual_workflows')?.description ?? '';
-      for (const term of ['87', '.flw', '.fpmt', 'User Input', 'User Commentary', 'Run output', 'Windows']) expect(visual).toContain(term);
+      for (const term of ['93', '.flw', '.fpmt', 'User Input', 'User Commentary', 'Run output', 'Windows']) expect(visual).toContain(term);
       expect(visual).toMatch(/never model context|nunca contexto del modelo/);
       const canvas = copy.home.tools.items.find((item) => item.id === 'visual_workflows')?.desc ?? '';
       expect(canvas).toMatch(/Opening never runs|Abrir nunca ejecuta/);
@@ -841,7 +865,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(vision).toMatch(/existing filename containing a comma stays intact|respeta nombres de archivo existentes con comas/);
       for (const model of ['Mistral', 'Gemma', 'DeepSeek']) expect(vision).toContain(model);
       const agents = copy.tlamatini.agents.groups.flatMap((group) => group.agents);
-      expect(agents).toHaveLength(87);
+      expect(agents).toHaveLength(93);
       expect(agents.find((agent) => agent.name === 'Image-Interpreter')?.desc).toMatch(/without duplicates|sin duplicados/);
     }
   });
@@ -1108,12 +1132,12 @@ describe('Tlamatini current release website truth contract', () => {
       /v1\.65\.\d+\b/i,
       /v1\.(?:70\.0|72\.\d|73\.\d|74\.\d|75\.\d|76\.\d|77\.\d|78\.\d|79\.\d|80\.\d|81\.\d)\b/i,
       /jcyhsiao\/qwen3\.5cloud:latest/i,
-      /\b(?:85|86|88|89) (?:workflow[ -]?)?agents\b/i,
+      /\b(?:85|86|87|88|89) (?:workflow[ -]?)?agents\b/i,
       /Zavu(?:erer)?|Gatewayer|Gateway[- ]Relayer|Node[- ]?Manager/i,
       /\b(?:Sqler|Ssher|Scper|Pser)\b/,
       /seven executable operations|siete operaciones ejecutables/i,
-      /\b(?:108|109|110) (?:built-in )?(?:Multi-Turn )?tools\b/i,
-      /\b(?:66|67) wrapped\b/i,
+      /\b(?:108|109|110|111) (?:built-in )?(?:Multi-Turn )?tools\b/i,
+      /\b(?:66|67|68) wrapped\b/i,
       /\b10 (?:seconds|segundos) (?:of |de )?silenc/i,
       /\b75 tools\b/i,
       /\b28 (?:runtime )?(?:skill|SKILL\.md)/i,

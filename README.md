@@ -44,6 +44,18 @@ once); other computers use the browser voice. Voice Mode uses the microphone of 
 device showing the page, so it needs `localhost` or HTTPS. The Home, Tlamatini and
 Launch pages open their showcases with the animated Voice Mode stage.
 
+## Local file protection
+
+[Catalog checks and reproduction steps](docs/verification/2026-12-12-pqc-catalog.md) · 12 December 2026
+
+Both languages list **93 workflow agents**, **74 chat-agent launchers**, **117 built-in Multi-Turn tools** and **29 skills**. The public catalog groups the same 93 names into nine categories. The desktop dossier groups them into thirteen.
+
+The Home and Tlamatini shortcuts lead to `/tlamatini?lang=en#kyber` or `/tlamatini?lang=es#kyber`. The spotlight groups six existing catalog entries by task. [Kyber presentation](src/lib/kyber.ts) keeps these entries out of the remaining list and links to the December 2026 NSA and NIST guidance. The NSA advisory concerns U.S. national security systems. NIST addresses public and private organizations.
+
+KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryptor and KyberDecryptor protect files in authenticated CMS envelopes. KyberSigner creates detached signatures. KyberVerifSign reports signature validity and certificate trust separately. KyberCertIssuer issues private X.509 certificates. These operations run in Tlamatini on Windows. The website relay uses HTTPS and does not provide this file protection.
+
+LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
+
 The companion **Tlachihuani 1.4.0** starts new users with three HandGI gestures
 (Close, Maximize-Window and Open Start) and hand control paused. Its links point to
 [XAIHT/Tlachihuani](https://github.com/XAIHT/Tlachihuani); the former
@@ -168,7 +180,7 @@ header control, reload, Back/Forward, downloads, and scroll-driven sections.
 
 > Tlamatini's pitch is that **the toolbelt beats the parameter count.** The website has to make that pitch *felt*, not just read.
 >
-> So instead of a flat brochure, the front page is a scroll-driven walk through the architecture — five layers, 87 agents, 29 skills — rendered over living backgrounds. The medium is the message: a local-first tool deserves a site that does real work in your browser.
+> So instead of a flat brochure, the front page is a scroll-driven walk through the architecture — five layers, 93 agents, 29 skills — rendered over living backgrounds. The medium is the message: a local-first tool deserves a site that does real work in your browser.
 
 ### ⚡ Quickstart (local dev in 5 minutes)
 
@@ -431,7 +443,7 @@ Path aliases (see `vite.config.ts`): `@` → `src`, `@contracts` → `contracts`
 
 ### 4.1. Home (`/`)
 
-The landing page (`src/pages/Home.tsx`). A GSAP `ScrollTrigger` storyboard: an ASCII intro, an overview band with headline stats (87 agents, 29 skills, the current version, 4096 max iterations), a vision/mission/concept card grid, a scroll-stacked walk through the five-layer architecture, the agent-family workflow, a tools grid, and the footer — all over a live procedural background.
+The landing page (`src/pages/Home.tsx`). A GSAP `ScrollTrigger` storyboard: an ASCII intro, an overview band with headline stats (93 agents, 29 skills, the current version, 4096 max iterations), a vision/mission/concept card grid, a scroll-stacked walk through the five-layer architecture, the agent-family workflow, a tools grid, and the footer — all over a live procedural background.
 
 ### 4.2. Tlamatini (`/tlamatini`)
 

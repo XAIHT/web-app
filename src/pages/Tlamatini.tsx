@@ -3,6 +3,8 @@ import ReactMarkdown from 'react-markdown';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
+import KyberSpotlight, { KyberLink } from '@/components/KyberSpotlight';
+import { presentAgents } from '@/lib/kyber';
 import SetupVideo from '@/components/SetupVideo';
 import Footer from '@/components/Footer';
 import TerminaterShowcase from '@/components/TerminaterShowcase';
@@ -72,7 +74,10 @@ function TlamatiniHero() {
         <p className="text-[#aaa] max-w-xl mx-auto" style={{ fontSize: '0.9375rem', lineHeight: 1.6 }}>
           {h.desc}
         </p>
-        <div className="mt-5 mb-6"><SetupVideo /></div>
+        <div className="mt-5 mb-6 flex flex-wrap justify-center gap-3">
+          <SetupVideo />
+          <KyberLink />
+        </div>
       </div>
     </section>
   );
@@ -480,7 +485,8 @@ function TlamatiniAgents() {
     '#c9a96e', '#7a9e8e', '#9e9e9e', '#8a9ec7', '#7a9e8e',
     '#c9a96e', '#c79e7a', '#b08cc7', '#c9a96e',
   ];
-  const agentGroups = ag.groups.map((group, index) => ({
+  const { featured, groups } = presentAgents(ag);
+  const agentGroups = groups.map((group, index) => ({
     ...group,
     color: groupColors[index] ?? '#9e9e9e',
   }));
@@ -499,6 +505,7 @@ function TlamatiniAgents() {
         >
           {ag.title}
         </h2>
+        <KyberSpotlight featured={featured} />
         <p className="reveal-item text-[#888] mb-10 max-w-2xl" style={{ fontSize: '1rem', lineHeight: 1.65 }}>
           {ag.desc}
         </p>

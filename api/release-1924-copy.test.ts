@@ -38,9 +38,9 @@ describe('current download and companion guidance', () => {
     expect(setup).toMatch(/No pairing code|Sin código de vinculación/);
   });
 
-  it.each(['en', 'es'] as const)('keeps the companion separate from the 87 workflow agents in %s', lang => {
+  it.each(['en', 'es'] as const)('keeps the companion separate from the 93 workflow agents in %s', lang => {
     const agents = translations[lang].tlamatini.agents.groups.flatMap(group => group.agents);
-    expect(agents).toHaveLength(87);
+    expect(agents).toHaveLength(93);
     expect(agents.filter(agent => agent.name === 'Torrenter')).toHaveLength(1);
     expect(agents.some(agent => agent.name === 'Tlachihuani')).toBe(false);
     expect(translations[lang].tlamatini.features.items.some(feature => feature.id === 'torrenter')).toBe(true);

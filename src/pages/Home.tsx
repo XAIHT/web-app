@@ -3,6 +3,7 @@ import Link from '@/components/LocalizedLink';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
+import { KyberLink } from '@/components/KyberSpotlight';
 import Footer from '@/components/Footer';
 import TerminaterShowcase from '@/components/TerminaterShowcase';
 import LiveEditorShowcase from '@/components/LiveEditorShowcase';
@@ -113,7 +114,7 @@ function OverviewSection() {
             />
             <div className="grid grid-cols-2 gap-6">
               {[
-                { label: o.stats.agents, value: '87' },
+                { label: o.stats.agents, value: '93' },
                 { label: o.stats.skills, value: '29' },
                 { label: o.stats.version, value: edition.tag },
                 { label: o.stats.iterations, value: '4096' },
@@ -135,6 +136,7 @@ function OverviewSection() {
                 </div>
               ))}
             </div>
+            <div className="mt-6 flex justify-center"><KyberLink /></div>
           </div>
         </div>
       </div>

@@ -56,8 +56,9 @@ Its design, imagery and animations are unchanged.
 - Tests: `api/editions.test.ts` pins `1.105.1`; `src/lib/tlachihuani-showcase.test.ts`
   pins version `1.4.0` and keeps every companion link in XAIHT/Tlachihuani.
 
-The Tlamatini catalog is unchanged: 87 workflow agents, 68 chat-agent launchers, 111
-built-in Multi-Turn tools and 29 skills.
+## Catalog review · 12 December 2026
+
+The [current catalog](../README.md#local-file-protection) includes 93 workflow agents, 74 chat-agent launchers, 117 built-in Multi-Turn tools and 29 skills. Six agents handle post-quantum file operations. LegacyBufferKeys remains available for older test buffers. The dated verification below covers the original website refresh.
 
 ## Source references
 

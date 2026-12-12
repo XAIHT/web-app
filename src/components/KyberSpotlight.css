@@ -1,0 +1,101 @@
+.kyber-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 12px;
+  min-height: 44px;
+  border: 1px solid #345651;
+  border-radius: 5px;
+  background: #10201fe6;
+  color: #d4e6e1;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+.kyber-link strong, .kyber-link svg { color: #85dfc9; }
+.kyber-link svg, .kyber-tasks svg { flex-shrink: 0; }
+.kyber-link:hover { border-color: #75cebb; background: #14302d; }
+.kyber-link:focus-visible, .kyber a:focus-visible { outline: 2px solid #85dfc9; outline-offset: 4px; }
+.kyber {
+  --inset: clamp(22px, 3vw, 38px);
+  margin: 28px 0 38px;
+  scroll-margin-top: 88px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #34514d;
+  background: #0e1617;
+  color: #bdcdcb;
+}
+.kyber:focus-visible { outline: 2px solid #85dfc9; outline-offset: 3px; }
+.kyber-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 30px var(--inset);
+  background: radial-gradient(ellipse at 77% 70%, #19453f88, transparent 55%), linear-gradient(110deg, #0e1a1c, #0a1316);
+}
+.kyber-intro > div { position: relative; z-index: 1; width: 66%; }
+.kyber-intro img { position: absolute; inset: 0 0 0 auto; margin: auto; width: 36%; height: 100%; object-fit: contain; }
+.kyber-label, .kyber-guidance > p {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 500 12px/1.5 'IBM Plex Mono', monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #96bcb5;
+}
+.kyber-label strong { color: #f1ca87; font-size: 15px; letter-spacing: .15em; }
+.kyber-label strong::after { content: ''; display: inline-block; width: 28px; height: 1px; background: #9c875f; margin: 0 0 5px 13px; }
+.kyber-intro h3 { margin: 10px 0 12px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.14; letter-spacing: -.025em; }
+.kyber-intro h3 + p { text-wrap: pretty; max-width: 64ch; font-size: 16px; line-height: 1.55; }
+.kyber-tasks, .kyber-guidance { display: grid; border-top: 1px solid #263c3a; }
+.kyber-tasks { grid-template-columns: repeat(3, 1fr); padding: 26px 0; }
+.kyber-tasks section { padding-inline: var(--inset); }
+.kyber-tasks section + section { border-left: 1px solid #2a3b39; }
+.kyber-tasks h4 { display: flex; gap: 10px; align-items: center; font-size: 17px; line-height: 1.35; }
+.kyber-tasks svg { color: #e2bb7a; }
+.kyber-tasks code { display: block; margin: 18px 0 4px; font: 500 14px/1.45 'IBM Plex Mono', monospace; color: #83e0c8; }
+.kyber-tasks p { font-size: 14px; line-height: 1.5; }
+.kyber-guidance {
+  grid-template-columns: auto 1fr 1fr;
+  gap: 30px;
+  align-items: baseline;
+  background: #0a1213;
+  padding: 18px var(--inset);
+}
+.kyber-guidance > p { display: block; color: #d5b781; }
+.kyber-guidance time { display: block; color: #aaa; font-size: 11px; letter-spacing: .05em; }
+@media (min-width: 761px) {
+  .kyber-tasks section { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+}
+.kyber-guidance a { display: flex; gap: 12px; align-items: baseline; font-size: 13px; line-height: 1.5; }
+.kyber-guidance strong { display: inline-flex; align-items: center; gap: 3px; color: #8cdcc9; }
+.kyber-guidance a:hover { color: #fff; }
+.kyber-guidance a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 880px) {
+  .kyber-guidance { grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+  .kyber-guidance > p { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px 12px; }
+  .kyber-tasks h4 { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  .kyber { --inset: 20px; }
+  .kyber-intro { padding-block: 23px; }
+  .kyber-intro > div { width: 100%; }
+  .kyber-intro img { width: min(41%, 152px); height: auto; top: 4px; bottom: auto; }
+  .kyber-label { flex-direction: column; align-items: flex-start; gap: 1px; font-size: 11px; }
+  .kyber-label strong::after { display: none; }
+  .kyber-intro h3 { margin-top: 20px; text-wrap: balance; }
+  .kyber-intro h3 + p { font-size: 15px; }
+  .kyber-tasks, .kyber-guidance { grid-template-columns: 1fr; }
+  .kyber-tasks { padding: 0 var(--inset); }
+  .kyber-tasks section { padding: 20px 0; }
+  .kyber-tasks section + section { border-left: 0; border-top: 1px solid #2a3b39; }
+  .kyber-tasks code { margin-top: 13px; }
+  .kyber-guidance a { display: grid; grid-template-columns: 4em 1fr; }
+}
+@media (max-width: 375px) {
+  .kyber-intro img { width: 36%; top: 12px; }
+  .kyber-label { letter-spacing: 0; }
+}

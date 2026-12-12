@@ -37,6 +37,10 @@ This is the authoritative onboarding document for any AI assistant (Claude Code,
 
 This checkout is the **XAIHT website**, built with React 19, Hono, tRPC and MySQL. Use [README.md](README.md) for its file layout and commands, and [the remote-prompt guide](docs/remote-prompts.md) for its integration contract. The desktop Django architecture, file paths, commands and inventories retained below are inherited **Tlamatini product reference**, not the website repository layout. Dated desktop descriptions are historical; the current English product inventory is recorded in [the campaign ledger](campaign/research/product_claims_ledger.md). Private-data, author-attribution and development-execution rules still apply.
 
+## Website agent catalog · 12 December 2026
+
+The [current inventory](README.md#local-file-protection) has 93 workflow agents, 74 chat launchers, 117 built-in tools and 29 skills. Keep the six file agents separate from LegacyBufferKeys and the two older buffer tools. Update both languages in `src/i18n/translations.ts`, the Home and Launch counts and `api/tlamatini-content.test.ts` together. The desktop notes below are historical.
+
 ## Current website and remote prompts · 23 November
 
 The signed-in `/tlamatini-rc` page sends typed prompts to a ready local Tlamatini
