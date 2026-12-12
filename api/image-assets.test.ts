@@ -30,8 +30,8 @@ describe('WebP delivery', () => {
   it('ships every raster image as WebP, without duplicate PNG/JPEG payloads', () => {
     const publicFiles = files('public/images');
     expect(publicFiles.filter((file) => /\.(png|jpe?g|gif|bmp|tiff?)$/i.test(file))).toEqual([]);
-    expect(manifest.assets).toHaveLength(39);
-    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(39);
+    expect(manifest.assets).toHaveLength(46);
+    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(46);
     expect(publicFiles.filter((file) => file.endsWith('.webp')).sort())
       .toEqual(manifest.assets.map((asset) => asset.destination).sort());
     expect(manifest.outputBytes).toBeLessThan(manifest.sourceBytes * 0.5);
@@ -74,6 +74,12 @@ describe('WebP delivery', () => {
   it('delivers the original XT artwork with lossless encoding', () => {
     expect(manifest.assets.find((asset) => asset.destination === 'public/images/tlachihuani/xt.webp'))
       .toMatchObject({ source: 'assets/image-sources/tlachihuani/xt.png', width: 128, height: 128, lossless: true });
+  });
+
+  it('preserves all four HandGI dialog captures pixel for pixel', () => {
+    const windows = manifest.assets.filter(asset => asset.destination.includes('/handgi-window-'));
+    expect(windows).toHaveLength(4);
+    expect(windows.every(asset => asset.lossless)).toBe(true);
   });
 
   it('resolves literal and dynamically assembled gallery references', () => {

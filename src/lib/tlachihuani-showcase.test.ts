@@ -21,6 +21,10 @@ describe('Tlachihuani public companion', () => {
     expect(html).toContain(`href="/tlachihuani?lang=${lang}"`);
     expect(html).toContain(`href="/tlamatini-rc?lang=${lang}"`);
     expect(html).toContain(tlachihuaniCopy[lang].requirement);
+    expect(html).toContain('HandGI');
+    expect(html).toContain('/images/tlachihuani/handgi-window-library.webp');
+    expect(html).not.toMatch(/<(?:button|video|select|canvas)\b/);
+    expect(tlachihuaniCopy[lang].badges).toContain(lang === 'es' ? 'Interfaz solo en inglés' : 'English-only interface');
     expect(html).toContain('aria-labelledby="xt-showcase-title"');
     for (const component of [TlachihuaniTeaser, CompanionDownload]) {
       const entry = render(lang, component);
@@ -32,7 +36,7 @@ describe('Tlachihuani public companion', () => {
 
   it.each(['en', 'es'] as const)('renders every capability with its paired %s description', lang => {
     const html = render(lang, CompanionFeatures);
-    expect(tlachihuaniCopy[lang].features.map(f => f.id)).toEqual(['remote', 'downloads', 'flows', 'tray', 'gestures']);
+    expect(tlachihuaniCopy[lang].features.map(f => f.id)).toEqual(['gestures', 'remote', 'downloads', 'flows', 'tray']);
     for (const feature of tlachihuaniCopy[lang].features) {
       expect(html).toContain(feature.title);
       expect(feature.desc.trim().length).toBeGreaterThan(40);

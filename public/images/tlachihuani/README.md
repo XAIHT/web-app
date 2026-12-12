@@ -12,3 +12,20 @@ in the Tlachihuani repository's `assets/branding/README.md`.
 
 The website's accompanying connection diagram is an illustration of the route,
 not a screenshot or a live connection/status display.
+
+## HandGI stills
+
+The three `handgi-sign-*.webp` portraits show one fictional adult model demonstrating
+the right-hand sequence Open hand → Peace and love → Closed fist. The original
+portraits are AI-generated. They are illustrative stills, with no live camera input.
+
+The four `handgi-window-*.webp` files are captures of the native Tlachihuani 1.4.0
+Windows forms, rendered at 144 DPI in an isolated camera-off session. The app's
+PreviewView displayed the stills. The camera-off status remains visible. The editor
+validated and saved Quick minimize as a three-stage gesture with Minimize window
+as its action. The gesture stayed off. No recognition result is implied.
+
+PNG originals are under `assets/image-sources/tlachihuani/`. The regular image
+pipeline preserves each pixel of the four dialog captures using lossless WebP.
+The page positions letter markers separately. Keep the actual English interface
+visible in both languages and update the marker coordinates if a capture changes.

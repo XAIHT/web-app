@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { Download, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
+import { HandGIExample, HandGILanguage, HandGIWalkthrough } from '@/components/HandGIShowcase';
+import { handgiCopy } from '@/i18n/handgi';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import Link from '@/components/LocalizedLink';
@@ -13,8 +15,9 @@ export default function Tlachihuani() {
   const { lang } = useLanguage();
   const { hash } = useLocation();
   const c = tlachihuaniCopy[lang];
+  const h = handgiCopy[lang];
   useEffect(() => {
-    const target = hash === '#setup' || hash === '#capabilities' ? document.getElementById(hash.slice(1)) : null;
+    const target = ['#handgi', '#gesture-studio', '#setup', '#capabilities'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
@@ -22,29 +25,39 @@ export default function Tlachihuani() {
     <div className="xt-page">
       <Navigation dark />
       <main>
-        <section className="xt-hero" aria-labelledby="xt-page-title">
-          <div className="xt-shell xt-hero-grid">
-            <header className="xt-heading">
-              <div className="xt-product-label"><XtMark /><span>{c.title} <small>v{tlachihuaniRelease.version}</small></span></div>
-              <span className="section-label">{c.label}</span>
-              <h1 id="xt-page-title">{c.headline}</h1>
-              <p>{c.intro}</p>
-              <ul className="xt-badges" aria-label={c.label}>{c.badges.map((badge) => <li key={badge}>{badge}</li>)}</ul>
+        <section className="xt-hero hg-hero" id="handgi" aria-labelledby="xt-page-title">
+          <div className="xt-shell">
+            <div className="hg-mast">
+              <div className="xt-product-label"><XtMark />{c.title} <small>v{tlachihuaniRelease.version}</small></div>
               <div className="xt-actions">
-                <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer"><Download size={17} aria-hidden="true" />{c.download}</a>
-                <Link to={tlachihuaniRelease.guideUrl} className="xt-text-link">{c.guide}</Link>
+                <Link className="xt-text-link" to={tlachihuaniRelease.guideUrl}>{c.guide}</Link>
+                <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer">
+                  {h.get}<ArrowUpRight size={17} aria-hidden="true" />
+                </a>
               </div>
-              <p className="xt-requirement"><ShieldCheck size={16} aria-hidden="true" />{c.requirement}</p>
+            </div>
+            <header className="hg-heading">
+              <h1 id="xt-page-title">Hand<span>GI</span></h1>
+              <div>
+                <h2>{h.tagline}</h2>
+                <p>{h.intro}</p>
+                <strong className="hg-limits">{h.capacity}</strong>
+              </div>
             </header>
-            <CompanionConnection />
+            <HandGILanguage />
+            <HandGIExample />
           </div>
         </section>
+
+        <HandGIWalkthrough />
 
         <section id="capabilities" className="xt-section" aria-labelledby="xt-benefits-title">
           <div className="xt-shell">
             <header className="xt-section-heading">
+              <span className="section-label">{c.label}</span>
               <h2 id="xt-benefits-title">{c.benefitsTitle}</h2>
               <p>{c.benefitsIntro}</p>
+              <ul className="xt-badges" aria-label={c.label}>{c.badges.map((badge) => <li key={badge}>{badge}</li>)}</ul>
             </header>
             <CompanionFeatures />
           </div>
@@ -52,11 +65,18 @@ export default function Tlachihuani() {
 
         <section id="setup" className="xt-section xt-setup" aria-labelledby="xt-setup-title">
           <div className="xt-shell">
-            <header className="xt-section-heading">
-              <span className="section-label">{c.setup.label}</span>
-              <h2 id="xt-setup-title">{c.setup.title}</h2>
-              <p>{c.setup.intro}</p>
-            </header>
+            <div className="xt-hero-grid">
+              <header className="xt-section-heading">
+                <span className="section-label">{c.setup.label}</span>
+                <h2 id="xt-setup-title">{c.setup.title}</h2>
+                <p>{c.setup.intro}</p>
+                <div className="xt-actions">
+                  <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer"><Download size={17} aria-hidden="true" />{c.download}</a>
+                </div>
+                <p className="xt-requirement"><ShieldCheck size={16} aria-hidden="true" />{c.requirement}</p>
+              </header>
+              <CompanionConnection />
+            </div>
             <ol className="xt-steps">
               {c.setup.steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.desc}</p></li>)}
             </ol>

@@ -1,4 +1,5 @@
 import { Download, Hand, Monitor, Network, ShieldCheck, Smartphone, Workflow } from 'lucide-react';
+import { HandGILanguage, HandGIWindow } from './HandGIShowcase';
 import Link from '@/components/LocalizedLink';
 import { useLanguage } from '@/i18n/context';
 import { tlachihuaniCopy, type CompanionFeature } from '@/i18n/tlachihuani';
@@ -20,6 +21,7 @@ export function TlachihuaniTeaser() {
       <div className="xt-shell xt-teaser-inner">
         <XtMark />
         <p>{c.teaser}</p>
+        <img className="hg-teaser-art" src="/images/tlachihuani/handgi-sign-peace.webp" width="100" height="75" loading="lazy" alt="" />
         <Link to="/tlachihuani" className="xt-text-link">{c.explore}</Link>
       </div>
     </aside>
@@ -76,18 +78,19 @@ export default function TlachihuaniShowcase() {
   return (
     <section id="tlachihuani" className="xt-showcase" aria-labelledby="xt-showcase-title">
       <div className="xt-shell">
-        <div className="xt-showcase-top">
+        <div className="hg-layout">
           <header className="xt-heading">
             <span className="section-label">{c.label}</span>
             <h2 id="xt-showcase-title">{c.headline}</h2>
             <p>{c.intro}</p>
+            <HandGILanguage />
             <div className="xt-actions">
               <Link to="/tlachihuani" className="xaiht-btn xaiht-btn-filled">{c.explore}</Link>
               <Link to="/tlamatini-rc" className="xt-text-link">{c.openRemote}</Link>
             </div>
             <p className="xt-requirement">{c.requirement}</p>
           </header>
-          <CompanionConnection />
+          <HandGIWindow />
         </div>
         <CompanionFeatures compact />
       </div>

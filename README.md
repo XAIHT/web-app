@@ -66,7 +66,7 @@ See [the website release notes](docs/tlamatini-1.105.1.md), the
 [1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
 and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish download controls use their respective **v1.105.1**
+The English and Spanish Tlamatini download controls use their respective **v1.105.1**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
@@ -79,7 +79,11 @@ sign-in. The homepage promotes it near the overview and after the existing Voice
 Mode, Live Editor and Terminater showcases. Navigation, footer and Tlamatini's
 installation area link to the page while preserving the selected language.
 
-It explains Remote-Controller, Torrenter, Flow Pills, XT controls and HandGI,
+HandGI opens the page with one three-sign example, illustrated with AI-generated
+portraits. The `#gesture-studio` section shows four real Windows dialog captures
+with lettered callouts. Tlachihuani and HandGI have an English-only interface.
+Tlamatini has separate English and Spanish editions. The page also explains
+Remote-Controller, Torrenter, Flow Pills and XT controls,
 with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
@@ -111,7 +115,8 @@ including deployment requirements and the Spanish quick start.
 
 ### Application Editions
 
-The header selects both the website language and the application edition:
+The header selects the website language and the Tlamatini edition.
+Tlachihuani and HandGI have a single English interface.
 
 | Selection | Application repository |
 | --- | --- |
@@ -435,7 +440,8 @@ The product page (`src/pages/Tlamatini.tsx`): a hero, an overview, feature cards
 ### 4.2.1. Tlachihuani (`/tlachihuani`)
 
 `src/pages/Tlachihuani.tsx` is the public companion product page. Bilingual copy is
-typed in `src/i18n/tlachihuani.ts`; its responsive showcase and teaser share scoped
+typed in `src/i18n/tlachihuani.ts` and `src/i18n/handgi.ts`. The static portrait sequence
+and native window guide share `src/components/HandGIShowcase.tsx`. The responsive showcase and teaser share scoped
 styles in `src/components/TlachihuaniShowcase.css`. It uses the existing navigation,
 language switch and footer, with a Tlachihuani-specific GitHub destination in the
 header. `/tlamatini-rc` remains the separately authorized remote-control interface.

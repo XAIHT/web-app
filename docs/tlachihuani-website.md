@@ -12,20 +12,60 @@ existing sign-in and access controls.
 ## Where visitors find it
 
 - Desktop and mobile navigation include **Tlachihuani**.
-- A short homepage teaser follows the overview. A larger showcase follows
-  Terminater, preserving the existing voice, Live Editor and terminal sections.
+- The homepage highlights HandGI near the top and links to the visual
+  walkthrough on `/tlachihuani`. The existing Voice Mode, Live Editor and Terminater
+  sections keep their order.
 - The Tlamatini installation section and download footer offer a clearly separate,
   optional companion link. English and Spanish Tlamatini installer links remain
   tied to their respective editions.
-- The product page includes five capability cards, a connection diagram, four
-  setup steps, six expandable questions, release and repository links.
+- The product page opens with HandGI. Visitors can also explore the other
+  capabilities, review the phone connection diagram and find setup instructions,
+  common questions, releases and the source repository.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
+## HandGI in the browser / HandGI en el navegador
+
+**English.** The website explains HandGI in both languages. Tlachihuani and HandGI
+have an English-only Windows interface. Tlamatini has English and Spanish editions.
+Three still portraits show how a hand position becomes part of a gesture. The
+`#gesture-studio` link opens a static walkthrough of the real Windows dialogs.
+The website does not request camera access or change Windows or HandGI settings.
+
+**Español.** La página explica HandGI en español e inglés. La interfaz de
+Tlachihuani y HandGI solo está en inglés. Tlamatini sí tiene ediciones en ambos
+idiomas. Tres imágenes fijas muestran cómo combinar señas para crear un gesto.
+La sección `#gesture-studio` identifica los controles de las ventanas reales de
+Windows. La página no pide acceso a la cámara ni modifica el equipo.
+
+| Stage / Etapa | Left hand | Right hand | Seña de la mano derecha |
+| --- | --- | --- | --- |
+| 1 | Indifferent | Open hand | Mano abierta |
+| 2 | Indifferent | Peace and love | Seña de paz |
+| 3 | Indifferent | Closed fist | Puño cerrado |
+
+**Quick minimize** is an example created for the guide. It uses **Minimize window**.
+The three first-use presets remain Close, Maximize-Window and Open Start. The
+installed editor supports up to 1,000 gestures, each with up to 100 stages using
+one or both hands. A custom sign learned in Statics controls sound. Dynamics uses
+the built-in signs and per-hand conditions.
+
+**Quick minimize** es un ejemplo para esta guía. La acción **Minimize window**
+minimiza la ventana activa. Las tres secuencias iniciales siguen siendo Close,
+Maximize-Window y Open Start. El editor admite hasta 1,000 gestos de hasta 100
+etapas con una o ambas manos. Las señas que enseñas en Statics controlan el sonido.
+Dynamics usa las señas integradas y las condiciones de cada mano.
+
+In XT, follow **Show panel → Services… → Runtime → HandGI → Signs…**. In
+**Gestures → Dynamics**, use **New gesture**, name it, choose the action, add
+each pair with **Add stage** and save with **Accept**. Test with **Practice**.
+Choose **Done**, switch **On** for the saved gesture and use **Turn on hand control**
+when ready. [HandGI desktop guide](https://github.com/XAIHT/Tlachihuani/blob/main/docs/handgi.md)
+
 ## Product claims and their boundaries
 
-The five capabilities are Tlamatini-RC, Torrenter, Flow Pills, XT service controls
-and HandGI. Maintain these distinctions when updating the copy:
+The five capabilities are HandGI, Tlamatini-RC, Torrenter, Flow Pills and XT
+service controls. Keep these distinctions clear when updating the copy.
 
 - Administrator permission installs the Windows services. It does not grant the
   AI unrestricted administrator authority. XT runs without elevation; the services
@@ -41,11 +81,9 @@ and HandGI. Maintain these distinctions when updating the copy:
 - Execution approval covers selected protected actions, not every tool.
 - Torrenter transfers persist while Jobs is running, independently of the browser
   or Tlamatini chat.
-- HandGI processes camera images locally and needs compatible camera/hardware.
-  It can be paused or stopped. Do not promise that starting all services excludes it.
-- In Tlachihuani 1.4.0 a new Windows user starts with three HandGI gestures, Close,
-  Maximize-Window and Open Start, and hand control starts paused. An existing gesture
-  library takes precedence. Live-camera accuracy still depends on the user's camera.
+- The installed HandGI processes images locally and requires a compatible camera
+  and hardware. Starting all services can start HandGI. The visual walkthrough
+  cannot establish camera recognition accuracy.
 - English and Spanish account bindings are distinct even with matching usernames.
 
 The diagram is an illustration of the connection, not a live dashboard or an
@@ -57,9 +95,12 @@ hosted integration contract and operational test history.
 | Purpose | Source |
 | --- | --- |
 | English and Spanish companion copy | `src/i18n/tlachihuani.ts` |
+| Portrait order and native control coordinates | `src/lib/handgi.ts` |
+| HandGI copy and Windows steps | `src/i18n/handgi.ts` |
+| HandGI walkthrough and responsive styles | `src/components/HandGIShowcase.tsx` and `src/components/HandGIShowcase.css` |
 | Companion version and destinations | `src/lib/tlachihuani-release.ts` |
 | Public product page | `src/pages/Tlachihuani.tsx` |
-| Homepage teaser, showcase, diagram and cards | `src/components/TlachihuaniShowcase.tsx` |
+| Homepage promotion, showcase, diagram and cards | `src/components/TlachihuaniShowcase.tsx` |
 | Scoped presentation | `src/components/TlachihuaniShowcase.css` |
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
@@ -70,8 +111,7 @@ the Tlamatini-RC setup guide; the 10 December 2026 refresh presents both version
 
 The companion repository is `XAIHT/Tlachihuani`. The former `angelahack1/Tlachihuani`
 repository was retired on 10 December 2026 and its links now return 404, so every
-companion link comes from `src/lib/tlachihuani-release.ts`. The CTA says **View Windows
-releases / Ver versiones para Windows** and opens its releases index. Do not
+companion link comes from `src/lib/tlachihuani-release.ts`. The HandGI and installation calls to action both open the release list. Do not
 construct an unverified ZIP filename or point to a Tlamatini installer. The setup
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
@@ -81,6 +121,11 @@ but no v1.2.1 release asset. The neutral releases-index CTA deliberately avoids 
 direct download. Recheck actual asset URLs before replacing it with a direct ZIP.
 
 ## Branding and image maintenance
+
+Three AI-generated still portraits illustrate the signs. The four camera-off
+Windows captures use lossless WebP. See [the image notes](../public/images/tlachihuani/README.md)
+for capture conditions and image sources. Lettered callouts live in the page and
+leave the original screenshot pixels intact.
 
 The XT mark comes from Tlachihuani's own `assets/branding/xt-preview.png`.
 Its original is retained at `assets/image-sources/tlachihuani/xt.png`; the public
@@ -98,7 +143,7 @@ Run development checks visibly, following the repository's execution policy:
 
 ```powershell
 npm run check
-npx vitest run src/lib/tlachihuani-showcase.test.ts api/image-assets.test.ts api/editions.test.ts api/voice-mode-showcase.test.ts api/live-editor-showcase.test.ts api/installation-guide.test.ts api/tlamatini-content.test.ts
+npx vitest run src/lib/handgi.test.ts src/lib/tlachihuani-showcase.test.ts api/image-assets.test.ts api/editions.test.ts api/voice-mode-showcase.test.ts api/live-editor-showcase.test.ts api/installation-guide.test.ts api/tlamatini-content.test.ts
 npm run build
 git diff --check
 ```
@@ -108,15 +153,20 @@ The focused tests cover localized promotion, separate product destinations,
 existing showcase/installation content, and the image inventory's hashes,
 dimensions, transparency and lossless XT pixels.
 
-For visible browser acceptance, use an anonymous local preview in both languages:
+Run `scripts/handgi-visible.py` with Tlamatini’s bundled Python after the build. It uses visible Chrome with an isolated local profile. Inspect the Shoter capture `browser-waiting.png` in the printed output directory before creating `browser.confirmed` there. Use `--serve` to keep the local preview available after the checks. The two tabs remain open for review.
 
-1. Open the homepage, follow its teaser to Tlachihuani, and check the browser title,
-   icon, five cards, six questions and release/support destinations.
-2. Follow the installation anchor; ensure its heading stays below the fixed nav.
-3. Expand and collapse a question with both pointer and keyboard.
-4. Switch languages, reload, and return home; check language persistence and titles.
-5. Check the separate companion callout beside each edition's Tlamatini installer.
-6. Repeat at 320, 390, 768, 1280 and 1440 CSS pixels. Check actual element bounds,
+The broader acceptance checklist for the website includes the following checks in both languages.
+
+1. Open the homepage and follow the HandGI promotion to Tlachihuani. Check the
+   browser title, description, icon, capability cards, questions, releases and support links.
+2. Check the open palm, V and fist in order, the language notice and the four
+   Windows dialogs. Verify the control labels against the lettered callouts and
+   confirm the illustration has no camera, video or interactive gesture controls.
+3. Follow the installation anchor and check that its heading clears the fixed nav.
+4. Expand and collapse a question with both pointer and keyboard.
+5. Switch languages, reload and return home. Check language persistence and titles.
+6. Check the separate companion callout beside each edition's Tlamatini installer.
+7. Repeat at 320, 390, 768, 1024, 1280 and 1440 CSS pixels. Check actual element bounds,
    mobile menu operation, Escape/focus restoration, and browser errors.
 
 These checks exercise public marketing pages. They do not install software, sign

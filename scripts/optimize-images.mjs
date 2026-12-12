@@ -51,7 +51,8 @@ for (const [source, filename] of sources) {
   const original = await sharp(input).metadata();
   assert.ok(!original.pages || original.pages === 1, `Animated source needs a separate policy: ${source}`);
   const previous = previousAssets.get(source);
-  const lossless = source === 'assets/image-sources/tlachihuani/xt.png' || previous?.lossless === true;
+  const lossless = source === 'assets/image-sources/tlachihuani/xt.png' ||
+    source.startsWith('assets/image-sources/tlachihuani/handgi-window-') || previous?.lossless === true;
   const quality = lossless ? 100 : (previous?.quality ?? (original.format === 'jpeg' ? jpegQuality : encoding.quality));
   // Preserve the displayed orientation and resolution; only the encoding changes.
   const output = await sharp(input).autoOrient().toColourspace('srgb').webp({ ...encoding, quality, lossless }).toBuffer();

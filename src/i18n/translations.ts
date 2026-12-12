@@ -23,7 +23,7 @@ const en = {
     external: 'Watch on YouTube', close: 'Close video',
   },
   edition: {
-    selector: 'Website language and application edition',
+    selector: 'Website language and Tlamatini edition',
     title: 'Tlamatini. In your language.',
     description: `Tlamatini ${editions.en.version} is the latest release. Talk with her like a person in Voice Mode: she answers in her own voice, waits while you finish a long request and lets you talk over her; a Steer button guides her while she works. Setup installs exactly where you choose, and Abort installation undoes every change. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
     download: 'Download Windows · EN',
@@ -757,7 +757,7 @@ const es: Translations = {
     external: 'Ver en YouTube', close: 'Cerrar video',
   },
   edition: {
-    selector: 'Idioma del sitio y edición de la aplicación',
+    selector: 'Idioma del sitio y edición de Tlamatini',
     title: 'Tlamatini. Ahora también en español.',
     description: `Tlamatini ${editions.es.version} es la última versión publicada. Conversa con ella como con una persona en el Modo de voz: responde con su propia voz, espera a que termines una petición larga y puedes hablarle encima; un botón Guiar la orienta mientras trabaja. La instalación va justo donde eliges y Abortar instalación deshace cada cambio. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
     download: 'Descargar Windows · ES',

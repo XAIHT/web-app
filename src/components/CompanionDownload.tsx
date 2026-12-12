@@ -4,15 +4,15 @@ import { useLanguage } from '@/i18n/context';
 
 const copy = {
   en: {
-    label: 'Optional Windows companion',
+    label: 'Optional Windows companion · English interface',
     title: 'Add Tlachihuani to your Tlamatini setup.',
-    description: 'Phone access, background downloads, Flow Pills and XT service controls. Installed separately; administrator permission is required for its Windows services.',
+    description: 'Create gestures with HandGI, connect your phone, keep downloads running and launch Flow Pills from XT. Tlachihuani installs separately and requires administrator permission for Windows services.',
     action: 'Explore Tlachihuani',
   },
   es: {
-    label: 'Complemento opcional para Windows',
+    label: 'Complemento opcional para Windows · Interfaz solo en inglés',
     title: 'Agrega Tlachihuani a tu instalación de Tlamatini.',
-    description: 'Acceso desde el celular, descargas en segundo plano, Flow Pills y control de servicios desde XT. Se instala por separado; sus servicios de Windows requieren permiso de administrador.',
+    description: 'Crea gestos con HandGI, conecta tu celular, mantén las descargas activas y ejecuta Flow Pills desde XT. Tlachihuani se instala por separado y requiere permiso de administrador para los servicios de Windows.',
     action: 'Conoce Tlachihuani',
   },
 };

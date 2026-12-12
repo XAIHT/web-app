@@ -1,4 +1,4 @@
-// Tlachihuani has its own release lifecycle and installer, shared by both UI languages.
+// Tlachihuani has its own release lifecycle and installer, shared by both website languages.
 // Use the verified public release list: never construct an unverified ZIP URL.
 export const tlachihuaniRelease = {
   version: '1.4.0',
