@@ -8,7 +8,7 @@ describe('current release copy and retained Prompt Flow contracts', () => {
     const copy = translations[lang];
     expect(editions[lang].version).toBe(LATEST_RELEASE);
     const content = JSON.stringify([copy, installationSteps(lang)]);
-    expect(new Set(content.match(/v1\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
+    expect(new Set(content.match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
     expect(content).not.toMatch(/source[- ]only|source version|versión fuente/i);
     expect(copy.liveEditor.intro).not.toMatch(/New in|Nuevo en/);
     expect(copy.tlamatini.agents.groups.flatMap(group => group.agents)).toHaveLength(93);

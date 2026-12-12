@@ -1,9 +1,6 @@
 # Website refresh — Tlamatini 1.105.1 and Tlachihuani 1.4.0
 
-**Tlamatini 1.105.1 is the latest released version** (9 December 2026), in English
-and Spanish, and **Tlachihuani 1.4.0** is the latest release of its Windows companion
-(10 December 2026). This refresh updates what the website says and where it links.
-Its design, imagery and animations are unchanged.
+Historical record of the December 2026 update. The current versions are [Tlamatini 2.0.0 and Tlachihuani 1.5.0](tlamatini-2.0.0.md).
 
 ## Tlamatini 1.105.1
 

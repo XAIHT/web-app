@@ -1,4 +1,5 @@
-PAGE 1
+
+--- PAGE 1 ---
 XAIHT RESEARCH / PROSPECTIVE ASSESSMENT
 Human-Commanded
 Agentic Operations
@@ -7,12 +8,11 @@ of Applied AI
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 External research: 15 July 2026
-Product review: Tlamatini 1.105.1, 10 December 2026
+Product review: Tlamatini 2.0.0, 12 December 2026
 Status: scenarios and research hypotheses, not measured
 population-level outcomes
 
-
-PAGE 2
+--- PAGE 2 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -20,8 +20,8 @@ External research: 15 July 2026
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 Research paper and policy brief
-External research snapshot: 15 July 2026; product documentation refreshed 10 December 2026 Product
-snapshot: Tlamatini 1.105.1; 87 workflow agents; 111 built-in Multi-Turn tools; 29 skills Status: Prospective
+External research snapshot: 15 July 2026; product documentation refreshed 12 December 2026 Product
+snapshot — Tlamatini 2.0.0 with 93 workflow agents, 117 built-in Multi-Turn tools and 29 skills Status: Prospective
 analysis. Tlamatini has not yet produced measured population-level economic or social outcomes.
 Abstract
 Agentic artificial intelligence is shifting the unit of value from generated content to bounded action
@@ -61,21 +61,20 @@ This shift matters because the bottleneck in applied AI is rarely model output a
 to the right files, credentials, software versions, devices, project state, network boundaries, and human authority. A
 capable model can still fail when the environment is not configured, the relevant context is absent, the requested
 
-
-PAGE 3
+--- PAGE 3 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
 3
 action is unsafe, or the operator cannot inspect and stop the process. Conversely, a modest model can create value
 when paired with reliable tools, constrained workflows, domain knowledge, and clear responsibility.
-Tlamatini represents a broad implementation of this operating-layer thesis. The current 1.105.1 source inventory
-includes 87 workflow agents, 111 built-in Multi-Turn tools, and 29 skills. It combines hybrid project retrieval, file and
-development tools, visual workflows, explicit approval modes, hard cancellation, external Model Context Protocol
-(MCP) connectivity, delegation to external coding-agent command-line interfaces, direct Unreal Engine and Blender
-paths, STM32 and ESP32 toolchains, ESPHome and Arduino support, voice and audio, image and video
-interpretation, browser and desktop control, messaging, and security-oriented tools. Its workflow agents are
-intentionally plain Python so users can inspect and modify their operating logic.
+Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.0.0 offers 131 editable prompts,
+93 workflow agents including six for post-quantum files, 117 built-in Multi-Turn tools, and 29 skills. It combines hybrid
+project retrieval, file and development tools, visual workflows, explicit approval modes, hard cancellation, external
+Model Context Protocol (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct
+Unreal Engine and Blender paths, STM32 and ESP32 toolchains, ESPHome and Arduino support, voice and audio,
+image and video interpretation, browser and desktop control, messaging, and security-oriented tools. Its workflow
+agents are intentionally plain Python so users can inspect and modify their operating logic.
 That breadth makes Tlamatini analytically interesting, but breadth is not impact. The central question is not whether
 the software contains many tools. It is whether people and organizations can use a bounded subset to achieve better
 outcomes at acceptable cost and risk. This paper therefore asks what would have to be true for human-commanded
@@ -101,34 +100,32 @@ Verified product snapshot
 Value
 Meaning
 Release
-1.105.1
-Existing released version
+2.0.0
+Latest released version
 Workflow agents
-87
+93
 Plain-Python agent programs
 Multi-Turn tools
-111
-68 wrapped + 21 core + 12 ACPX + 10 MCP
+117
+74 wrapped + 21 core + 12 ACPX + 10 MCP
 Skills
 29
 Inspectable SKILL.md playbooks
 Effective authored lines
-385,010
+428,138
 Generator-derived source inventory
 Table 1. Product counts describe the current technical surface, not adoption or impact.
 Product claims are taken from the live Tlamatini repository and its documentation generator, with source code and
-executable inventories ranked above carried website copy. At the 23 November product review, the source inventory
-reports 1,920 tracked files, 385,010 effective authored lines, 87 workflow agents, 68 wrapped chat-agent tools, 21
+executable inventories ranked above carried website copy. At the 12 December product review, the source inventory
+reports 2,054 tracked files, 428,138 effective authored lines, 93 workflow agents, 74 wrapped chat-agent tools, 21
 
-
-PAGE 4
+--- PAGE 4 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
 4
-core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 111-tool built-in total is not a count
-of customers, deployments or validated business processes. These working-tree counts are dated inventory, not
-outcome measurements.
+core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 117-tool built-in total is not a count
+of customers, deployments or validated business processes. These figures describe the English release inventory.
 3.1.1 Current interaction and remote scope
 Multi-document Canvas keeps independent document buffers and explicitly selected context snapshots. Opening a
 document does not silently include it in a model request. Talker provides speech and Whisperer listening on the host;
@@ -164,8 +161,7 @@ variables: connectivity, compute availability and cost, local data and language 
 institutional trust and regulation, and the fit between Tlamatini's current tool surfaces and local sector needs. The
 scenarios do not assign GDP effects or job counts. There is no credible empirical basis for doing so.
 
-
-PAGE 5
+--- PAGE 5 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -212,8 +208,7 @@ Approval gates, Step-by-Step execution, reports, and hard cancellation can make 
 guarantee correctness or safety. The relevant outcome is risk-adjusted performance: quality and speed after counting
 review time, denied actions, reversals, incidents, and recovery.
 
-
-PAGE 6
+--- PAGE 6 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -261,8 +256,7 @@ small studios coordinate technical art and production. Lower coordination cost m
 animation, simulation, visualization, and cultural media. Local creators could adapt open workflows to their languages
 and aesthetics.
 
-
-PAGE 7
+--- PAGE 7 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -290,8 +284,7 @@ but readability is not a guarantee of safety. When users configure or run agents
 devices, the targets, credentials, authorization, and consequences remain under their jurisdiction and responsibility.
 6. Regional opportunity and constraint assessment
 
-
-PAGE 8
+--- PAGE 8 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -362,8 +355,7 @@ expectations. Human-commanded operation, local-first context, explicit authoriza
 align with demand for accountable systems. Relevant use cases include industrial maintenance support, simulation,
 creative production, research infrastructure, and small and medium-sized enterprise automation.
 
-
-PAGE 9
+--- PAGE 9 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -397,8 +389,7 @@ Sub-Saharan Africa's opportunity lies in locally led adaptation for energy, agri
 environmental sensing, and small enterprise. The ITU connectivity gap and World Bank 4C framework warn against
 assuming that a downloadable open-source system is automatically accessible. Compute cost, intermittent networks,
 
-
-PAGE 10
+--- PAGE 10 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -444,8 +435,7 @@ create pressure. This paper does not support diagnostic, treatment, eligibility,
 decisions. Any health or public-sector use requires domain validation, privacy protection, accessibility, appeal, and
 independent accountability.
 
-
-PAGE 11
+--- PAGE 11 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -486,8 +476,7 @@ Infrastructure constraints also affect reliability. A workflow that assumes cont
 proprietary software version, or cloud credential may fail outside the demonstration environment. Supported
 configurations and degraded modes should be documented.
 
-
-PAGE 12
+--- PAGE 12 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -531,8 +520,7 @@ Where feasible, studies should compare:
 Randomized order or crossover designs can reduce operator differences. Longer observational studies are needed
 for retention, maintenance, incidents, and organizational change. Any public case study should report failed attempts
 
-
-PAGE 13
+--- PAGE 13 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -571,8 +559,7 @@ Tlamatini remains a technically broad open-source toolkit used by expert enthusi
 integration clients. Demonstrations are compelling, but setup and support costs limit repeatability. Impact is local:
 selected teams save time on specific procedures, while no population-level effect is measurable.
 
-
-PAGE 14
+--- PAGE 14 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -621,8 +608,7 @@ use and local maintenance. If those conditions hold, human-commanded agentic ope
 important complement to workers and institutions adapting to generative AI. If they do not, breadth will remain a
 demonstration rather than a development strategy.
 
-
-PAGE 15
+--- PAGE 15 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
@@ -646,5 +632,5 @@ United Nations Conference on Trade and Development. (2025). Technology and Innov
 Intelligence for Development. https://unctad.org/system/files/official-document/tir2025overview_en.pdf
 World Bank. (2025). Digital Progress and Trends Report 2025: Strengthening AI Foundations.
 https://www.worldbank.org/en/publication/dptr2025-ai-foundations/report
-XAIHT. (2026). Tlamatini 1.105.1 source repository and generated project dossier. Product inventory review, 10 December 2026.
+XAIHT. (2026). Tlamatini 2.0.0 source repository and generated project dossier. Product inventory review, 12 December 2026.
 https://github.com/XAIHT/Tlamatini

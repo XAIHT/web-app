@@ -2,9 +2,9 @@
 
 ## A prospective global and regional impact assessment of XAIHT Tlamatini
 
-**Research paper and policy brief**  
-**External research snapshot:** 15 July 2026; product documentation refreshed 10 December 2026  
-**Product snapshot:** Tlamatini 1.105.1; 87 workflow agents; 111 built-in Multi-Turn tools; 29 skills  
+**Research paper and policy brief**
+**External research snapshot:** 15 July 2026; product documentation refreshed 12 December 2026
+**Product snapshot** — Tlamatini 2.0.0 with 93 workflow agents, 117 built-in Multi-Turn tools and 29 skills
 **Status:** Prospective analysis. Tlamatini has not yet produced measured population-level economic or social outcomes.
 
 ## Abstract
@@ -23,7 +23,7 @@ The public debate about generative artificial intelligence often alternates betw
 
 This shift matters because the bottleneck in applied AI is rarely model output alone. Useful action depends on access to the right files, credentials, software versions, devices, project state, network boundaries, and human authority. A capable model can still fail when the environment is not configured, the relevant context is absent, the requested action is unsafe, or the operator cannot inspect and stop the process. Conversely, a modest model can create value when paired with reliable tools, constrained workflows, domain knowledge, and clear responsibility.
 
-Tlamatini represents a broad implementation of this operating-layer thesis. The current 1.105.1 source inventory includes 87 workflow agents, 111 built-in Multi-Turn tools, and 29 skills. It combines hybrid project retrieval, file and development tools, visual workflows, explicit approval modes, hard cancellation, external Model Context Protocol (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct Unreal Engine and Blender paths, STM32 and ESP32 toolchains, ESPHome and Arduino support, voice and audio, image and video interpretation, browser and desktop control, messaging, and security-oriented tools. Its workflow agents are intentionally plain Python so users can inspect and modify their operating logic.
+Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.0.0 offers 131 editable prompts, 93 workflow agents including six for post-quantum files, 117 built-in Multi-Turn tools, and 29 skills. It combines hybrid project retrieval, file and development tools, visual workflows, explicit approval modes, hard cancellation, external Model Context Protocol (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct Unreal Engine and Blender paths, STM32 and ESP32 toolchains, ESPHome and Arduino support, voice and audio, image and video interpretation, browser and desktop control, messaging, and security-oriented tools. Its workflow agents are intentionally plain Python so users can inspect and modify their operating logic.
 
 That breadth makes Tlamatini analytically interesting, but breadth is not impact. The central question is not whether the software contains many tools. It is whether people and organizations can use a bounded subset to achieve better outcomes at acceptable cost and risk. This paper therefore asks what would have to be true for human-commanded agentic operations to matter economically and socially, how those conditions differ across regions, what harms could offset the gains, and how the hypotheses can be tested.
 
@@ -43,7 +43,7 @@ The contribution is not a macroeconomic forecast. It is a disciplined bridge bet
 
 ### 3.1 Product evidence
 
-Product claims are taken from the live Tlamatini repository and its documentation generator, with source code and executable inventories ranked above carried website copy. At the 23 November product review, the source inventory reports 1,920 tracked files, 385,010 effective authored lines, 87 workflow agents, 68 wrapped chat-agent tools, 21 core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 111-tool built-in total is not a count of customers, deployments or validated business processes. These working-tree counts are dated inventory, not outcome measurements.
+Product claims are taken from the live Tlamatini repository and its documentation generator, with source code and executable inventories ranked above carried website copy. At the 12 December product review, the source inventory reports 2,054 tracked files, 428,138 effective authored lines, 93 workflow agents, 74 wrapped chat-agent tools, 21 core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 117-tool built-in total is not a count of customers, deployments or validated business processes. These figures describe the English release inventory.
 
 ### 3.1.1 Current interaction and remote scope
 
@@ -346,5 +346,5 @@ United Nations Conference on Trade and Development. (2025). *Technology and Inno
 
 World Bank. (2025). *Digital Progress and Trends Report 2025: Strengthening AI Foundations*. https://www.worldbank.org/en/publication/dptr2025-ai-foundations/report
 
-XAIHT. (2026). *Tlamatini 1.105.1 source repository and generated project dossier*. Product inventory review, 10 December 2026. https://github.com/XAIHT/Tlamatini
+XAIHT. (2026). *Tlamatini 2.0.0 source repository and generated project dossier*. Product inventory review, 12 December 2026. https://github.com/XAIHT/Tlamatini
 

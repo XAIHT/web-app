@@ -12,28 +12,28 @@ Primary launch line: **Your machine. Your agents. Your command.**
 
 ## Current product snapshot
 
-Product documentation reconciled on **23 November 2026** from the English and Spanish development sources and the matching Tlachihuani/website evidence. **Tlamatini 1.105.1 is the latest released version** (9 December 2026; the catalog is unchanged), and its companion **Tlachihuani 1.4.0** is the latest Tlachihuani release (10 December 2026). The documentation refresh does not change runtime code or version metadata. The existing website design is unchanged.
+**Tlamatini 2.0.0** and **Tlachihuani 1.5.0** are the latest releases, dated 12 December 2026. Both Tlamatini editions include six Kyber agents, 131 editable prompts and Canvas protection against conflicting saves. File and line totals come from the English 2.0.0 dossier. The remote prompt evidence dates from 23 November.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../docs/remote-prompts.md).
 
 | Metric | Current value |
 | --- | ---: |
-| Release | 1.105.1 |
-| Tracked files | 1,920 |
-| Effective authored lines | 385,010 |
-| Physical text lines | 634,736 |
-| Workflow agents | 87 |
-| Wrapped chat-agent tools | 68 |
+| Release | 2.0.0 |
+| Tracked files | 2,054 |
+| Effective authored lines | 428,138 |
+| Physical text lines | 686,706 |
+| Workflow agents | 93 |
+| Wrapped chat-agent tools | 74 |
 | Core Python tools | 21 |
 | ACPX/Skill tools | 12 |
 | MCP supervisor tools | 10 |
-| Total built-in Multi-Turn tools | 111 |
+| Total built-in Multi-Turn tools | 117 |
 | Skills | 29 |
 | Requirements | 264 |
-| Frontend JavaScript modules | 65 |
-| Frontend CSS files | 31 |
+| Frontend JavaScript modules | 69 |
+| Frontend CSS files | 33 |
 | Frontend HTML templates | 10 |
-| Django migrations | 226 |
+| Django migrations | 230 |
 
 ## Deliverables
 
@@ -62,14 +62,9 @@ Multi-document Canvas supports explicit per-document context; merely opening a t
 
 ## Regenerating the reviewed documents
 
-The 23 November documentation pass preserves generator code. The existing paper
-generator still contains July product-snapshot constants; this review supplied
-the current version, inventory and cover metadata in memory. Future regeneration
-must take the product values from the current ledger above, while retaining the
-15 July dates of external research. The reviewed cover preserves the photograph's
-aspect ratio and wraps the full title at word boundaries. Keep the Markdown
-paper, extracted TXT, PDF and editable deck claims consistent, then render every
-page and slide again.
+The current campaign files are the [investor presentation](decks/XAIHT_Tlamatini_Investor_Pitch.pptx), the [competition presentation](decks/XAIHT_Competition_Threats_Opportunities.pptx) and the [impact paper](paper/Tlamatini_Global_Regional_Impact.pdf). The two editable decks have 18 and 20 slides. The older deck generator, manifest, inspection files and preview folders document the July design and omit later pages. Preserve those records. Start future edits from the editable decks and check every slide in PowerPoint.
+
+The paper generator uses the current Markdown and product metrics. Keep the external research dated 15 July 2026 and preserve the cover image proportions. Verify the extracted text and every rendered page after regenerating.
 
 The English and Spanish desktop guides at
 `docs/changes/2026-11-23-hosted-remote-prompts.md` in their respective repositories

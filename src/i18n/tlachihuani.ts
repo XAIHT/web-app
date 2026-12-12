@@ -43,7 +43,7 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'More ways to put your PC to work.',
     benefitsIntro: 'Tlachihuani also connects your phone to Tlamatini, keeps downloads running and launches saved workflows. Choose which tools to use from the XT tray.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: 'One hand or both?', desc: 'Use a single sign for sound or build a sequence to move, minimize, maximize or close a window. Each stage can specify a different sign for each hand.' },
+      { id: 'gestures', name: 'HandGI', title: 'One hand or both?', desc: 'Start with four gestures or create your own. With Move Window, close the claw to grab a window, move your hand and open the claw to let go. Try it → Last signs shows what each hand did.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Your phone. Your Tlamatini.', desc: 'Send prompts and receive answers from Tlamatini running on your own PC. Connect with an approved Google account and choose exactly which local accounts may be accessed.' },
       { id: 'downloads', name: 'Torrenter', title: 'Close the chat. Keep downloading.', desc: 'Manage the queue, follow progress, and find verified files in Downloads. Transfers continue while the Jobs service runs—even after you close the browser or Tlamatini.' },
       { id: 'flows', name: 'Flow Pills', title: 'Your workflows, ready to run.', desc: 'Launch saved agent and prompt flows from a dedicated desktop workspace. Follow live progress and respond when a workflow needs you.' },
@@ -102,7 +102,7 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'Más formas de aprovechar tu computadora.',
     benefitsIntro: 'Tlachihuani también conecta tu celular con Tlamatini, mantiene las descargas activas y ejecuta flujos guardados. Elige qué herramientas usar desde el icono XT.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: '¿Una mano o las dos?', desc: 'Controla el sonido con una seña o crea una secuencia para mover, minimizar, maximizar o cerrar una ventana. En cada etapa puedes elegir una seña distinta para cada mano.' },
+      { id: 'gestures', name: 'HandGI', title: '¿Una mano o las dos?', desc: 'Empieza con cuatro gestos o crea los tuyos. Con Move Window, cierra la pinza para sujetar una ventana, mueve la mano y abre la pinza para soltarla. Try it → Last signs muestra las señas de cada mano.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Tu celular. Tu Tlamatini.', desc: 'Envía instrucciones y recibe respuestas de Tlamatini, ejecutándose en tu propia computadora. Conéctate con una cuenta de Google aprobada y elige exactamente qué cuentas locales tendrán acceso remoto.' },
       { id: 'downloads', name: 'Torrenter', title: 'Cierra el chat. Sigue descargando.', desc: 'Organiza la cola, consulta el progreso y encuentra los archivos verificados en Descargas. Las transferencias continúan mientras el servicio Jobs esté activo, aunque cierres el navegador o Tlamatini.' },
       { id: 'flows', name: 'Flow Pills', title: 'Tus flujos, listos para ejecutarse.', desc: 'Ejecuta flujos guardados de agentes e instrucciones desde un espacio dedicado en el escritorio. Sigue su progreso en vivo y responde cuando un flujo necesite tu intervención.' },

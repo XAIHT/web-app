@@ -10,6 +10,7 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.platypus import (
     BaseDocTemplate,
     Frame,
@@ -24,7 +25,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-ROOT = Path(r"C:\Development\XAIHT\web-app")
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "campaign" / "paper" / "Tlamatini_Global_Regional_Impact.md"
 OUTPUT = ROOT / "campaign" / "paper" / "Tlamatini_Global_Regional_Impact.pdf"
 GALLERY = ROOT / "campaign" / "assets" / "gallery"
@@ -68,7 +69,18 @@ def cover_page(canvas, doc):
     hero = GALLERY / "16-mexico-small-manufacturer.png"
     if not hero.exists():
         hero = GALLERY / "00-tlamatini-master-reference.png"
-    canvas.drawImage(str(hero), PAGE_W * 0.43, 0, PAGE_W * 0.57, PAGE_H, preserveAspectRatio=False, mask="auto")
+    # Fill the cover panel without stretching the landscape photograph.
+    image = ImageReader(str(hero))
+    width, height = image.getSize()
+    x, panel = PAGE_W * 0.43, PAGE_W * 0.57
+    scale = max(panel / width, PAGE_H / height)
+    canvas.saveState()
+    frame = canvas.beginPath()
+    frame.rect(x, 0, panel, PAGE_H)
+    canvas.clipPath(frame, stroke=0)
+    canvas.drawImage(image, x + (panel - width * scale) / 2, (PAGE_H - height * scale) / 2,
+                     width * scale, height * scale, mask="auto")
+    canvas.restoreState()
     canvas.setFillColor(colors.Color(9 / 255, 11 / 255, 12 / 255, alpha=0.95))
     canvas.rect(0, 0, PAGE_W * 0.56, PAGE_H, fill=1, stroke=0)
     canvas.setFillColor(MAIZE)
@@ -182,11 +194,11 @@ def infrastructure_drawing():
 def snapshot_table(style):
     data = [
         ["Verified product snapshot", "Value", "Meaning"],
-        ["Release", "1.105.1", "Existing released version"],
-        ["Workflow agents", "87", "Plain-Python agent programs"],
-        ["Multi-Turn tools", "111", "68 wrapped + 21 core + 12 ACPX + 10 MCP"],
+        ["Release", "2.0.0", "Latest released version"],
+        ["Workflow agents", "93", "Plain-Python agent programs"],
+        ["Multi-Turn tools", "117", "74 wrapped + 21 core + 12 ACPX + 10 MCP"],
         ["Skills", "29", "Inspectable SKILL.md playbooks"],
-        ["Effective authored lines", "385,010", "Generator-derived source inventory"],
+        ["Effective authored lines", "428,138", "Generator-derived source inventory"],
     ]
     table = Table(data, colWidths=[50 * mm, 30 * mm, 84 * mm], repeatRows=1)
     table.setStyle(TableStyle([
@@ -239,7 +251,7 @@ def regional_table(style):
 def photo_pair(files, captions, style):
     cells = []
     for file in files:
-        img = Image(str(GALLERY / file), width=79 * mm, height=49 * mm)
+        img = Image(str(GALLERY / file), width=79 * mm, height=49 * mm, kind="proportional")
         cells.append(img)
     table = Table([cells], colWidths=[82 * mm, 82 * mm], hAlign="LEFT")
     table.setStyle(TableStyle([
@@ -308,7 +320,7 @@ def parse_markdown(style):
             if heading == "6.6 Sub-Saharan Africa":
                 file = GALLERY / "17-east-africa-solar-field-station.png"
                 if file.exists():
-                    story.append(KeepTogether([Image(str(file), width=164 * mm, height=92 * mm), Paragraph("Figure 4. Campaign scenario: locally led microgrid maintenance. The image is illustrative, not evidence of a deployment.", style["caption"])]))
+                    story.append(KeepTogether([Image(str(file), width=164 * mm, height=92 * mm, kind="proportional"), Paragraph("Figure 4. Campaign scenario: locally led microgrid maintenance. The image is illustrative, not evidence of a deployment.", style["caption"])]))
             continue
         if line_value.startswith("**") and line_value.endswith("**"):
             flush()
@@ -353,7 +365,7 @@ def build():
         Paragraph("XAIHT RESEARCH / PROSPECTIVE ASSESSMENT", style["cover_kicker"]),
         Paragraph("Human-Commanded<br/>Agentic Operations<br/>and the Diffusion<br/>of Applied AI", style["cover_title"]),
         Paragraph("A prospective global and regional impact assessment of XAIHT Tlamatini", style["cover_subtitle"]),
-        Paragraph("External research: 15 July 2026<br/>Product review: Tlamatini 1.105.1, 10 December 2026<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
+        Paragraph("External research: 15 July 2026<br/>Product review: Tlamatini 2.0.0, 12 December 2026<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
         NextPageTemplate("body"),
         PageBreak(),
     ]

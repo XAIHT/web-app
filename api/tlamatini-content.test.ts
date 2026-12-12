@@ -311,8 +311,13 @@ describe('Tlamatini current release website truth contract', () => {
       expect(listening?.desc).toContain('300');
       expect(catalog?.desc).toMatch(/Getting Started|Primeros pasos/);
       expect(catalog?.desc).toMatch(/microphone beside Send|micrófono junto a Enviar/);
-      expect(catalog?.desc).toMatch(/obsolete Voice Commands section is removed|sección anterior Comandos de voz se retira/);
-      expect(catalog?.desc).toMatch(/without renumbering prompts|sin renumerar prompts/);
+      expect(catalog?.name).toContain('131');
+      expect(catalog?.desc).toMatch(/One-Shot.*Multi-Turn/);
+      expect(catalog?.desc).toMatch(/available directories.*model loads|directorios disponibles.*carga el modelo/);
+      expect(catalog?.desc).not.toMatch(/Voice Commands|Comandos de voz/);
+      const canvasTool = translations[lang].home.tools.items.find(item => item.id === 'pdf_canvas');
+      expect(canvasTool?.desc).toMatch(/changes on disk.*Save as|cambió en disco.*Guardar como/);
+      expect(translations[lang].tlamatini.overview.p2).toContain('131');
       expect(catalog?.desc).not.toContain('SPEAK YOUR PROMPT');
       expect(copy.tlamatini.presence.panels[0].desc).toContain('120');
       expect(JSON.stringify(copy.tlamatini)).toContain('Prompt Flow Panel');
@@ -565,7 +570,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(install).toContain('Ollama');
       expect(installationSteps(lang).configure_models).toContain('Model Brain');
       expect(developerInstallation(lang)).toContain(editions[lang].sourceUrl);
-      expect(new Set(JSON.stringify(copy).match(/v1\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
+      expect(new Set(JSON.stringify(copy).match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
     }
     const setup = Object.values(installationSteps('en')).join('\n');
     expect(setup).toContain(`Tlamatini ${editions.en.tag} for Windows 11 x64`);

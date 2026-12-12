@@ -26,11 +26,16 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Latest product release: Tlamatini 1.105.1
+### Tlamatini 2.0.0
+
+Both editions offer 131 editable prompts. The catalog selects the appropriate mode for each card.
+Canvas protects unsaved work if the file on disk changes. The six Kyber agents use separate
+encryption and signing keys. For the breaking change to direct tool calls, see
+[the migration notes](docs/tlamatini-2.0.0.md).
 
 English and Spanish present the same released version. **Voice Mode is the crown
 jewel**: press **Talk** (between Mic and Send, or Ctrl+Alt+V) and talk with her like a
-person. New in 1.105.1, she waits until you finish a long request: after 5 seconds of
+person. Since 1.105.1, she waits until you finish a long request: after 5 seconds of
 speech only your preset's sound-gate silence ends the turn, for up to three minutes,
 and up to 12,000 characters of it reach her. Since 1.105.0, clicking **Talk** silences
 the avatar at once, and setup installs exactly in the folder you type, with **Abort
@@ -56,8 +61,9 @@ KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryp
 
 LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
 
-The companion **Tlachihuani 1.4.0** starts new users with three HandGI gestures
-(Close, Maximize-Window and Open Start) and hand control paused. Its links point to
+The companion **Tlachihuani 1.5.0** starts new users with hand control paused and four HandGI gestures
+(Close, Maximize-Window, Open Start and Move Window). Close the claw to grab the active
+window. Open it to release the window. **Try it → Last signs** lists the signs each hand made. Its links point to
 [XAIHT/Tlachihuani](https://github.com/XAIHT/Tlachihuani); the former
 `angelahack1/Tlachihuani` repository was retired. The local Remote-Controller page
 begins with the xaiht.org phone setup, and XT keeps a computer key while its Google
@@ -74,11 +80,11 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-1.105.1.md), the
+See [the website release notes](docs/tlamatini-2.0.0.md), the
 [1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
 and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish Tlamatini download controls use their respective **v1.105.1**
+The English and Spanish Tlamatini download controls use their respective **v2.0.0**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
@@ -100,7 +106,7 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.4.0**,
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.5.0**,
 repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
 than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
 for publication and validation details.
@@ -136,7 +142,7 @@ Tlachihuani and HandGI have a single English interface.
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **1.105.1**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **2.0.0**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.
