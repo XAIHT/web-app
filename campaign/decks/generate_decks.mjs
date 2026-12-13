@@ -93,7 +93,7 @@ function footer(slide, deck, number) {
 function header(slide, deck, number, kicker, title, subtitle = '') {
   slide.background.fill = C.obsidian;
   text(slide, kicker.toUpperCase(), 56, 40, 620, 22, { size: 10, bold: true, color: C.jade });
-  text(slide, title, 56, 76, 1110, 72, { size: 34, bold: true, name: `slide-${number}-title` });
+  text(slide, title, 56, 76, 1110, 76, { size: title.length > 52 ? 28 : 34, bold: true, name: `slide-${number}-title` });
   if (subtitle) text(slide, subtitle, 56, 158, 1060, 38, { size: 16, color: C.muted });
   footer(slide, deck, number);
 }
@@ -133,9 +133,39 @@ async function cover(pres, deckName, titleValue, subtitle, heroFile) {
   await image(slide, LOGO, 58, 54, 430, 76, 'XAIHT Tlamatini logo', 'contain');
   text(slide, titleValue, 58, 226, 610, 190, { size: 46, bold: true });
   text(slide, subtitle, 58, 438, 540, 84, { size: 18, color: '#D5D9D5' });
-  text(slide, 'JULY 2026', 58, 633, 180, 22, { size: 10, bold: true, color: C.maize });
+  text(slide, 'DECEMBER 2026', 58, 633, 180, 22, { size: 10, bold: true, color: C.maize });
   text(slide, deckName, 280, 633, 300, 22, { size: 10, color: C.muted });
   return slide;
+}
+
+function addProductReview(p, deck) {
+  const rows = [
+    [
+      'Workspace + phone', 'One local account. More ways to work.',
+      'Use Canvas on the PC and send a typed prompt to an approved local account from the website.',
+      ['CANVAS', 'Each tab keeps its own state. Choose the documents to share with chat.'],
+      ['HOSTED PROMPTS', 'Phone → xaiht.org → XT → Remote-Controller → the running local Tlamatini engine.'],
+      ['VISIBLE CONTROL', 'Track progress and replies. Ask Execs asks for approval on selected actions. Netstat is exempt.'],
+      ['PRIVACY', 'The website receives and stores content over HTTPS. The relay has no end-to-end encryption, post-quantum protection or phone audio.'],
+    ],
+    [
+      'Evidence / 23 November', 'What the tests covered',
+      'These observations apply to the account, devices and test cases used on 23 November.',
+      ['SOURCE AND DATA', '7/7 MySQL checks and 76/76 integration checks passed. The latter included real model answers and labeled deterministic cases.'],
+      ['PHYSICAL PHONE', 'Ángela confirmed a prompt and answer on an English account, persistence after reload and an Executer approval prompt.'],
+      ['STILL TO PROVE', 'Phone denial without execution, cancellation, reconnect and isolation across editions still require testing.'],
+      ['DEPLOYMENT', 'The team verified matching desktop and website updates. A subsequent wording change passed its build and remained local.'],
+    ],
+  ];
+  for (const [section, title, subtitle, ...cards] of rows) {
+    const n = p.slides.items.length + 1;
+    const slide = p.slides.add();
+    header(slide, deck, n, section, title, subtitle);
+    cards.forEach(([label, body], i) =>
+      card(slide, 56 + (i % 2) * 586, 216 + Math.floor(i / 2) * 194, 562, 164,
+        label, body, [C.maize, C.cyan, C.jade, C.iris][i]));
+    source(slide, 'XAIHT / TLAMATINI  ·  2.1.1  ·  DOCUMENTATION REVIEW 13 DECEMBER 2026');
+  }
 }
 
 async function createInvestorDeck() {
@@ -168,7 +198,7 @@ async function createInvestorDeck() {
   s = p.slides.add();
   header(s, deck, 4, 'Product thesis', 'Command the whole workspace.', 'Tlamatini is designed as the operating layer between human intent and a heterogeneous technical workspace.');
   await image(s, path.join(GALLERY, '01-command-the-whole-workspace.png'), 570, 205, 654, 410, 'Tlamatini and an engineer at a connected workspace');
-  bulletList(s, ['Know the project with hybrid retrieval and source context.', 'Act across enabled tools, agents, skills, MCPs, and external CLIs.', 'Preserve human approval, reports, and hard cancellation.', 'Turn successful Multi-Turn work into visible .flw workflows.'], 72, 230, 440, { gap: 72, size: 17 });
+  bulletList(s, ['Know the project with hybrid retrieval and source context.', 'Act across enabled tools, agents, skills, MCPs, and external CLIs.', 'Preserve selective approvals, reports, and cancellation.', 'Turn successful Multi-Turn work into visible .flw workflows.'], 72, 230, 440, { gap: 72, size: 17 });
 
   s = p.slides.add();
   header(s, deck, 5, 'Operating model', 'Know. Act. Capture.', 'The product compounds when a successful bounded action becomes a reusable, inspectable workflow.');
@@ -183,19 +213,19 @@ async function createInvestorDeck() {
     text(s, n, x + 24, 250, 58, 36, { size: 24, bold: true, color: [C.maize,C.cyan,C.jade][i] });
     text(s, t, x + 24, 315, 260, 34, { size: 21, bold: true });
     text(s, b, x + 24, 375, 310, 110, { size: 16, color: C.muted });
-    if (i < 2) text(s, '>', x + 367, 340, 25, 50, { size: 30, bold: true, color: C.line, align: 'center' });
+    if (i < 2) text(s, '>', x + 367, 340, 25, 50, { size: 22, bold: true, color: C.line, align: 'center' });
   });
 
   s = p.slides.add();
-  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Live source inventory from the v1.41.3 repository snapshot, 15 July 2026.');
-  metric(s, 56, 230, 260, '85', 'workflow agents', C.maize);
-  metric(s, 342, 230, 260, '94', 'Multi-Turn tools', C.cyan);
-  metric(s, 628, 230, 260, '27', 'inspectable skills', C.jade);
-  metric(s, 914, 230, 310, '176,259', 'effective authored lines', C.iris);
+  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Tlamatini 2.1.1 product review, 13 December 2026.');
+  metric(s, 56, 230, 260, '93', 'workflow agents', C.maize);
+  metric(s, 342, 230, 260, '117', 'Multi-Turn tools', C.cyan);
+  metric(s, 628, 230, 260, '29', 'inspectable skills', C.jade);
+  metric(s, 914, 230, 310, '428,744', 'effective authored lines', C.iris);
   card(s, 56, 390, 360, 170, 'Local-first core', 'Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.', C.jade);
   card(s, 444, 390, 360, 170, 'Cross-surface execution', 'Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.', C.cyan);
   card(s, 832, 390, 392, 170, 'Bounded operation', 'Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.', C.coral);
-  source(s, 'Source: live Tlamatini generator collect_context(); git describe v1.41.3-1-gc7c3fa10-dirty.');
+  source(s, 'Source — collect_facts(), 13 December 2026. These figures measure the software inventory.');
 
   s = p.slides.add();
   header(s, deck, 7, 'Crown jewels', 'Tlamatini reaches where software touches the real world.', 'Four high-value surfaces make the category concrete.');
@@ -217,7 +247,7 @@ async function createInvestorDeck() {
   header(s, deck, 8, 'Trust position', 'Capability is not permission.', 'Human command is a product principle and an explicit operating boundary.');
   await image(s, path.join(GALLERY, '04-approve-observe-cancel.png'), 56, 210, 590, 410, 'Human operator with approval and stop controls');
   card(s, 688, 220, 536, 92, 'INSPECT', 'See the planned action, selected tool, and operating context before execution.', C.cyan);
-  card(s, 688, 330, 536, 92, 'APPROVE OR DENY', 'Ask Execs can pause state-changing work; Step-by-Step can pace setup.', C.jade);
+  card(s, 688, 330, 536, 92, 'APPROVE OR DENY', 'Ask Execs gates selected actions. Netstat is exempt. Step-by-Step paces setup.', C.jade);
   card(s, 688, 440, 536, 92, 'CANCEL AND REPORT', 'Hard cancellation and execution reporting preserve operator control and evidence.', C.coral);
   text(s, 'Plain-Python agents remain under the user’s jurisdiction and responsibility.', 688, 560, 500, 44, { size: 13, bold: true, color: C.maize });
 
@@ -320,6 +350,7 @@ async function createInvestorDeck() {
   s = p.slides.add();
   await slideClose(s, deck, 16, 'Invest in the proof, not the promise.', 'Tlamatini already demonstrates the breadth. The company-building task is to turn that breadth into a narrow, repeatable, trusted commercial system.', 'Build the human-commanded operations layer with us.', '00-tlamatini-master-reference.png');
 
+  addProductReview(p, deck);
   return p;
 }
 
@@ -393,7 +424,7 @@ async function createCompetitionDeck() {
     ['Creative engines', 'LOW', 'LOW', 'LOW', 'HIGH'],
     ['Embedded hardware', 'LOW', 'LOW-MED', 'LOW', 'HIGH'],
     ['Visual reusable flows', 'LOW-MED', 'HIGH', 'CODE', 'HIGH'],
-    ['Human approval surface', 'VARIES', 'VARIES', 'CUSTOM', 'EXPLICIT'],
+    ['Selective approval surface', 'VARIES', 'VARIES', 'CUSTOM', 'EXPLICIT'],
     ['Local-first project operator', 'VARIES', 'VARIES', 'CUSTOM', 'CORE'],
   ];
   const headers = ['Capability','Coding agents','Automation','Frameworks','Tlamatini'];
@@ -407,7 +438,7 @@ async function createCompetitionDeck() {
 
   s = p.slides.add();
   header(s, deck, 8, 'Strengths', 'The current product already demonstrates unusual integration breadth.', 'These strengths become commercial only when packaged into reliable, repeatable outcomes.');
-  card(s,56,220,360,145,'BREADTH','85 agents and 94 Multi-Turn tools across software, media, engines, devices, messaging, desktop, browser, and MCP.',C.cyan);
+  card(s,56,220,360,145,'BREADTH','93 agents and 117 built-in Multi-Turn tools across software, media, engines, devices, messaging, desktop, browser, and MCP.',C.cyan);
   card(s,444,220,360,145,'INSPECTABILITY','MIT core, readable Python agents, visible workflows, and source-grounded claims.',C.jade);
   card(s,832,220,392,145,'HUMAN COMMAND','Approval gates, Step-by-Step pacing, reports, cancellation, and explicit responsibility.',C.maize);
   card(s,56,395,360,145,'LOCAL-FIRST CONTEXT','Project retrieval and local application state reduce dependence on a single cloud surface.',C.iris);
@@ -495,6 +526,7 @@ async function createCompetitionDeck() {
 
   s = p.slides.add();
   await slideClose(s, deck, 18, 'Focus the promise. Expand the proof.', 'Tlamatini should not challenge every coding agent or automation platform. It should become the trusted operator for workflows that cross code, engines, devices, media, and human approval.', 'Win one vertical workflow, then earn the right to widen.', '16-mexico-small-manufacturer.png');
+  addProductReview(p, deck);
   return p;
 }
 
@@ -522,7 +554,7 @@ async function main() {
     generated: new Date().toISOString(),
     investorSlides: investor.slides.items.length,
     competitionSlides: competition.slides.items.length,
-    claimsSnapshot: '2026-07-15 / Tlamatini v1.41.3 / 85 agents / 94 Multi-Turn tools / 27 skills',
+    claimsSnapshot: '2026-12-13 / Tlamatini v2.1.1 / 93 agents / 117 Multi-Turn tools / 29 skills',
   }, null, 2));
 }
 

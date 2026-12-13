@@ -6,10 +6,19 @@ import { developerInstallation, installationSteps } from '@/i18n/installation';
 import { translations } from '@/i18n/translations';
 
 describe('language selects the application edition', () => {
-  it('advertises 2.0.0 as the one latest release for both editions', () => {
-    expect(LATEST_RELEASE).toBe('2.0.0');
+  it('advertises 2.1.1 as the one latest release for both editions', () => {
+    expect(LATEST_RELEASE).toBe('2.1.1');
     expect(editions.en.version).toBe(LATEST_RELEASE);
     expect(editions.es.version).toBe(LATEST_RELEASE);
+  });
+
+  it.each(['en', 'es'] as const)('explains the source of a message and a correction in %s', lang => {
+    const { voiceMode, home } = translations[lang];
+    expect(voiceMode.intro).toContain('Mic');
+    expect(voiceMode.intro).toMatch(lang === 'en' ? /Talk.*type.*aloud.*correct/ : /Hablar.*escribiste.*voz alta.*corregir/);
+    expect(home.tools.items.find(item => item.id === 'prompt_catalog')?.desc).toContain('93');
+    expect(home.tools.items.find(item => item.id === 'human_control')?.desc).toMatch(/protected actions|acciones protegidas/);
+    expect(installationSteps(lang).install_tlamatini).toContain('SHA-256');
   });
 
   it('offers the matching setup video in each language', () => {

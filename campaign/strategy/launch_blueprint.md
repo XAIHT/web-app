@@ -80,7 +80,7 @@ Local-first AI operations for software, creative engines, embedded hardware, and
 - Do not say Tlamatini is autonomous without stating operator controls and authorization.
 - Do not claim enterprise certifications, revenue, customers, market share, or benchmark leadership.
 - Do not claim all processing is local. The application and retrieval stack are local-first, while configured LLMs or connectors may be cloud services.
-- Do not claim the newest release is `v1.40.1`; the latest released version is `2.0.0`.
+- Do not claim the newest release is `v1.40.1`; the latest released version is `2.1.1`.
 - Do not repeat the stale `75 tools` total; the current inventory is 117 built-in Multi-Turn tools.
 - Use the verified inventory of 93 workflow agents.
 - Do not use changing third-party subscription prices as the core value proposition.
@@ -125,7 +125,7 @@ The minimum 20-image gallery will use four images per chapter. Each image must b
 
 ### Phase 0 - Proof before promotion, days 0-14
 
-- Align website and campaign on `2.0.0`, 93 agents, 117 built-in Multi-Turn tools, and 29 skills.
+- Align website and campaign on `2.1.1`, 93 agents, 117 built-in Multi-Turn tools, and 29 skills.
 - Publish the claims ledger and security/responsibility boundary.
 - Package three reproducible hero demos: Unreal/Blender, embedded robotic loop, and project-to-workflow automation.
 - Capture proof artifacts: screen recordings, workflow files, build logs, and final outputs.
@@ -212,7 +212,7 @@ The investable thesis is not that XAIHT has already won a horizontal market. It 
 
 ## Current product alignment · 23 November 2026
 
-**Tlamatini 2.0.0** and **Tlachihuani 1.5.0** are the latest releases, dated 12 December 2026. Both Tlamatini editions include six Kyber agents, 131 editable prompts and Canvas protection against conflicting saves. File and line totals come from the English 2.0.0 dossier. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.1.1** and **Tlachihuani 1.5.2** are the latest releases, dated 13 December 2026. Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the four first-use gestures. File and line totals come from the English 2.1.1 dossier. The remote prompt evidence dates from 23 November.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).
 

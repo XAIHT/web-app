@@ -43,9 +43,9 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'More ways to put your PC to work.',
     benefitsIntro: 'Tlachihuani also connects your phone to Tlamatini, keeps downloads running and launches saved workflows. Choose which tools to use from the XT tray.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: 'One hand or both?', desc: 'Start with four gestures or create your own. With Move Window, close the claw to grab a window, move your hand and open the claw to let go. Try it → Last signs shows what each hand did.' },
+      { id: 'gestures', name: 'HandGI', title: 'One hand or both?', desc: 'New profiles start paused with four gestures. For Minimize Window, bring your right hand into view, open it, then make a fist. For Move Window, close the claw to grab and open it to release. Check Try it → Last signs before you turn on control.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Your phone. Your Tlamatini.', desc: 'Send prompts and receive answers from Tlamatini running on your own PC. Connect with an approved Google account and choose exactly which local accounts may be accessed.' },
-      { id: 'downloads', name: 'Torrenter', title: 'Close the chat. Keep downloading.', desc: 'Manage the queue, follow progress, and find verified files in Downloads. Transfers continue while the Jobs service runs—even after you close the browser or Tlamatini.' },
+      { id: 'downloads', name: 'Torrenter', title: 'Close the chat. Keep downloading.', desc: 'Close the browser or Tlamatini while Jobs keeps transferring files. Follow progress in Torrenter. XT gives active downloads time to save their state when you stop services.' },
       { id: 'flows', name: 'Flow Pills', title: 'Your workflows, ready to run.', desc: 'Launch saved agent and prompt flows from a dedicated desktop workspace. Follow live progress and respond when a workflow needs you.' },
       { id: 'tray', name: 'XT tray', title: 'Your services. Your choice.', desc: 'Start, stop, and inspect the services from one XT icon. They install stopped and start when you choose; showing the tray at Windows sign-in does not start them.' },
     ],
@@ -62,7 +62,7 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
       title: 'Install once. Choose what runs.',
       intro: 'Keep your Tlamatini installation. Add Tlachihuani separately, then enable the capabilities you need.',
       steps: [
-        { title: 'Install Tlachihuani', desc: 'Open the Windows releases and check the version before downloading. Choose the matching release ZIP when available, extract it, and run its installer. Approve the administrator prompt and choose whether XT should appear at Windows sign-in. Upgrading? In XT choose Exit Tray… → End everything and exit, and uninstall the previous version before installing.' },
+        { title: 'Install Tlachihuani', desc: 'Upgrading? Choose Exit Tray… → End everything and exit in XT, then uninstall the previous version. Keep your HandGI data. Your saved gestures take priority, so check the action assigned to each one. Verify the Windows ZIP against its SHA-256 file, extract it and follow START-HERE.html. Approve the installer as administrator.' },
         { title: 'Start from the XT tray', desc: 'Open Tlachihuani from the Desktop or Start menu. Its services begin stopped. Use the XT controls to start the services you need and inspect their status.' },
         { title: 'Connect your own computer', desc: 'For phone access, sign in to xaiht.org with an approved Google account. Create your own computer key and connect it through XT’s xaiht.org settings. Each person uses their own connection.' },
         { title: 'Approve your Tlamatini account', desc: 'Start Remote-Controller and Tlamatini on your PC. Enable the local account in Tlamatini, then explicitly allow it in XT. Select that computer and account in Tlamatini-RC to send your first prompt.' },
@@ -102,9 +102,9 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'Más formas de aprovechar tu computadora.',
     benefitsIntro: 'Tlachihuani también conecta tu celular con Tlamatini, mantiene las descargas activas y ejecuta flujos guardados. Elige qué herramientas usar desde el icono XT.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: '¿Una mano o las dos?', desc: 'Empieza con cuatro gestos o crea los tuyos. Con Move Window, cierra la pinza para sujetar una ventana, mueve la mano y abre la pinza para soltarla. Try it → Last signs muestra las señas de cada mano.' },
+      { id: 'gestures', name: 'HandGI', title: '¿Una mano o las dos?', desc: 'Los perfiles nuevos incluyen cuatro gestos en pausa. Para Minimize Window, muestra la mano derecha, ábrela y cierra el puño. Con Move Window, cierra la pinza para sujetar y ábrela para soltar. Revisa Try it → Last signs antes de activar el control.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Tu celular. Tu Tlamatini.', desc: 'Envía instrucciones y recibe respuestas de Tlamatini, ejecutándose en tu propia computadora. Conéctate con una cuenta de Google aprobada y elige exactamente qué cuentas locales tendrán acceso remoto.' },
-      { id: 'downloads', name: 'Torrenter', title: 'Cierra el chat. Sigue descargando.', desc: 'Organiza la cola, consulta el progreso y encuentra los archivos verificados en Descargas. Las transferencias continúan mientras el servicio Jobs esté activo, aunque cierres el navegador o Tlamatini.' },
+      { id: 'downloads', name: 'Torrenter', title: 'Cierra el chat. Sigue descargando.', desc: 'Cierra el navegador o Tlamatini y Jobs seguirá descargando. Consulta el progreso en Torrenter. Al detener los servicios, XT da tiempo para guardar el estado de las descargas.' },
       { id: 'flows', name: 'Flow Pills', title: 'Tus flujos, listos para ejecutarse.', desc: 'Ejecuta flujos guardados de agentes e instrucciones desde un espacio dedicado en el escritorio. Sigue su progreso en vivo y responde cuando un flujo necesite tu intervención.' },
       { id: 'tray', name: 'Bandeja XT', title: 'Tus servicios. Tú decides.', desc: 'Inicia, detén y consulta los servicios desde un solo icono XT. Se instalan detenidos y arrancan cuando tú lo decides; mostrar la bandeja al iniciar sesión en Windows no los inicia.' },
     ],
@@ -121,7 +121,7 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
       title: 'Instala una vez. Decide qué ejecutar.',
       intro: 'Conserva tu instalación de Tlamatini. Agrega Tlachihuani por separado y activa las capacidades que necesites.',
       steps: [
-        { title: 'Instala Tlachihuani', desc: 'Abre las versiones para Windows y revisa el número antes de descargar. Elige el ZIP de la versión correspondiente cuando esté disponible, extráelo y ejecuta el instalador. Acepta la solicitud de administrador y decide si XT debe aparecer al iniciar sesión en Windows. ¿Actualizas? En XT elige Exit Tray… → End everything and exit y desinstala la versión anterior antes de instalar.' },
+        { title: 'Instala Tlachihuani', desc: '¿Actualizas? En XT elige Exit Tray… → End everything and exit y desinstala la versión anterior. Conserva tus datos de HandGI. Tus gestos guardados tienen prioridad, así que revisa la acción de cada uno. Verifica el ZIP para Windows con su archivo SHA-256, extráelo y sigue START-HERE.html. Autoriza el instalador como administrador.' },
         { title: 'Inicia desde la bandeja XT', desc: 'Abre Tlachihuani desde el Escritorio o el menú Inicio. Los servicios comienzan detenidos. Usa los controles de XT para iniciar los que necesites y consultar su estado.' },
         { title: 'Conecta tu propia computadora', desc: 'Para acceder desde tu celular, inicia sesión en xaiht.org con una cuenta de Google aprobada. Crea tu propia llave de computadora y conéctala en la configuración de xaiht.org de XT. Cada persona utiliza su propia conexión.' },
         { title: 'Autoriza tu cuenta de Tlamatini', desc: 'Inicia Remote-Controller y Tlamatini en tu computadora. Habilita la cuenta local en Tlamatini y autorízala explícitamente en XT. Selecciona esa computadora y esa cuenta en Tlamatini-RC para enviar tu primera instrucción.' },

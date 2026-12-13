@@ -28,7 +28,7 @@ type GuideCopy = {
 export const handgiCopy: Record<Lang, GuideCopy> = {
   en: {
     tagline: 'Create your own gestures.',
-    intro: 'A sign is one hand position. Combine signs with one or both hands to control Windows.',
+    intro: 'A sign is one hand position. This custom example adds a peace sign to minimize a window. You can combine signs from either hand or both.',
     get: 'Get Tlachihuani',
     language: 'Tlachihuani and HandGI are available only in English.',
     editions: 'Tlamatini has English and Spanish editions.',
@@ -79,7 +79,7 @@ export const handgiCopy: Record<Lang, GuideCopy> = {
   },
   es: {
     tagline: 'Crea tus propios gestos.',
-    intro: 'Una seña es una posición de la mano. Combina señas con una o ambas manos para controlar Windows.',
+    intro: 'Una seña es una posición de la mano. Este ejemplo personalizado incluye la seña de paz para minimizar una ventana. Puedes combinar señas de una mano o de ambas.',
     get: 'Descarga Tlachihuani',
     language: 'La interfaz de Tlachihuani y HandGI solo está en inglés.',
     editions: 'Tlamatini sí tiene ediciones en español e inglés.',

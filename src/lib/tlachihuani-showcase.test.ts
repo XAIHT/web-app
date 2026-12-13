@@ -38,7 +38,12 @@ describe('Tlachihuani public companion', () => {
     const html = render(lang, CompanionFeatures);
     const gestures = tlachihuaniCopy[lang].features.find(f => f.id === 'gestures')!;
     expect(gestures.desc).toMatch(/four gestures|cuatro gestos/);
+    expect(gestures.desc).toContain('Minimize Window');
+    expect(gestures.desc).toMatch(/right hand|mano derecha/);
     expect(gestures.desc).toContain('Move Window');
+    const setup = tlachihuaniCopy[lang].setup.steps.map(step => step.desc).join(' ');
+    expect(setup).toMatch(/saved gestures take priority|gestos guardados tienen prioridad/);
+    expect(setup).toContain('SHA-256');
     expect(gestures.desc).toContain('Last signs');
     expect(tlachihuaniCopy[lang].features.map(f => f.id)).toEqual(['gestures', 'remote', 'downloads', 'flows', 'tray']);
     for (const feature of tlachihuaniCopy[lang].features) {
@@ -59,8 +64,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.5.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.5.0');
+  it('names Tlachihuani 1.5.2 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.5.2');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

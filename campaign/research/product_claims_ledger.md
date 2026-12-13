@@ -18,18 +18,20 @@ Website root: `C:\Development\XAIHT\web-app`
 
 | Claim | Evidence | Qualification |
 | --- | --- | --- |
-| Latest released version is `2.0.0` | Existing product release documentation and manifests | Released on 12 December 2026 |
+| Latest released version is `2.1.1` | Existing product release documentation and manifests | Released on 13 December 2026 |
 | 93 workflow agents | Current `collect_facts()` inventory | Separate from tools and skills |
 | 117 built-in Multi-Turn tools | 74 wrapped + 21 core + 12 ACPX/Skill + 10 MCP supervisors | External MCP tools are additional |
 | Local post-quantum file tools | KyberKeyGen, KyberEncryptor, KyberDecryptor, KyberSigner, KyberVerifSign and KyberCertIssuer | Separate ML-KEM-1024 and ML-DSA-87 key pairs. Certificate trust is a separate check. The HTTPS relay is outside this workflow. |
 | LegacyBufferKeys, Kyber-Cipher and Kyber-DeCipher | Earlier Base64 buffers | Disposable tests only. Logs can include private keys or recovered text. |
 | 29 skills | Current package inventory | Playbooks, not workflow agents |
+| Tlamatini distinguishes typed and spoken input | English and Spanish 2.1.1 guides, 2.1.0 input-source tests | Each correction carries its own source. Speaking an answer does not change the input. Phone prompts remain text only. |
+| Tlachihuani can build with saved HandGI settings after uninstall | Tlachihuani 1.5.2 build instructions | The alternate builder needs intact user data. The ordinary builder packages the versioned master. |
 | Voice Mode holds a natural spoken conversation | Tlamatini 1.100.0-1.105.1 release records and `docs/voice-mode.md` | Her own voice, talking over her and GPU listening need a fitting NVIDIA card and her voice files; other computers use the browser voice, where turns do not overlap. Uses the microphone of the device showing the page (localhost or HTTPS) |
 | Steer her while she works | Enter and the Steer button (1.100.0, 1.103.0) and `docs/steering.md` | Multi-Turn reads it at her next step; without Multi-Turn it runs as the next request. Phone requests keep steering off |
 | Voice Mode waits until a long request is finished | Tlamatini 1.105.1 release record and `docs/voice-mode.md` | After 5 s of speech only the preset's sound-gate silence ends the turn (Quick 2.5 s, Balanced 3.5 s, Patient 5 s); a turn may last three minutes and up to 12,000 characters reach the model. A short question still ends as before |
 | Voice Mode and the avatar take turns | Tlamatini 1.105.0 release record and `docs/voice-mode.md` | Clicking Talk silences the avatar; while Voice Mode is on, no other Tlamatini page speaks. Both voices say the same words for a ticked toolbar box |
 | Setup installs exactly where you say | Tlamatini 1.105.0 release record and `docs/setup-wizards.md` | A drive alone and relative paths are refused; Abort installation lets the recovery journal undo the changes. Custom EXE recovery, not an MSI transaction |
-| Tlachihuani 1.5.0 starts new users with four HandGI gestures | Tlachihuani `docs/releases/v1.5.0.md` and the HandGI guide | Close, Maximize-Window, Open Start and Move Window. Hand control starts paused. Existing gesture libraries take precedence. |
+| Tlachihuani 1.5.2 starts new users with four HandGI gestures | Tlachihuani `docs/releases/v1.5.2.md` and the HandGI guide | Minimize Window, Maximize-Window, Open Start and Move Window. Hand control starts paused. Existing gesture libraries take precedence. |
 | Local-first application and retrieval | Django/Channels app, SQLite, FAISS/BM25 stack in source and architecture docs | Configured model inference and external connectors may be remote |
 | Visual workflow designer | ACP templates, JavaScript modules, flow compiler, `.flw` schema | Saved flows still depend on configured local tools and credentials |
 | Human-gated execution | Ask Execs permission broker, Step-by-Step mode, hard-cancel run epoch | Selective policy; Netstat and other documented exemptions do not ask. Cannot replace user judgment |
@@ -48,14 +50,14 @@ Website root: `C:\Development\XAIHT\web-app`
 
 ## Current quantitative snapshot
 
-Source: `complete_project_docs.py::collect_facts()`, 12 December 2026. Counts include the current working tree; tracked-file totals remain explicitly tracked. Effective authored lines exclude vendored frontend code, comments, blanks and docstrings.
+Source: `complete_project_docs.py::collect_facts()`, 13 December 2026. Counts include the current working tree; tracked-file totals remain explicitly tracked. Effective authored lines exclude vendored frontend code, comments, blanks and docstrings.
 
 | Metric | Current value |
 | --- | ---: |
-| Release | 2.0.0 |
-| Tracked files | 2,054 |
-| Effective authored lines | 428,138 |
-| Physical text lines | 686,706 |
+| Release | 2.1.1 |
+| Tracked files | 2,059 |
+| Effective authored lines | 428,744 |
+| Physical text lines | 687,447 |
 | Workflow agents | 93 |
 | Wrapped chat-agent tools | 74 |
 | Core Python tools | 21 |
@@ -124,6 +126,6 @@ These are contextual evidence, not measured Tlamatini outcomes.
 
 ## Canvas and hosted remote claims
 
-**Tlamatini 2.0.0** and **Tlachihuani 1.5.0** are the latest releases, dated 12 December 2026. Both Tlamatini editions include six Kyber agents, 131 editable prompts and Canvas protection against conflicting saves. File and line totals come from the English 2.0.0 dossier. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.1.1** and **Tlachihuani 1.5.2** are the latest releases, dated 13 December 2026. Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the four first-use gestures. File and line totals come from the English 2.1.1 dossier. The remote prompt evidence dates from 23 November.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).

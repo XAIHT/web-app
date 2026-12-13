@@ -12,16 +12,16 @@ Primary launch line: **Your machine. Your agents. Your command.**
 
 ## Current product snapshot
 
-**Tlamatini 2.0.0** and **Tlachihuani 1.5.0** are the latest releases, dated 12 December 2026. Both Tlamatini editions include six Kyber agents, 131 editable prompts and Canvas protection against conflicting saves. File and line totals come from the English 2.0.0 dossier. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.1.1** and **Tlachihuani 1.5.2** are the latest releases, dated 13 December 2026. Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the four first-use gestures. File and line totals come from the English 2.1.1 dossier. The remote prompt evidence dates from 23 November.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../docs/remote-prompts.md).
 
 | Metric | Current value |
 | --- | ---: |
-| Release | 2.0.0 |
-| Tracked files | 2,054 |
-| Effective authored lines | 428,138 |
-| Physical text lines | 686,706 |
+| Release | 2.1.1 |
+| Tracked files | 2,059 |
+| Effective authored lines | 428,744 |
+| Physical text lines | 687,447 |
 | Workflow agents | 93 |
 | Wrapped chat-agent tools | 74 |
 | Core Python tools | 21 |
@@ -62,7 +62,7 @@ Multi-document Canvas supports explicit per-document context; merely opening a t
 
 ## Regenerating the reviewed documents
 
-The current campaign files are the [investor presentation](decks/XAIHT_Tlamatini_Investor_Pitch.pptx), the [competition presentation](decks/XAIHT_Competition_Threats_Opportunities.pptx) and the [impact paper](paper/Tlamatini_Global_Regional_Impact.pdf). The two editable decks have 18 and 20 slides. The older deck generator, manifest, inspection files and preview folders document the July design and omit later pages. Preserve those records. Start future edits from the editable decks and check every slide in PowerPoint.
+The current campaign files are the [investor presentation](decks/XAIHT_Tlamatini_Investor_Pitch.pptx), the [competition presentation](decks/XAIHT_Competition_Threats_Opportunities.pptx) and the [impact paper](paper/Tlamatini_Global_Regional_Impact.pdf). The two editable decks have 18 and 20 slides. The [archived generator and previews](https://github.com/XAIHT/web-app/tree/66dc87452016788d154502d018974705874fd019/campaign/decks) preserve the July design. The current generator includes the workspace and phone evidence pages in both decks. Keep their 23 November test scope intact. Run the layout checks and inspect all slides in PowerPoint after regeneration.
 
 The paper generator uses the current Markdown and product metrics. Keep the external research dated 15 July 2026 and preserve the cover image proportions. Verify the extracted text and every rendered page after regenerating.
 

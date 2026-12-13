@@ -45,14 +45,15 @@ Windows. La página no pide acceso a la cámara ni modifica el equipo.
 | 3 | Indifferent | Closed fist | Puño cerrado |
 
 **Quick minimize** is an example created for the guide. It uses **Minimize window**.
-The three first-use presets remain Close, Maximize-Window and Open Start. The
+New profiles include Minimize Window, Maximize-Window, Open Start and Move Window.
+Minimize Window uses Present → Open hand → Closed fist with the right hand. A saved library takes priority. The
 installed editor supports up to 1,000 gestures, each with up to 100 stages using
 one or both hands. A custom sign learned in Statics controls sound. Dynamics uses
 the built-in signs and per-hand conditions.
 
 **Quick minimize** es un ejemplo para esta guía. La acción **Minimize window**
-minimiza la ventana activa. Las tres secuencias iniciales siguen siendo Close,
-Maximize-Window y Open Start. El editor admite hasta 1,000 gestos de hasta 100
+minimiza la ventana activa. Los cuatro gestos iniciales son Minimize Window,
+Maximize-Window, Open Start y Move Window. Minimize Window usa Present → Open hand → Closed fist con la mano derecha. La biblioteca guardada tiene prioridad. El editor admite hasta 1,000 gestos de hasta 100
 etapas con una o ambas manos. Las señas que enseñas en Statics controlan el sonido.
 Dynamics usa las señas integradas y las condiciones de cada mano.
 
@@ -105,9 +106,9 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.5.0** and Tlamatini **2.0.0** retain their separate version
+Tlachihuani **1.5.2** and Tlamatini **2.1.1** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
-the Tlamatini-RC setup guide; the 10 December 2026 refresh presents both versions.
+the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
 The companion repository is `XAIHT/Tlachihuani`. The former `angelahack1/Tlachihuani`
 repository was retired on 10 December 2026 and its links now return 404, so every

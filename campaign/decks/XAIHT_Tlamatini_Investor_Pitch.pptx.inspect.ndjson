@@ -1,378 +1,435 @@
-{"kind":"deck","id":"pr/ll34j5","name":"Deck"}
-{"kind":"layout","layoutId":"5a9b24bc-045d-4044-949e-6972762dc21e","name":"Master","type":"master"}
-{"kind":"layout","layoutId":"84c45efc-bb53-4a4b-9130-2aa44626236d","name":"Title Slide","type":"title"}
-{"kind":"slide","id":"sl/yzge32","slide":1,"title":"The human-commanded operations layer for builders","textShapes":4}
-{"kind":"shape","id":"sh/fm5w7eho","slide":1,"bbox":[0,0,650,720]}
-{"kind":"shape","id":"sh/ulwfe903","slide":1,"bbox":[650,0,140,720]}
-{"kind":"textbox","id":"sh/4ryxkji5","slide":1,"text":"The human-commanded operations layer for builders","textPreview":"The human-commanded operations layer for builders","textChars":49,"textLines":1,"bbox":[58,226,610,190]}
-{"kind":"textbox","id":"sh/3qpgbeh0","slide":1,"text":"Tlamatini connects project intelligence, guarded action, creative engines, embedded hardware, and reusable workflows.","textPreview":"Tlamatini connects project intelligence, guarded action, creative engines, embedded hardware, and reusable workflows.","textChars":117,"textLines":1,"bbox":[58,438,540,84]}
-{"kind":"textbox","id":"sh/2pgfi90f","slide":1,"text":"JULY 2026","textPreview":"JULY 2026","textChars":9,"textLines":1,"bbox":[58,633,180,22]}
-{"kind":"textbox","id":"sh/dw7yh8z2","slide":1,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[280,633,300,22]}
-{"kind":"image","id":"im/983yhgz2","slide":1,"name":"","alt":"The human-commanded operations layer for builders","bbox":[0,0,1280,720]}
-{"kind":"image","id":"im/kjux4ri5","slide":1,"name":"","alt":"XAIHT Tlamatini logo","bbox":[58,54,430,76]}
-{"kind":"notes","id":"nt/yzge32","slide":1,"text":""}
-{"kind":"slide","id":"sl/c1cimm","slide":2,"title":"CATEGORY SHIFT","textShapes":14}
-{"kind":"textbox","id":"sh/4b61kvud","slide":2,"text":"CATEGORY SHIFT","textPreview":"CATEGORY SHIFT","textChars":14,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/3ax0rqts","slide":2,"name":"slide-2-title","text":"AI is moving beyond the chat box.","textPreview":"AI is moving beyond the chat box.","textChars":33,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/i9ozilc7","slide":2,"text":"The valuable unit is no longer an answer. It is an inspectable action across the systems where work happens.","textPreview":"The valuable unit is no longer an answer. It is an inspectable action across the systems where work happens.","textChars":108,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/d0zix0bu","slide":2,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/szq1ovu9","slide":2,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/reh0vat4","slide":2,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/qd8jm5cj","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/t4vilgbq","slide":2,"bbox":[56,220,260,330]}
-{"kind":"shape","id":"sh/83mhcbu5","slide":2,"bbox":[56,220,5,330]}
-{"kind":"textbox","id":"sh/eh4fyt8j","slide":2,"text":"Coding agents","textPreview":"Coding agents","textChars":13,"textLines":1,"bbox":[78,238,218,30]}
-{"kind":"textbox","id":"sh/fidgry94","slide":2,"text":"Deep code execution, but commonly optimized around repositories and software delivery.","textPreview":"Deep code execution, but commonly optimized around repositories and software delivery.","textChars":86,"textLines":1,"bbox":[78,278,218,258]}
-{"kind":"shape","id":"sh/0j6x03qp","slide":2,"bbox":[342,220,260,330]}
-{"kind":"shape","id":"sh/1kfyt8ra","slide":2,"bbox":[342,220,5,330]}
-{"kind":"textbox","id":"sh/2loz2d8v","slide":2,"text":"Automation platforms","textPreview":"Automation platforms","textChars":20,"textLines":1,"bbox":[364,238,218,30]}
-{"kind":"textbox","id":"sh/nmxgvi9g","slide":2,"text":"Broad business integrations, but often distant from project context, creative tools, and device work.","textPreview":"Broad business integrations, but often distant from project context, creative tools, and device work.","textChars":101,"textLines":1,"bbox":[364,278,218,258]}
-{"kind":"shape","id":"sh/o76h4nql","slide":2,"bbox":[628,220,260,330]}
-{"kind":"shape","id":"sh/p8fyxsr6","slide":2,"bbox":[628,220,5,330]}
-{"kind":"textbox","id":"sh/a9oz6d8r","slide":2,"text":"Physical toolchains","textPreview":"Physical toolchains","textChars":19,"textLines":1,"bbox":[650,238,218,30]}
-{"kind":"textbox","id":"sh/bahgzi9c","slide":2,"text":"Powerful engines and boards, but fragmented across specialists, commands, and local setup.","textPreview":"Powerful engines and boards, but fragmented across specialists, commands, and local setup.","textChars":90,"textLines":1,"bbox":[650,278,218,258]}
-{"kind":"shape","id":"sh/7ehgn25k","slide":2,"bbox":[914,220,310,330]}
-{"kind":"shape","id":"sh/6d8fexoz","slide":2,"bbox":[914,220,5,330]}
-{"kind":"textbox","id":"sh/tgzypsna","slide":2,"text":"The open space","textPreview":"The open space","textChars":14,"textLines":1,"bbox":[936,238,268,30]}
-{"kind":"textbox","id":"sh/8fqxgn65","slide":2,"text":"A local-first operator that knows the project, crosses these surfaces, and keeps the human in command.","textPreview":"A local-first operator that knows the project, crosses these surfaces, and keeps the human in command.","textChars":102,"textLines":1,"bbox":[936,278,268,258]}
-{"kind":"notes","id":"nt/c1cimm","slide":2,"text":""}
-{"kind":"slide","id":"sl/h0z9bm","slide":3,"title":"PROBLEM","textShapes":18}
-{"kind":"textbox","id":"sh/mx0zetcz","slide":3,"text":"PROBLEM","textPreview":"PROBLEM","textChars":7,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/90ry98va","slide":3,"name":"slide-3-title","text":"Builders still orchestrate the whole stack by hand.","textPreview":"Builders still orchestrate the whole stack by hand.","textChars":51,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/ozihg3u5","slide":3,"text":"Context is copied, approvals are implicit, successful sequences disappear, and each tool keeps a separate operational vocabulary.","textPreview":"Context is copied, approvals are implicit, successful sequences disappear, and each tool keeps a separate operational vocabulary.","textChars":129,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/b2t0bidg","slide":3,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/a1kzidcv","slide":3,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/x4bidsvm","slide":3,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/w32hknu1","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"textbox","id":"sh/jqt0fids","slide":3,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[72,235,50,36]}
-{"kind":"textbox","id":"sh/y5kzmdc7","slide":3,"text":"CONTEXT","textPreview":"CONTEXT","textChars":7,"textLines":1,"bbox":[146,232,180,26]}
-{"kind":"textbox","id":"sh/sra5o76p","slide":3,"text":"Code, docs, credentials, and environment knowledge drift between tools.","textPreview":"Code, docs, credentials, and environment knowledge drift between tools.","textChars":71,"textLines":1,"bbox":[330,226,780,48]}
-{"kind":"shape","id":"sh/tsj6xcna","slide":3,"bbox":[146,298,970,1]}
-{"kind":"textbox","id":"sh/6psnmxoz","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[72,327,50,36]}
-{"kind":"textbox","id":"sh/7q1ov254","slide":3,"text":"EXECUTION","textPreview":"EXECUTION","textChars":9,"textLines":1,"bbox":[146,324,180,26]}
-{"kind":"textbox","id":"sh/gfaps761","slide":3,"text":"Actions cross files, browsers, CLIs, engines, boards, and networks.","textPreview":"Actions cross files, browsers, CLIs, engines, boards, and networks.","textChars":67,"textLines":1,"bbox":[330,318,780,48]}
-{"kind":"shape","id":"sh/hg361cnm","slide":3,"bbox":[146,390,970,1]}
-{"kind":"textbox","id":"sh/uts7qxov","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[72,419,50,36]}
-{"kind":"textbox","id":"sh/fu1oz25g","slide":3,"text":"GOVERNANCE","textPreview":"GOVERNANCE","textChars":10,"textLines":1,"bbox":[146,416,180,26]}
-{"kind":"textbox","id":"sh/4jupwr6x","slide":3,"text":"Teams need explicit approval, evidence, cancellation, and responsibility.","textPreview":"Teams need explicit approval, evidence, cancellation, and responsibility.","textChars":73,"textLines":1,"bbox":[330,410,780,48]}
-{"kind":"shape","id":"sh/pk365wni","slide":3,"bbox":[146,482,970,1]}
-{"kind":"textbox","id":"sh/d0z69cfm","slide":3,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[72,511,50,36]}
-{"kind":"textbox","id":"sh/cfq5gry1","slide":3,"text":"REUSE","textPreview":"REUSE","textChars":5,"textLines":1,"bbox":[146,508,180,26]}
-{"kind":"textbox","id":"sh/beho7mxg","slide":3,"text":"A successful run rarely becomes an editable operational asset.","textPreview":"A successful run rarely becomes an editable operational asset.","textChars":62,"textLines":1,"bbox":[330,502,780,48]}
-{"kind":"shape","id":"sh/qd8nehgb","slide":3,"bbox":[146,574,970,1]}
-{"kind":"notes","id":"nt/h0z9bm","slide":3,"text":""}
-{"kind":"slide","id":"sl/o3m4q6","slide":4,"title":"PRODUCT THESIS","textShapes":10}
-{"kind":"textbox","id":"sh/6x07ed0z","slide":4,"text":"PRODUCT THESIS","textPreview":"PRODUCT THESIS","textChars":14,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/d0b69sjq","slide":4,"name":"slide-4-title","text":"Command the whole workspace.","textPreview":"Command the whole workspace.","textChars":28,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/szipgni5","slide":4,"text":"Tlamatini is designed as the operating layer between human intent and a heterogeneous technical workspace.","textPreview":"Tlamatini is designed as the operating layer between human intent and a heterogeneous technical workspace.","textChars":106,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/f2tob21w","slide":4,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/e1k7ix0b","slide":4,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/14b6dsjm","slide":4,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/032pk7ih","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/u5gn6t07","slide":4,"bbox":[72,233,12,12]}
-{"kind":"textbox","id":"sh/0n6xorex","slide":4,"text":"Know the project with hybrid retrieval and source context.","textPreview":"Know the project with hybrid retrieval and source context.","textChars":58,"textLines":1,"bbox":[100,230,412,68]}
-{"kind":"shape","id":"sh/1ofyhwvi","slide":4,"bbox":[72,305,12,12]}
-{"kind":"textbox","id":"sh/elofmhwr","slide":4,"text":"Act across enabled tools, agents, skills, MCPs, and external CLIs.","textPreview":"Act across enabled tools, agents, skills, MCPs, and external CLIs.","textChars":66,"textLines":1,"bbox":[100,302,412,68]}
-{"kind":"shape","id":"sh/fmxgfmdc","slide":4,"bbox":[72,377,12,12]}
-{"kind":"textbox","id":"sh/or6xsbet","slide":4,"text":"Preserve human approval, reports, and hard cancellation.","textPreview":"Preserve human approval, reports, and hard cancellation.","textChars":56,"textLines":1,"bbox":[100,374,412,68]}
-{"kind":"shape","id":"sh/pczylwve","slide":4,"bbox":[72,449,12,12]}
-{"kind":"textbox","id":"sh/2pofq1w3","slide":4,"text":"Turn successful Multi-Turn work into visible .flw workflows.","textPreview":"Turn successful Multi-Turn work into visible .flw workflows.","textChars":60,"textLines":1,"bbox":[100,446,412,68]}
-{"kind":"image","id":"im/adwbmlc3","slide":4,"name":"","alt":"Tlamatini and an engineer at a connected workspace","bbox":[570,205,654,410]}
-{"kind":"notes","id":"nt/o3m4q6","slide":4,"text":""}
-{"kind":"slide","id":"sl/itxnl6","slide":5,"title":"OPERATING MODEL","textShapes":17}
-{"kind":"textbox","id":"sh/xwfq10n6","slide":5,"text":"OPERATING MODEL","textPreview":"OPERATING MODEL","textChars":15,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/ato765of","slide":5,"name":"slide-5-title","text":"Know. Act. Capture.","textPreview":"Know. Act. Capture.","textChars":19,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/vux8zq50","slide":5,"text":"The product compounds when a successful bounded action becomes a reusable, inspectable workflow.","textPreview":"The product compounds when a successful bounded action becomes a reusable, inspectable workflow.","textChars":96,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/8r6p4v6p","slide":5,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/9sfqx0na","slide":5,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/m5472loj","slide":5,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/nqx8vq54","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/snqpgf6t","slide":5,"bbox":[66,230,360,310]}
-{"kind":"textbox","id":"sh/tozq9kne","slide":5,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[90,250,58,36]}
-{"kind":"textbox","id":"sh/10je9sfe","slide":5,"text":"KNOW","textPreview":"KNOW","textChars":4,"textLines":1,"bbox":[90,315,260,34]}
-{"kind":"textbox","id":"sh/0fad0net","slide":5,"text":"Project files, retrieval, source maps, selected folders, and self-knowledge.","textPreview":"Project files, retrieval, source maps, selected folders, and self-knowledge.","textChars":76,"textLines":1,"bbox":[90,375,310,110]}
-{"kind":"textbox","id":"sh/ze1w7ix8","slide":5,"text":">","textPreview":">","textChars":1,"textLines":1,"bbox":[433,340,25,50]}
-{"kind":"shape","id":"sh/edsvyxw3","slide":5,"bbox":[464,230,360,310]}
-{"kind":"textbox","id":"sh/dcze5sfi","slide":5,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[488,250,58,36]}
-{"kind":"textbox","id":"sh/cbqdwnyx","slide":5,"text":"ACT","textPreview":"ACT","textChars":3,"textLines":1,"bbox":[488,315,260,34]}
-{"kind":"textbox","id":"sh/rahw3ixc","slide":5,"text":"Multi-Turn coordinates enabled tools with approvals and execution evidence.","textPreview":"Multi-Turn coordinates enabled tools with approvals and execution evidence.","textChars":75,"textLines":1,"bbox":[488,375,310,110]}
-{"kind":"textbox","id":"sh/q98vudgr","slide":5,"text":">","textPreview":">","textChars":1,"textLines":1,"bbox":[831,340,25,50]}
-{"kind":"shape","id":"sh/x83ehcfm","slide":5,"bbox":[862,230,360,310]}
-{"kind":"textbox","id":"sh/w7ux87e1","slide":5,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[886,250,58,36]}
-{"kind":"textbox","id":"sh/wb2x4vmd","slide":5,"text":"CAPTURE","textPreview":"CAPTURE","textChars":7,"textLines":1,"bbox":[886,315,260,34]}
-{"kind":"textbox","id":"sh/hcbyd0ny","slide":5,"text":"The operator can preserve successful work as a .flw process for reuse.","textPreview":"The operator can preserve successful work as a .flw process for reuse.","textChars":70,"textLines":1,"bbox":[886,375,310,110]}
-{"kind":"notes","id":"nt/itxnl6","slide":5,"text":""}
-{"kind":"slide","id":"sl/5ldmi7","slide":6,"title":"CURRENT PRODUCT","textShapes":21}
-{"kind":"textbox","id":"sh/gvy90bil","slide":6,"text":"CURRENT PRODUCT","textPreview":"CURRENT PRODUCT","textChars":15,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/fup876h0","slide":6,"name":"slide-6-title","text":"The breadth is already real; the commercial wedge is the next proof.","textPreview":"The breadth is already real; the commercial wedge is the next proof.","textChars":68,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/utwry10f","slide":6,"text":"Live source inventory from the v1.41.3 repository snapshot, 15 July 2026.","textPreview":"Live source inventory from the v1.41.3 repository snapshot, 15 July 2026.","textChars":73,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/p07qdgz2","slide":6,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/4zy94vih","slide":6,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/3yp8bqhc","slide":6,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/2xgr2l0r","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/d4rah0ze","slide":6,"bbox":[56,230,260,128]}
-{"kind":"textbox","id":"sh/c3i98vit","slide":6,"text":"85","textPreview":"85","textChars":2,"textLines":1,"bbox":[74,248,224,48]}
-{"kind":"textbox","id":"sh/uhszu9oz","slide":6,"text":"workflow agents","textPreview":"workflow agents","textChars":15,"textLines":1,"bbox":[74,305,224,38]}
-{"kind":"shape","id":"sh/vi10nepk","slide":6,"bbox":[342,230,260,128]}
-{"kind":"textbox","id":"sh/wjuhwj6p","slide":6,"text":"94","textPreview":"94","textChars":2,"textLines":1,"bbox":[360,248,224,48]}
-{"kind":"textbox","id":"sh/hk3ipo7a","slide":6,"text":"Multi-Turn tools","textPreview":"Multi-Turn tools","textChars":16,"textLines":1,"bbox":[360,305,224,38]}
-{"kind":"shape","id":"sh/ilczytov","slide":6,"bbox":[628,230,260,128]}
-{"kind":"textbox","id":"sh/jml0rypg","slide":6,"text":"27","textPreview":"27","textChars":2,"textLines":1,"bbox":[646,248,224,48]}
-{"kind":"textbox","id":"sh/4nuh0j61","slide":6,"text":"inspectable skills","textPreview":"inspectable skills","textChars":18,"textLines":1,"bbox":[646,305,224,38]}
-{"kind":"shape","id":"sh/5o3ito7m","slide":6,"bbox":[914,230,310,128]}
-{"kind":"textbox","id":"sh/yp8zmpor","slide":6,"text":"176,259","textPreview":"176,259","textChars":7,"textLines":1,"bbox":[932,248,274,48]}
-{"kind":"textbox","id":"sh/zqhgfupc","slide":6,"text":"effective authored lines","textPreview":"effective authored lines","textChars":24,"textLines":1,"bbox":[932,305,274,38]}
-{"kind":"shape","id":"sh/3ido761s","slide":6,"bbox":[56,390,360,170]}
-{"kind":"shape","id":"sh/2h4ny107","slide":6,"bbox":[56,390,5,170]}
-{"kind":"textbox","id":"sh/pkv69wjy","slide":6,"text":"Local-first core","textPreview":"Local-first core","textChars":16,"textLines":1,"bbox":[78,408,318,30]}
-{"kind":"textbox","id":"sh/ojm50rid","slide":6,"text":"Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.","textPreview":"Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.","textChars":95,"textLines":1,"bbox":[78,448,318,98]}
-{"kind":"shape","id":"sh/fet43m1w","slide":6,"bbox":[444,390,360,170]}
-{"kind":"shape","id":"sh/utknuh0b","slide":6,"bbox":[444,390,5,170]}
-{"kind":"textbox","id":"sh/hgv65wjm","slide":6,"text":"Cross-surface execution","textPreview":"Cross-surface execution","textChars":23,"textLines":1,"bbox":[466,408,318,30]}
-{"kind":"textbox","id":"sh/gfm5wri1","slide":6,"text":"Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.","textPreview":"Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.","textChars":88,"textLines":1,"bbox":[466,448,318,98]}
-{"kind":"shape","id":"sh/zaxofq10","slide":6,"bbox":[832,390,392,170]}
-{"kind":"shape","id":"sh/ypon6l0f","slide":6,"bbox":[832,390,5,170]}
-{"kind":"textbox","id":"sh/wvyl0nyx","slide":6,"text":"Bounded operation","textPreview":"Bounded operation","textChars":17,"textLines":1,"bbox":[854,408,350,30]}
-{"kind":"textbox","id":"sh/xwr2t8zi","slide":6,"text":"Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.","textPreview":"Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.","textChars":89,"textLines":1,"bbox":[854,448,350,98]}
-{"kind":"textbox","id":"sh/atg3yd0r","slide":6,"text":"Source: live Tlamatini generator collect_context(); git describe v1.41.3-1-gc7c3fa10-dirty.","textPreview":"Source: live Tlamatini generator collect_context(); git describe v1.41.3-1-gc7c3fa10-dirty.","textChars":91,"textLines":1,"bbox":[56,655,1120,20]}
-{"kind":"notes","id":"nt/5ldmi7","slide":6,"text":""}
-{"kind":"slide","id":"sl/pi8vlf","slide":7,"title":"CROWN JEWELS","textShapes":14}
-{"kind":"textbox","id":"sh/3ytwz65g","slide":7,"text":"CROWN JEWELS","textPreview":"CROWN JEWELS","textChars":12,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/4z2x8b61","slide":7,"name":"slide-7-title","text":"Tlamatini reaches where software touches the real world.","textPreview":"Tlamatini reaches where software touches the real world.","textChars":56,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/pkbe1gnm","slide":7,"text":"Four high-value surfaces make the category concrete.","textPreview":"Four high-value surfaces make the category concrete.","textChars":52,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/qlkfa1o7","slide":7,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/bmtw365s","slide":7,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/cn2xcb6d","slide":7,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/dove5gny","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"textbox","id":"sh/7q9wrmp8","slide":7,"text":"Unreal Engine","textPreview":"Unreal Engine","textChars":13,"textLines":1,"bbox":[56,428,268,26]}
-{"kind":"textbox","id":"sh/vmd83eh0","slide":7,"text":"Direct control and one-prompt C++ project scaffolding.","textPreview":"Direct control and one-prompt C++ project scaffolding.","textChars":54,"textLines":1,"bbox":[56,462,268,72]}
-{"kind":"textbox","id":"sh/hofq5oz6","slide":7,"text":"Blender","textPreview":"Blender","textChars":7,"textLines":1,"bbox":[348,428,268,26]}
-{"kind":"textbox","id":"sh/gn6pwjyl","slide":7,"text":"Editable scenes, materials, screenshots, and renders.","textPreview":"Editable scenes, materials, screenshots, and renders.","textChars":53,"textLines":1,"bbox":[348,462,268,72]}
-{"kind":"textbox","id":"sh/6h47q90j","slide":7,"text":"STM32er","textPreview":"STM32er","textChars":7,"textLines":1,"bbox":[640,428,268,26]}
-{"kind":"textbox","id":"sh/tkvq1ozu","slide":7,"text":"Build, flash, observe, and preflight embedded work.","textPreview":"Build, flash, observe, and preflight embedded work.","textChars":51,"textLines":1,"bbox":[640,462,268,72]}
-{"kind":"textbox","id":"sh/jutovuhs","slide":7,"text":"ESP32er","textPreview":"ESP32er","textChars":7,"textLines":1,"bbox":[932,428,268,26]}
-{"kind":"textbox","id":"sh/ytk7m907","slide":7,"text":"PlatformIO firmware workflows tied to field evidence.","textPreview":"PlatformIO firmware workflows tied to field evidence.","textChars":53,"textLines":1,"bbox":[932,462,268,72]}
-{"kind":"image","id":"im/r6l0fehc","slide":7,"name":"","alt":"Unreal Engine","bbox":[56,220,268,188]}
-{"kind":"image","id":"im/t8v6h8va","slide":7,"name":"","alt":"Blender","bbox":[348,220,268,188]}
-{"kind":"image","id":"im/gbmpc3ul","slide":7,"name":"","alt":"STM32er","bbox":[640,220,268,188]}
-{"kind":"image","id":"im/fadojyd0","slide":7,"name":"","alt":"ESP32er","bbox":[932,220,268,188]}
-{"kind":"notes","id":"nt/pi8vlf","slide":7,"text":""}
-{"kind":"slide","id":"sl/2l5p4i","slide":8,"title":"TRUST POSITION","textShapes":13}
-{"kind":"textbox","id":"sh/29gbypov","slide":8,"text":"TRUST POSITION","textPreview":"TRUST POSITION","textChars":14,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/pc7at4nm","slide":8,"name":"slide-8-title","text":"Capability is not permission.","textPreview":"Capability is not permission.","textChars":29,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/obyt0z61","slide":8,"text":"Human command is a product principle and an explicit operating boundary.","textPreview":"Human command is a product principle and an explicit operating boundary.","textChars":72,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/f6psnu5k","slide":8,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/elgbupoz","slide":8,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/187apknq","slide":8,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/07ytwz65","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/qhwbq5o3","slide":8,"bbox":[688,220,536,92]}
-{"kind":"shape","id":"sh/ozmdcbq1","slide":8,"bbox":[688,220,5,92]}
-{"kind":"textbox","id":"sh/p0ve5grm","slide":8,"text":"INSPECT","textPreview":"INSPECT","textChars":7,"textLines":1,"bbox":[710,238,494,30]}
-{"kind":"textbox","id":"sh/2x4va18v","slide":8,"text":"See the planned action, selected tool, and operating context before execution.","textPreview":"See the planned action, selected tool, and operating context before execution.","textChars":78,"textLines":1,"bbox":[710,278,494,20]}
-{"kind":"shape","id":"sh/3ydc369g","slide":8,"bbox":[688,330,536,92]}
-{"kind":"shape","id":"sh/gvmd8rq5","slide":8,"bbox":[688,330,5,92]}
-{"kind":"textbox","id":"sh/1wvu1wra","slide":8,"text":"APPROVE OR DENY","textPreview":"APPROVE OR DENY","textChars":15,"textLines":1,"bbox":[710,348,494,30]}
-{"kind":"textbox","id":"sh/etkv618z","slide":8,"text":"Ask Execs can pause state-changing work; Step-by-Step can pace setup.","textPreview":"Ask Execs can pause state-changing work; Step-by-Step can pace setup.","textChars":69,"textLines":1,"bbox":[710,388,494,20]}
-{"kind":"shape","id":"sh/futcz69k","slide":8,"bbox":[688,440,536,92]}
-{"kind":"shape","id":"sh/kr6dkvq9","slide":8,"bbox":[688,440,5,92]}
-{"kind":"textbox","id":"sh/lsfed07u","slide":8,"text":"CANCEL AND REPORT","textPreview":"CANCEL AND REPORT","textChars":17,"textLines":1,"bbox":[710,458,494,30]}
-{"kind":"textbox","id":"sh/t8bux0zy","slide":8,"text":"Hard cancellation and execution reporting preserve operator control and evidence.","textPreview":"Hard cancellation and execution reporting preserve operator control and evidence.","textChars":81,"textLines":1,"bbox":[710,498,494,20]}
-{"kind":"textbox","id":"sh/872d4vid","slide":8,"text":"Plain-Python agents remain under the user’s jurisdiction and responsibility.","textPreview":"Plain-Python agents remain under the user’s jurisdiction and responsibility.","textChars":76,"textLines":1,"bbox":[688,560,500,44]}
-{"kind":"image","id":"im/qdkryhwj","slide":8,"name":"","alt":"Human operator with approval and stop controls","bbox":[56,210,590,410]}
-{"kind":"notes","id":"nt/2l5p4i","slide":8,"text":""}
-{"kind":"slide","id":"sl/lahnft","slide":9,"title":"BEACHHEAD","textShapes":13}
-{"kind":"textbox","id":"sh/nqhc7y1k","slide":9,"text":"BEACHHEAD","textPreview":"BEACHHEAD","textChars":9,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/orqtgj25","slide":9,"name":"slide-9-title","text":"Start with teams where one person already carries the whole system.","textPreview":"Start with teams where one person already carries the whole system.","textChars":67,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/9szu9ojq","slide":9,"text":"Technical founders, embedded teams, robotics labs, and creative-technology studios feel the integration tax most acutely.","textPreview":"Technical founders, embedded teams, robotics labs, and creative-technology studios feel the integration tax most acutely.","textChars":121,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/e1oba9k3","slide":9,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/z2xs3e1o","slide":9,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/036tcj2t","slide":9,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/1ofu5oje","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/qx4b69kr","slide":9,"bbox":[56,230,360,300]}
-{"kind":"shape","id":"sh/ryxsze1c","slide":9,"bbox":[56,230,5,300]}
-{"kind":"textbox","id":"sh/nmpg7qx4","slide":9,"text":"TECHNICAL FOUNDERS","textPreview":"TECHNICAL FOUNDERS","textChars":18,"textLines":1,"bbox":[78,248,318,30]}
-{"kind":"textbox","id":"sh/mlwfylgj","slide":9,"text":"Codebase + deployment + automation\n\nLaunch hypothesis: Fastest path to a complete bounded workflow","textPreview":"Codebase + deployment + automation |  | Launch hypothesis: Fastest path to a complete bounded workflow","textChars":98,"textLines":3,"bbox":[78,288,318,228]}
-{"kind":"shape","id":"sh/9o7y90fa","slide":9,"bbox":[446,230,360,300]}
-{"kind":"shape","id":"sh/8nyx0vyp","slide":9,"bbox":[446,230,5,300]}
-{"kind":"textbox","id":"sh/vqpgbaxg","slide":9,"text":"EMBEDDED / ROBOTICS","textPreview":"EMBEDDED / ROBOTICS","textChars":19,"textLines":1,"bbox":[468,248,318,30]}
-{"kind":"textbox","id":"sh/apgf25gv","slide":9,"text":"Firmware + instruments + observed motion\n\nLaunch hypothesis: Distinctive proof beyond code-only agents","textPreview":"Firmware + instruments + observed motion |  | Launch hypothesis: Distinctive proof beyond code-only agents","textChars":102,"textLines":3,"bbox":[468,288,318,228]}
-{"kind":"shape","id":"sh/xc7ydkf6","slide":9,"bbox":[836,230,360,300]}
-{"kind":"shape","id":"sh/wbyx4fy1","slide":9,"bbox":[836,230,5,300]}
-{"kind":"textbox","id":"sh/bu5wz6xw","slide":9,"text":"CREATIVE TECHNOLOGY","textPreview":"CREATIVE TECHNOLOGY","textChars":19,"textLines":1,"bbox":[858,248,318,30]}
-{"kind":"textbox","id":"sh/qtcfq1gr","slide":9,"text":"Code + Unreal/Blender + assets\n\nLaunch hypothesis: Visible outputs and repeatable production steps","textPreview":"Code + Unreal/Blender + assets |  | Launch hypothesis: Visible outputs and repeatable production steps","textChars":98,"textLines":3,"bbox":[858,288,318,228]}
-{"kind":"textbox","id":"sh/e9kjy90z","slide":9,"text":"Commercial discipline: select the primary vertical after measured activation, retention, support burden, and paid conversion.","textPreview":"Commercial discipline: select the primary vertical after measured activation, retention, support burden, and paid conversion.","textChars":125,"textLines":1,"bbox":[88,565,1080,42]}
-{"kind":"notes","id":"nt/lahnft","slide":9,"text":""}
-{"kind":"slide","id":"sl/hfgfiu","slide":10,"title":"OFFER DESIGN","textShapes":24}
-{"kind":"textbox","id":"sh/xwzel07y","slide":10,"text":"OFFER DESIGN","textPreview":"OFFER DESIGN","textChars":12,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/atovql8n","slide":10,"name":"slide-10-title","text":"Keep the MIT core open; sell implementation and trust.","textPreview":"Keep the MIT core open; sell implementation and trust.","textChars":54,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/buxwjqps","slide":10,"text":"Launch-now offers create revenue without pretending enterprise roadmap features already ship.","textPreview":"Launch-now offers create revenue without pretending enterprise roadmap features already ship.","textChars":93,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/or6dobqh","slide":10,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/psfehgr2","slide":10,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/2povml8b","slide":10,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/nqxwfq9w","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/8nqx0fql","slide":10,"bbox":[56,220,360,165]}
-{"kind":"shape","id":"sh/9ojetk76","slide":10,"bbox":[56,220,5,165]}
-{"kind":"textbox","id":"sh/9czilcny","slide":10,"text":"Community","textPreview":"Community","textChars":9,"textLines":1,"bbox":[78,238,180,30]}
-{"kind":"textbox","id":"sh/8bq1c7md","slide":10,"text":"MIT source and public releases","textPreview":"MIT source and public releases","textChars":30,"textLines":1,"bbox":[78,278,318,88]}
-{"kind":"textbox","id":"sh/nqx0j25s","slide":10,"text":"CURRENT","textPreview":"CURRENT","textChars":7,"textLines":1,"bbox":[276,238,116,22]}
-{"kind":"shape","id":"sh/mpojaho7","slide":10,"bbox":[446,220,360,165]}
-{"kind":"shape","id":"sh/lofihcnm","slide":10,"bbox":[446,220,5,165]}
-{"kind":"textbox","id":"sh/0n618761","slide":10,"text":"Launch Lab","textPreview":"Launch Lab","textChars":10,"textLines":1,"bbox":[468,238,180,30]}
-{"kind":"textbox","id":"sh/zmx0f25w","slide":10,"text":"Installation, model setup, workflow design, operator training","textPreview":"Installation, model setup, workflow design, operator training","textChars":61,"textLines":1,"bbox":[468,278,318,88]}
-{"kind":"textbox","id":"sh/yloj6xob","slide":10,"text":"LAUNCH NOW","textPreview":"LAUNCH NOW","textChars":10,"textLines":1,"bbox":[666,238,116,22]}
-{"kind":"shape","id":"sh/5kj2twn6","slide":10,"bbox":[836,220,360,165]}
-{"kind":"shape","id":"sh/4ja1krml","slide":10,"bbox":[836,220,5,165]}
-{"kind":"textbox","id":"sh/ozidczyt","slide":10,"text":"Workflow Pack","textPreview":"Workflow Pack","textChars":13,"textLines":1,"bbox":[858,238,180,30]}
-{"kind":"textbox","id":"sh/p0bu54ze","slide":10,"text":"Customer-specific .flw design and validation","textPreview":"Customer-specific .flw design and validation","textChars":44,"textLines":1,"bbox":[858,278,318,88]}
-{"kind":"textbox","id":"sh/2x0vapgn","slide":10,"text":"LAUNCH NOW","textPreview":"LAUNCH NOW","textChars":10,"textLines":1,"bbox":[1056,238,116,22]}
-{"kind":"shape","id":"sh/3y9c3uh8","slide":10,"bbox":[56,410,360,165]}
-{"kind":"shape","id":"sh/gvit8zyx","slide":10,"bbox":[56,410,5,165]}
-{"kind":"textbox","id":"sh/1wru1kzi","slide":10,"text":"Integration Sprint","textPreview":"Integration Sprint","textChars":18,"textLines":1,"bbox":[78,428,180,30]}
-{"kind":"textbox","id":"sh/et0b6pgr","slide":10,"text":"Unreal, Blender, STM32, ESP32, ESPHome, or Arduino support","textPreview":"Unreal, Blender, STM32, ESP32, ESPHome, or Arduino support","textChars":58,"textLines":1,"bbox":[78,468,318,88]}
-{"kind":"textbox","id":"sh/fu9czuhc","slide":10,"text":"LAUNCH NOW","textPreview":"LAUNCH NOW","textChars":10,"textLines":1,"bbox":[276,428,116,22]}
-{"kind":"shape","id":"sh/s7yt4fyl","slide":10,"bbox":[446,410,360,165]}
-{"kind":"shape","id":"sh/t8ruxkz6","slide":10,"bbox":[446,410,5,165]}
-{"kind":"textbox","id":"sh/v2pc7a18","slide":10,"text":"Readiness Review","textPreview":"Readiness Review","textChars":16,"textLines":1,"bbox":[468,428,180,30]}
-{"kind":"textbox","id":"sh/u1gve5kn","slide":10,"text":"Configuration, permissions, connector scope, and recovery","textPreview":"Configuration, permissions, connector scope, and recovery","textChars":57,"textLines":1,"bbox":[468,468,318,88]}
-{"kind":"textbox","id":"sh/h47e9kjy","slide":10,"text":"LAUNCH NOW","textPreview":"LAUNCH NOW","textChars":10,"textLines":1,"bbox":[666,428,116,22]}
-{"kind":"shape","id":"sh/w3ydgf2t","slide":10,"bbox":[836,410,360,165]}
-{"kind":"shape","id":"sh/j6pwbu14","slide":10,"bbox":[836,410,5,165]}
-{"kind":"textbox","id":"sh/i5gvipkj","slide":10,"text":"Enterprise Layer","textPreview":"Enterprise Layer","textChars":16,"textLines":1,"bbox":[858,428,180,30]}
-{"kind":"textbox","id":"sh/5s7edkja","slide":10,"text":"Signed channel, policy, fleet, identity, support SLAs","textPreview":"Signed channel, policy, fleet, identity, support SLAs","textChars":53,"textLines":1,"bbox":[858,468,318,88]}
-{"kind":"textbox","id":"sh/47ydkf2p","slide":10,"text":"ROADMAP","textPreview":"ROADMAP","textChars":7,"textLines":1,"bbox":[1056,428,116,22]}
-{"kind":"notes","id":"nt/hfgfiu","slide":10,"text":""}
-{"kind":"slide","id":"sl/np5ah1","slide":11,"title":"GO TO MARKET","textShapes":18}
-{"kind":"textbox","id":"sh/v2dcfepk","slide":11,"text":"GO TO MARKET","textPreview":"GO TO MARKET","textChars":12,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/g3md8j65","slide":11,"name":"slide-11-title","text":"Lead with reproducible proof, then convert expertise into engagements.","textPreview":"Lead with reproducible proof, then convert expertise into engagements.","textChars":70,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/h4vuho7q","slide":11,"text":"Every campaign claim should point to a demo, workflow file, build log, or bounded result.","textPreview":"Every campaign claim should point to a demo, workflow file, build log, or bounded result.","textChars":89,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/6dkv29o3","slide":11,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/7etcbepo","slide":11,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/8f2d4j6t","slide":11,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/tgbud47e","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/q9oveto7","slide":11,"bbox":[78,245,260,250]}
-{"kind":"textbox","id":"sh/raxwnyps","slide":11,"text":"PROOF","textPreview":"PROOF","textChars":5,"textLines":1,"bbox":[98,267,220,24]}
-{"kind":"textbox","id":"sh/nq9k7a9s","slide":11,"text":"3 hero demos","textPreview":"3 hero demos","textChars":12,"textLines":1,"bbox":[98,318,220,42]}
-{"kind":"textbox","id":"sh/2p03e587","slide":11,"text":"Unreal/Blender · robotics loop · project-to-workflow","textPreview":"Unreal/Blender · robotics loop · project-to-workflow","textChars":52,"textLines":1,"bbox":[98,385,220,80]}
-{"kind":"shape","id":"sh/psr29kri","slide":11,"bbox":[372,245,260,250]}
-{"kind":"textbox","id":"sh/orilgfqx","slide":11,"text":"DESIGN","textPreview":"DESIGN","textChars":6,"textLines":1,"bbox":[392,267,220,24]}
-{"kind":"textbox","id":"sh/bet4ba9o","slide":11,"text":"10 partners","textPreview":"10 partners","textChars":11,"textLines":1,"bbox":[392,318,220,42]}
-{"kind":"textbox","id":"sh/adk3i583","slide":11,"text":"Embedded · creative technology · small engineering teams","textPreview":"Embedded · creative technology · small engineering teams","textChars":56,"textLines":1,"bbox":[392,385,220,80]}
-{"kind":"shape","id":"sh/xgbmdkru","slide":11,"bbox":[666,245,260,250]}
-{"kind":"textbox","id":"sh/cf2lkfq9","slide":11,"text":"CONVERT","textPreview":"CONVERT","textChars":7,"textLines":1,"bbox":[686,267,220,24]}
-{"kind":"textbox","id":"sh/zit4fu9k","slide":11,"text":"Paid services","textPreview":"Paid services","textChars":13,"textLines":1,"bbox":[686,318,220,42]}
-{"kind":"textbox","id":"sh/yhk3mp8f","slide":11,"text":"Launch Lab · integration sprint · readiness review","textPreview":"Launch Lab · integration sprint · readiness review","textChars":50,"textLines":1,"bbox":[686,385,220,80]}
-{"kind":"shape","id":"sh/udonetsn","slide":11,"bbox":[960,245,260,250]}
-{"kind":"textbox","id":"sh/vexo7yts","slide":11,"text":"FOCUS","textPreview":"FOCUS","textChars":5,"textLines":1,"bbox":[980,267,220,24]}
-{"kind":"textbox","id":"sh/wf65g3ad","slide":11,"text":"1 vertical wedge","textPreview":"1 vertical wedge","textChars":16,"textLines":1,"bbox":[980,318,220,42]}
-{"kind":"textbox","id":"sh/hgf69oby","slide":11,"text":"Choose by retention, revenue, margin, and repeatability","textPreview":"Choose by retention, revenue, margin, and repeatability","textChars":55,"textLines":1,"bbox":[980,385,220,80]}
-{"kind":"notes","id":"nt/np5ah1","slide":11,"text":""}
-{"kind":"slide","id":"sl/hv3nqa","slide":12,"title":"MARKET TAILWINDS","textShapes":17}
-{"kind":"textbox","id":"sh/lszul876","slide":12,"text":"MARKET TAILWINDS","textPreview":"MARKET TAILWINDS","textChars":16,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/yp8vqt8v","slide":12,"name":"slide-12-title","text":"Exposure is broad; the winning systems will improve work without erasing agency.","textPreview":"Exposure is broad; the winning systems will improve work without erasing agency.","textChars":80,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/jqhcjypg","slide":12,"text":"External evidence supports the category need, not a claim of measured Tlamatini impact.","textPreview":"External evidence supports the category need, not a claim of measured Tlamatini impact.","textChars":87,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/cnqtojqp","slide":12,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/xozuho7a","slide":12,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/alobmt8j","slide":12,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/bmxcfyp4","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/gjad0nqt","slide":12,"bbox":[56,230,260,128]}
-{"kind":"textbox","id":"sh/hkjuts7e","slide":12,"text":"1 in 4","textPreview":"1 in 4","textChars":6,"textLines":1,"bbox":[74,248,224,48]}
-{"kind":"textbox","id":"sh/tgna98fq","slide":12,"text":"workers in occupations with some GenAI exposure","textPreview":"workers in occupations with some GenAI exposure","textChars":47,"textLines":1,"bbox":[74,305,224,38]}
-{"kind":"shape","id":"sh/sfutg3y5","slide":12,"bbox":[342,230,260,128]}
-{"kind":"textbox","id":"sh/7els7yx0","slide":12,"text":"+14%","textPreview":"+14%","textChars":4,"textLines":1,"bbox":[360,248,224,48]}
-{"kind":"textbox","id":"sh/6dcbetgf","slide":12,"text":"average productivity in a customer-support field study","textPreview":"average productivity in a customer-support field study","textChars":54,"textLines":1,"bbox":[360,305,224,38]}
-{"kind":"shape","id":"sh/5c3a5ofu","slide":12,"bbox":[628,230,260,128]}
-{"kind":"textbox","id":"sh/kbu9c3y9","slide":12,"text":"2.2B","textPreview":"2.2B","textChars":4,"textLines":1,"bbox":[646,248,224,48]}
-{"kind":"textbox","id":"sh/jals3yho","slide":12,"text":"people still offline in 2025","textPreview":"people still offline in 2025","textChars":28,"textLines":1,"bbox":[646,305,224,38]}
-{"kind":"shape","id":"sh/i9cratg3","slide":12,"bbox":[914,230,310,128]}
-{"kind":"textbox","id":"sh/p87ahsfy","slide":12,"text":"~945 TWh","textPreview":"~945 TWh","textChars":8,"textLines":1,"bbox":[932,248,274,48]}
-{"kind":"textbox","id":"sh/47ytonyd","slide":12,"text":"projected data-centre electricity demand in 2030","textPreview":"projected data-centre electricity demand in 2030","textChars":48,"textLines":1,"bbox":[932,305,274,38]}
-{"kind":"textbox","id":"sh/8n6l0va1","slide":12,"text":"Implication","textPreview":"Implication","textChars":11,"textLines":1,"bbox":[56,410,180,30]}
-{"kind":"textbox","id":"sh/9ozm90rm","slide":12,"text":"Human-commanded, adaptable, local-first operating layers can capture productivity while making infrastructure, skills, and accountability visible.","textPreview":"Human-commanded, adaptable, local-first operating layers can capture productivity while making infrastructure, skills, and accountability...","textChars":146,"textLines":1,"bbox":[56,450,1040,86]}
-{"kind":"textbox","id":"sh/m1o3ylsv","slide":12,"text":"Sources: ILO (2025); Brynjolfsson, Li & Raymond, NBER w31161; ITU Facts and Figures 2025; IEA Energy and AI (2025).","textPreview":"Sources: ILO (2025); Brynjolfsson, Li & Raymond, NBER w31161; ITU Facts and Figures 2025; IEA Energy and AI (2025).","textChars":115,"textLines":1,"bbox":[56,655,1120,20]}
-{"kind":"notes","id":"nt/hv3nqa","slide":12,"text":""}
-{"kind":"slide","id":"sl/yqmdag","slide":13,"title":"COMPETITIVE POSITION","textShapes":14}
-{"kind":"textbox","id":"sh/fi9wfa5s","slide":13,"text":"COMPETITIVE POSITION","textPreview":"COMPETITIVE POSITION","textChars":20,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/gjid8f6x","slide":13,"name":"slide-13-title","text":"Tlamatini occupies the bridge between code depth and real-world surface breadth.","textPreview":"Tlamatini occupies the bridge between code depth and real-world surface breadth.","textChars":80,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/1krehkni","slide":13,"text":"Positioning is a strategic hypothesis; it is not a benchmark or market-share claim.","textPreview":"Positioning is a strategic hypothesis; it is not a benchmark or market-share claim.","textChars":83,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/2l0vapo3","slide":13,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/3mtwju5o","slide":13,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/o72dcf69","slide":13,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/p8belknu","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/ipgvyloz","slide":13,"bbox":[185,560,900,2]}
-{"kind":"shape","id":"sh/jqpc7q5k","slide":13,"bbox":[185,245,2,315]}
-{"kind":"textbox","id":"sh/nepwzyds","slide":13,"text":"NARROW SURFACE","textPreview":"NARROW SURFACE","textChars":14,"textLines":1,"bbox":[120,570,180,20]}
-{"kind":"textbox","id":"sh/mdgfqtw7","slide":13,"text":"BROAD SURFACE","textPreview":"BROAD SURFACE","textChars":13,"textLines":1,"bbox":[980,570,180,20]}
-{"kind":"textbox","id":"sh/9gre18vy","slide":13,"text":"HIGH PROJECT DEPTH","textPreview":"HIGH PROJECT DEPTH","textChars":18,"textLines":1,"bbox":[68,210,120,34]}
-{"kind":"textbox","id":"sh/ofyxs3ed","slide":13,"text":"LOW PROJECT DEPTH","textPreview":"LOW PROJECT DEPTH","textChars":17,"textLines":1,"bbox":[56,520,132,28]}
-{"kind":"shape","id":"sh/zapwvydw","slide":13,"bbox":[430,300,20,20]}
-{"kind":"textbox","id":"sh/epgfmtwb","slide":13,"text":"Coding agents","textPreview":"Coding agents","textChars":13,"textLines":1,"bbox":[458,298,190,28]}
-{"kind":"shape","id":"sh/1c7exovm","slide":13,"bbox":[770,460,20,20]}
-{"kind":"textbox","id":"sh/0byxo3eh","slide":13,"text":"Automation platforms","textPreview":"Automation platforms","textChars":20,"textLines":1,"bbox":[798,458,190,28]}
-{"kind":"shape","id":"sh/rm5wredk","slide":13,"bbox":[620,390,20,20]}
-{"kind":"textbox","id":"sh/qlwvi9wz","slide":13,"text":"Agent frameworks","textPreview":"Agent frameworks","textChars":16,"textLines":1,"bbox":[648,388,190,28]}
-{"kind":"shape","id":"sh/uhcfa9g7","slide":13,"bbox":[910,285,20,20]}
-{"kind":"textbox","id":"sh/fi5g3ehc","slide":13,"text":"Tlamatini","textPreview":"Tlamatini","textChars":9,"textLines":1,"bbox":[938,283,190,28]}
-{"kind":"notes","id":"nt/yqmdag","slide":13,"text":""}
-{"kind":"slide","id":"sl/v0m9e0","slide":14,"title":"DEFENSIBILITY","textShapes":14}
-{"kind":"textbox","id":"sh/dwnq9gvi","slide":14,"text":"DEFENSIBILITY","textPreview":"DEFENSIBILITY","textChars":13,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/q9c7y1w7","slide":14,"name":"slide-14-title","text":"The moat must become accumulated operational proof.","textPreview":"The moat must become accumulated operational proof.","textChars":51,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/ralo76ds","slide":14,"text":"Breadth alone is replicable; trusted workflows, validated integrations, and retained operators compound.","textPreview":"Breadth alone is replicable; trusted workflows, validated integrations, and retained operators compound.","textChars":104,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/0zep4be9","slide":14,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/10nqdgvu","slide":14,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/exw72lw3","slide":14,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/fy58bqdo","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"shape","id":"sh/g3upsrep","slide":14,"bbox":[56,220,555,150]}
-{"kind":"shape","id":"sh/h4361wfa","slide":14,"bbox":[56,220,5,150]}
-{"kind":"textbox","id":"sh/x0vatof6","slide":14,"text":"Integration depth","textPreview":"Integration depth","textChars":17,"textLines":1,"bbox":[78,238,513,30]}
-{"kind":"textbox","id":"sh/wzmtkjyl","slide":14,"text":"Direct engine and hardware paths create hard-earned implementation knowledge.","textPreview":"Direct engine and hardware paths create hard-earned implementation knowledge.","textChars":77,"textLines":1,"bbox":[78,278,513,78]}
-{"kind":"shape","id":"sh/bytsrex0","slide":14,"bbox":[669,220,555,150]}
-{"kind":"shape","id":"sh/axkbitgf","slide":14,"bbox":[669,220,5,150]}
-{"kind":"textbox","id":"sh/lovux8f2","slide":14,"text":"Inspectable operating model","textPreview":"Inspectable operating model","textChars":27,"textLines":1,"bbox":[691,238,513,30]}
-{"kind":"textbox","id":"sh/k3mto3yh","slide":14,"text":"Readable agents, explicit user jurisdiction, and local-first context support trust.","textPreview":"Readable agents, explicit user jurisdiction, and local-first context support trust.","textChars":83,"textLines":1,"bbox":[691,278,513,78]}
-{"kind":"shape","id":"sh/j2dcvyxc","slide":14,"bbox":[56,400,555,150]}
-{"kind":"shape","id":"sh/y14bmtgr","slide":14,"bbox":[56,400,5,150]}
-{"kind":"textbox","id":"sh/tsfu18fe","slide":14,"text":"Workflow capture","textPreview":"Workflow capture","textChars":16,"textLines":1,"bbox":[78,418,513,30]}
-{"kind":"textbox","id":"sh/8r6ts3yt","slide":14,"text":"Reusable .flw assets can encode customer-specific processes and operating evidence.","textPreview":"Reusable .flw assets can encode customer-specific processes and operating evidence.","textChars":83,"textLines":1,"bbox":[78,458,513,78]}
-{"kind":"shape","id":"sh/sved4rm5","slide":14,"bbox":[669,400,555,150]}
-{"kind":"shape","id":"sh/twnexcna","slide":14,"bbox":[669,400,5,150]}
-{"kind":"textbox","id":"sh/69cv2h4z","slide":14,"text":"Proof network","textPreview":"Proof network","textChars":13,"textLines":1,"bbox":[691,418,513,30]}
-{"kind":"textbox","id":"sh/rulwvm5k","slide":14,"text":"Demos, case studies, validated packs, and partner expertise become the real distribution advantage.","textPreview":"Demos, case studies, validated packs, and partner expertise become the real distribution advantage.","textChars":99,"textLines":1,"bbox":[691,458,513,78]}
-{"kind":"notes","id":"nt/v0m9e0","slide":14,"text":""}
-{"kind":"slide","id":"sl/2c4e8a","slide":15,"title":"ILLUSTRATIVE CAPITAL PLAN","textShapes":17}
-{"kind":"textbox","id":"sh/fehkv6dc","slide":15,"text":"ILLUSTRATIVE CAPITAL PLAN","textPreview":"ILLUSTRATIVE CAPITAL PLAN","textChars":25,"textLines":1,"bbox":[56,40,620,22]}
-{"kind":"textbox","id":"sh/gfqlobex","slide":15,"name":"slide-15-title","text":"$1.5M can fund 18 months of commercial proof.","textPreview":"$1.5M can fund 18 months of commercial proof.","textChars":45,"textLines":1,"bbox":[56,76,1110,72]}
-{"kind":"textbox","id":"sh/1gz2xgvi","slide":15,"text":"Assumption for investor discussion, not a current financing commitment or forecast.","textPreview":"Assumption for investor discussion, not a current financing commitment or forecast.","textChars":83,"textLines":1,"bbox":[56,158,1060,38]}
-{"kind":"shape","id":"sh/2hs3qlw3","slide":15,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/ni1kzqdo","slide":15,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/ojalsvet","slide":15,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/pkj210ve","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"textbox","id":"sh/ilojehwj","slide":15,"text":"45%","textPreview":"45%","textChars":3,"textLines":1,"bbox":[72,225,80,34]}
-{"kind":"shape","id":"sh/jmxknmd4","slide":15,"bbox":[164,230,540,22]}
-{"kind":"textbox","id":"sh/72hofi1c","slide":15,"text":"Product + reliability","textPreview":"Product + reliability","textChars":21,"textLines":1,"bbox":[730,225,390,34]}
-{"kind":"textbox","id":"sh/61o76dkr","slide":15,"text":"25%","textPreview":"25%","textChars":3,"textLines":1,"bbox":[72,289,80,34]}
-{"kind":"shape","id":"sh/t4z6h8j2","slide":15,"bbox":[164,294,300,22]}
-{"kind":"textbox","id":"sh/83qp8n2h","slide":15,"text":"Design-partner delivery","textPreview":"Design-partner delivery","textChars":23,"textLines":1,"bbox":[730,289,390,34]}
-{"kind":"textbox","id":"sh/jyxoby10","slide":15,"text":"15%","textPreview":"15%","textChars":3,"textLines":1,"bbox":[72,353,80,34]}
-{"kind":"shape","id":"sh/yxon2tkf","slide":15,"bbox":[164,358,180,22]}
-{"kind":"textbox","id":"sh/l0f6d8j6","slide":15,"text":"Security + release trust","textPreview":"Security + release trust","textChars":24,"textLines":1,"bbox":[730,353,390,34]}
-{"kind":"textbox","id":"sh/kz6p432l","slide":15,"text":"10%","textPreview":"10%","textChars":3,"textLines":1,"bbox":[72,417,80,34]}
-{"kind":"shape","id":"sh/bado7yl4","slide":15,"bbox":[164,422,120,22]}
-{"kind":"textbox","id":"sh/a94nytkj","slide":15,"text":"Developer marketing","textPreview":"Developer marketing","textChars":19,"textLines":1,"bbox":[730,417,390,34]}
-{"kind":"textbox","id":"sh/e547at4b","slide":15,"text":"5%","textPreview":"5%","textChars":2,"textLines":1,"bbox":[72,481,80,34]}
-{"kind":"shape","id":"sh/f6d8je5w","slide":15,"bbox":[164,486,60,22]}
-{"kind":"textbox","id":"sh/07mpcjmh","slide":15,"text":"Operations + legal","textPreview":"Operations + legal","textChars":18,"textLines":1,"bbox":[730,481,390,34]}
-{"kind":"shape","id":"sh/18vqlon2","slide":15,"bbox":[56,568,1168,58]}
-{"kind":"textbox","id":"sh/2947et47","slide":15,"text":"Milestone: 10 activated design partners, paid service conversion, one retained vertical wedge, and measured workflow reuse.","textPreview":"Milestone: 10 activated design partners, paid service conversion, one retained vertical wedge, and measured workflow reuse.","textChars":123,"textLines":1,"bbox":[82,584,1110,28]}
-{"kind":"notes","id":"nt/2c4e8a","slide":15,"text":""}
-{"kind":"slide","id":"sl/1f921v","slide":16,"title":"XAIHT / TLAMATINI","textShapes":7}
-{"kind":"shape","id":"sh/43mdozah","slide":16,"bbox":[0,0,790,720]}
-{"kind":"textbox","id":"sh/54vex4b2","slide":16,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[58,56,260,22]}
-{"kind":"textbox","id":"sh/65ovqpsn","slide":16,"text":"Invest in the proof, not the promise.","textPreview":"Invest in the proof, not the promise.","textChars":37,"textLines":1,"bbox":[58,190,650,130]}
-{"kind":"textbox","id":"sh/r6xwzut8","slide":16,"text":"Tlamatini already demonstrates the breadth. The company-building task is to turn that breadth into a narrow, repeatable, trusted commercial system.","textPreview":"Tlamatini already demonstrates the breadth. The company-building task is to turn that breadth into a narrow, repeatable, trusted commerci...","textChars":147,"textLines":1,"bbox":[58,350,610,110]}
-{"kind":"textbox","id":"sh/s76dszat","slide":16,"text":"Build the human-commanded operations layer with us.","textPreview":"Build the human-commanded operations layer with us.","textChars":51,"textLines":1,"bbox":[58,535,620,58]}
-{"kind":"shape","id":"sh/t8fe14by","slide":16,"bbox":[56,681,1168,1]}
-{"kind":"textbox","id":"sh/e9ofu9sj","slide":16,"text":"XAIHT / TLAMATINI","textPreview":"XAIHT / TLAMATINI","textChars":17,"textLines":1,"bbox":[56,688,240,18]}
-{"kind":"textbox","id":"sh/faxw3et4","slide":16,"text":"INVESTOR BRIEF","textPreview":"INVESTOR BRIEF","textChars":14,"textLines":1,"bbox":[410,688,460,18]}
-{"kind":"textbox","id":"sh/7md0fe9k","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1170,688,54,18]}
-{"kind":"image","id":"im/uxcvap4n","slide":16,"name":"","alt":"Invest in the proof, not the promise.","bbox":[0,0,1280,720]}
-{"kind":"notes","id":"nt/1f921v","slide":16,"text":""}
+{"kind":"deck","id":"pr/as3hc5","name":"Deck"}
+{"kind":"layout","id":"ly/l0zupozi","editable":false,"name":"Master","type":"master"}
+{"kind":"layout","id":"ly/twz6h8ri","editable":false,"name":"Title Slide","type":"title","placeholders":[{"name":"title","type":"title"},{"name":"subtitle","type":"subtitle"}]}
+{"kind":"layout","id":"ly/y1sjepwr","editable":false,"name":"Section Header","type":"sectionHeader","placeholders":[{"name":"title","type":"title"}]}
+{"kind":"layout","id":"ly/knexc7a1","editable":false,"name":"Title and Body","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/jit4r2ps","editable":false,"name":"Title and Two Column","type":"twoColTx","placeholders":[{"name":"title","type":"title"},{"name":"Left column","type":"body"},{"name":"Right column","type":"body"}]}
+{"kind":"layout","id":"ly/axcnm103","editable":false,"name":"Title and One Column","type":"tx","placeholders":[{"name":"title","type":"title"},{"name":"body","type":"body"}]}
+{"kind":"layout","id":"ly/1cnmps7i","editable":false,"name":"Blank","type":"blank"}
+{"kind":"slide","id":"sl/b60xwg","slideIndex":0,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"The human-commanded operations layer for builders","textShapes":4,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"shape","id":"sh/rypg36ps","slideIndex":0,"position":{"left":0,"top":0,"width":650,"height":720},"geometry":"rect","fillColor":"#090B0C","lineWidth":0}
+{"kind":"shape","id":"sh/6xgfu187","slideIndex":0,"position":{"left":650,"top":0,"width":140,"height":720},"geometry":"rect","fillColor":"#111516","lineWidth":0}
+{"kind":"textbox","id":"sh/gnyh0bq9","slideIndex":0,"position":{"left":58,"top":226,"width":610,"height":190},"text":"The human-commanded operations layer for builders","geometry":"rect","lineWidth":0,"style":{"fontSize":46,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fmpg76po","slideIndex":0,"position":{"left":58,"top":438,"width":540,"height":84},"text":"Tlamatini connects project intelligence, guarded action, creative engines, embedded hardware, and reusable workflows.","geometry":"rect","lineWidth":0,"style":{"fontSize":18,"typeface":"Arial","color":"#D5D9D5","alignment":"left"}}
+{"kind":"textbox","id":"sh/e1gzy18j","slideIndex":0,"position":{"left":58,"top":633,"width":180,"height":22},"text":"DECEMBER 2026","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/xsnyxw7q","slideIndex":0,"position":{"left":280,"top":633,"width":300,"height":22},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"image","id":"im/9ovylg32","slideIndex":0,"position":{"left":0,"top":0,"width":1280,"height":720},"fit":"cover","name":"","alt":"The human-commanded operations layer for builders"}
+{"kind":"image","id":"im/0j2xorml","slideIndex":0,"position":{"left":58,"top":54,"width":430,"height":76},"fit":"contain","name":"","alt":"XAIHT Tlamatini logo"}
+{"kind":"notes","id":"nt/b60xwg","slideIndex":0,"text":""}
+{"kind":"slide","id":"sl/hj83xk","slideIndex":1,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"CATEGORY SHIFT","textShapes":14,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/s3uxcb25","slideIndex":1,"position":{"left":56,"top":40,"width":620,"height":22},"text":"CATEGORY SHIFT","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/72lg36lk","slideIndex":1,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-2-title","text":"AI is moving beyond the chat box.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/61sfa1kz","slideIndex":1,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"The valuable unit is no longer an answer. It is an inspectable action across the systems where work happens.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/hs3y9g3m","slideIndex":1,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/gruxgv21","slideIndex":1,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fqlg7qlw","slideIndex":1,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/upcfelkb","slideIndex":1,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"02","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/xwjexw3i","slideIndex":1,"position":{"left":56,"top":220,"width":260,"height":330},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/wvax4r2x","slideIndex":1,"position":{"left":56,"top":220,"width":5,"height":330},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/elk7qhcr","slideIndex":1,"position":{"left":78,"top":238,"width":218,"height":30},"text":"Coding agents","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zmt8zmtc","slideIndex":1,"position":{"left":78,"top":278,"width":218,"height":258},"text":"Deep code execution, but commonly optimized around repositories and software delivery.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/0n29srux","slideIndex":1,"position":{"left":342,"top":220,"width":260,"height":330},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/1obq1wbi","slideIndex":1,"position":{"left":342,"top":220,"width":5,"height":330},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/mpkru1c3","slideIndex":1,"position":{"left":364,"top":238,"width":218,"height":30},"text":"Automation platforms","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/nqt836t8","slideIndex":1,"position":{"left":364,"top":278,"width":218,"height":258},"text":"Broad business integrations, but often distant from project context, creative tools, and device work.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/orm9wbut","slideIndex":1,"position":{"left":628,"top":220,"width":260,"height":330},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/9svq5gbe","slideIndex":1,"position":{"left":628,"top":220,"width":5,"height":330},"geometry":"rect","fillColor":"#E56855","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/ad4ry1cz","slideIndex":1,"position":{"left":650,"top":238,"width":218,"height":30},"text":"Physical toolchains","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/bed876tk","slideIndex":1,"position":{"left":650,"top":278,"width":218,"height":258},"text":"Powerful engines and boards, but fragmented across specialists, commands, and local setup.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/7id8v69s","slideIndex":1,"position":{"left":914,"top":220,"width":310,"height":330},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/6h47ml87","slideIndex":1,"position":{"left":914,"top":220,"width":5,"height":330},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/tkfqxgri","slideIndex":1,"position":{"left":936,"top":238,"width":268,"height":30},"text":"The open space","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/8j6pobqd","slideIndex":1,"position":{"left":936,"top":278,"width":268,"height":258},"text":"A local-first operator that knows the project, crosses these surfaces, and keeps the human in command.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"notes","id":"nt/hj83xk","slideIndex":1,"text":""}
+{"kind":"slide","id":"sl/ww99ga","slideIndex":2,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"PROBLEM","textShapes":18,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/ux4rypsz","slideIndex":2,"position":{"left":56,"top":40,"width":620,"height":22},"text":"PROBLEM","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/h0va94rq","slideIndex":2,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-3-title","text":"Builders still orchestrate the whole stack by hand.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/gzm90za5","slideIndex":2,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Context is copied, approvals are implicit, successful sequences disappear, and each tool keeps a separate operational vocabulary.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/32dsbu9w","slideIndex":2,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/214r2psb","slideIndex":2,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/pofad4rm","slideIndex":2,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/43m94za1","slideIndex":2,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"03","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"textbox","id":"sh/rqxsfe9s","slideIndex":2,"position":{"left":72,"top":235,"width":50,"height":36},"text":"01","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/qpor69s7","slideIndex":2,"position":{"left":146,"top":232,"width":180,"height":26},"text":"CONTEXT","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/cf298fe9","slideIndex":2,"position":{"left":330,"top":226,"width":780,"height":48},"text":"Code, docs, credentials, and environment knowledge drift between tools.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/xgbq1kvu","slideIndex":2,"position":{"left":146,"top":298,"width":970,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/adkr65w3","slideIndex":2,"position":{"left":72,"top":327,"width":50,"height":36},"text":"02","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/bet8zado","slideIndex":2,"position":{"left":146,"top":324,"width":180,"height":26},"text":"EXECUTION","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/kj29cfu5","slideIndex":2,"position":{"left":330,"top":318,"width":780,"height":48},"text":"Actions cross files, browsers, CLIs, engines, boards, and networks.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/lkbq5kvq","slideIndex":2,"position":{"left":146,"top":390,"width":970,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/yhkrapwf","slideIndex":2,"position":{"left":72,"top":419,"width":50,"height":36},"text":"03","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#E56855","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zit83ud0","slideIndex":2,"position":{"left":146,"top":416,"width":180,"height":26},"text":"GOVERNANCE","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/87m9gzuh","slideIndex":2,"position":{"left":330,"top":410,"width":780,"height":48},"text":"Teams need explicit approval, evidence, cancellation, and responsibility.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/98vq94v2","slideIndex":2,"position":{"left":146,"top":482,"width":970,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/hs7id0ju","slideIndex":2,"position":{"left":72,"top":511,"width":50,"height":36},"text":"04","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/wryh4vi9","slideIndex":2,"position":{"left":146,"top":508,"width":180,"height":26},"text":"REUSE","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/vqp0bq1o","slideIndex":2,"position":{"left":330,"top":502,"width":780,"height":48},"text":"A successful run rarely becomes an editable operational asset.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/upgz2l0j","slideIndex":2,"position":{"left":146,"top":574,"width":970,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"notes","id":"nt/ww99ga","slideIndex":2,"text":""}
+{"kind":"slide","id":"sl/fwcnz9","slideIndex":3,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"PRODUCT THESIS","textShapes":10,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/vets7yhc","slideIndex":3,"position":{"left":56,"top":40,"width":620,"height":22},"text":"PRODUCT THESIS","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/gf2t0jix","slideIndex":3,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-4-title","text":"Command the whole workspace.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/hgva9oz2","slideIndex":3,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Tlamatini is designed as the operating layer between human intent and a heterogeneous technical workspace.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/ih4b2tgn","slideIndex":3,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/3idsbyh8","slideIndex":3,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/4jmt43yt","slideIndex":3,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/5kvad8ze","slideIndex":3,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"04","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/jm9szeh4","slideIndex":3,"position":{"left":72,"top":233,"width":12,"height":12},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/vuhozapw","slideIndex":3,"position":{"left":100,"top":230,"width":412,"height":68},"text":"Know the project with hybrid retrieval and source context.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/ut87q5ob","slideIndex":3,"position":{"left":72,"top":305,"width":12,"height":12},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/hwz61072","slideIndex":3,"position":{"left":100,"top":302,"width":412,"height":68},"text":"Act across enabled tools, agents, skills, MCPs, and external CLIs.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/gvqpsv6h","slideIndex":3,"position":{"left":72,"top":377,"width":12,"height":12},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/7qhovqp0","slideIndex":3,"position":{"left":100,"top":374,"width":412,"height":68},"text":"Preserve selective approvals, reports, and cancellation.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/6po7mlof","slideIndex":3,"position":{"left":72,"top":449,"width":12,"height":12},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/tsz6x07q","slideIndex":3,"position":{"left":100,"top":446,"width":412,"height":68},"text":"Turn successful Multi-Turn work into visible .flw workflows.","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"image","id":"im/fu1c3it0","slideIndex":3,"position":{"left":570,"top":205,"width":654,"height":410},"fit":"cover","name":"","alt":"Tlamatini and an engineer at a connected workspace"}
+{"kind":"notes","id":"nt/fwcnz9","slideIndex":3,"text":""}
+{"kind":"slide","id":"sl/zje4uw","slideIndex":4,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"OPERATING MODEL","textShapes":17,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/xgfu9436","slideIndex":4,"position":{"left":56,"top":40,"width":620,"height":22},"text":"OPERATING MODEL","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/atove9kv","slideIndex":4,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-5-title","text":"Know. Act. Capture.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/buxc7ulg","slideIndex":4,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"The product compounds when a successful bounded action becomes a reusable, inspectable workflow.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/kjqdkj2x","slideIndex":4,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/lkzudo3i","slideIndex":4,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/yhovi9kr","slideIndex":4,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/zihcbelc","slideIndex":4,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"05","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/0nmd8f2t","slideIndex":4,"position":{"left":66,"top":230,"width":360,"height":310},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/1ovu1k3e","slideIndex":4,"position":{"left":90,"top":250,"width":58,"height":36},"text":"01","geometry":"rect","lineWidth":0,"style":{"fontSize":24,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/tgrq583m","slideIndex":4,"position":{"left":90,"top":315,"width":260,"height":34},"text":"KNOW","geometry":"rect","lineWidth":0,"style":{"fontSize":21,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/sfipw321","slideIndex":4,"position":{"left":90,"top":375,"width":310,"height":110},"text":"Project files, retrieval, source maps, selected folders, and self-knowledge.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/re983ylg","slideIndex":4,"position":{"left":433,"top":340,"width":25,"height":50},"text":">","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#303738","bold":true,"alignment":"center"}}
+{"kind":"shape","id":"sh/6d07utkv","slideIndex":4,"position":{"left":464,"top":230,"width":360,"height":310},"geometry":"roundRect","fillColor":"#171C1D","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/1kbq983y","slideIndex":4,"position":{"left":488,"top":250,"width":58,"height":36},"text":"02","geometry":"rect","lineWidth":0,"style":{"fontSize":24,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/gj2p032d","slideIndex":4,"position":{"left":488,"top":315,"width":260,"height":34},"text":"ACT","geometry":"rect","lineWidth":0,"style":{"fontSize":21,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fit87yls","slideIndex":4,"position":{"left":488,"top":375,"width":310,"height":110},"text":"Multi-Turn coordinates enabled tools with approvals and execution evidence.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/ehk7ydk7","slideIndex":4,"position":{"left":831,"top":340,"width":25,"height":50},"text":">","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#303738","bold":true,"alignment":"center"}}
+{"kind":"shape","id":"sh/p8vqds3u","slideIndex":4,"position":{"left":862,"top":230,"width":360,"height":310},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/on2p4n29","slideIndex":4,"position":{"left":886,"top":250,"width":58,"height":36},"text":"03","geometry":"rect","lineWidth":0,"style":{"fontSize":24,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/83u1wvex","slideIndex":4,"position":{"left":886,"top":315,"width":260,"height":34},"text":"CAPTURE","geometry":"rect","lineWidth":0,"style":{"fontSize":21,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/943ip0v2","slideIndex":4,"position":{"left":886,"top":375,"width":310,"height":110},"text":"The operator can preserve successful work as a .flw process for reuse.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"notes","id":"nt/zje4uw","slideIndex":4,"text":""}
+{"kind":"slide","id":"sl/vivbfi","slideIndex":5,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"CURRENT PRODUCT","textShapes":21,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/y9sryx8j","slideIndex":5,"position":{"left":56,"top":40,"width":620,"height":22},"text":"CURRENT PRODUCT","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/lcjq9c7a","slideIndex":5,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-6-title","text":"The breadth is already real; the commercial wedge is the next proof.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/kba907qp","slideIndex":5,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Tlamatini 2.1.1 product review, 13 December 2026.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/7el8bmp0","slideIndex":5,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/6dcr2h8f","slideIndex":5,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/tg3qdc76","slideIndex":5,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/8fu94rql","slideIndex":5,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"06","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/v2l8fmpc","slideIndex":5,"position":{"left":56,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/u1cr6h8r","slideIndex":5,"position":{"left":74,"top":248,"width":224,"height":48},"text":"93","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/0bmxcbqp","slideIndex":5,"position":{"left":74,"top":305,"width":224,"height":38},"text":"workflow agents","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/lcvy5g7a","slideIndex":5,"position":{"left":342,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/y94fa18j","slideIndex":5,"position":{"left":360,"top":248,"width":224,"height":48},"text":"117","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zadg36p4","slideIndex":5,"position":{"left":360,"top":305,"width":224,"height":38},"text":"Multi-Turn tools","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/8f6xgbql","slideIndex":5,"position":{"left":628,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/9gfy9g76","slideIndex":5,"position":{"left":646,"top":248,"width":224,"height":48},"text":"29","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/mdofel8v","slideIndex":5,"position":{"left":646,"top":305,"width":224,"height":38},"text":"inspectable skills","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/nexg7qp0","slideIndex":5,"position":{"left":914,"top":230,"width":310,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/wj6xkvqx","slideIndex":5,"position":{"left":932,"top":248,"width":274,"height":48},"text":"428,744","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#8B78D3","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/x4fyd07i","slideIndex":5,"position":{"left":932,"top":305,"width":274,"height":38},"text":"effective authored lines","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/50vyx0zm","slideIndex":5,"position":{"left":56,"top":390,"width":360,"height":170},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/4z2x4vi1","slideIndex":5,"position":{"left":56,"top":390,"width":5,"height":170},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/jytwvqhg","slideIndex":5,"position":{"left":78,"top":408,"width":318,"height":30},"text":"Local-first core","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ixkf2l0v","slideIndex":5,"position":{"left":78,"top":448,"width":318,"height":98},"text":"Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/t4vy10zi","slideIndex":5,"position":{"left":444,"top":390,"width":360,"height":170},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/s3mx8vix","slideIndex":5,"position":{"left":444,"top":390,"width":5,"height":170},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/r2dgzqhc","slideIndex":5,"position":{"left":466,"top":408,"width":318,"height":30},"text":"Cross-surface execution","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/614f6l07","slideIndex":5,"position":{"left":466,"top":448,"width":318,"height":98},"text":"Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/98bepgze","slideIndex":5,"position":{"left":832,"top":390,"width":392,"height":170},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/87ixwbit","slideIndex":5,"position":{"left":832,"top":390,"width":5,"height":170},"geometry":"rect","fillColor":"#E56855","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/ydgv6hgr","slideIndex":5,"position":{"left":854,"top":408,"width":350,"height":30},"text":"Bounded operation","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zepcz2xc","slideIndex":5,"position":{"left":854,"top":448,"width":350,"height":98},"text":"Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/kzyd87yh","slideIndex":5,"position":{"left":56,"top":655,"width":1120,"height":20},"text":"Source — collect_facts(), 13 December 2026. These figures measure the software inventory.","geometry":"rect","lineWidth":0,"style":{"fontSize":8,"typeface":"Arial","color":"#727B77","alignment":"left"}}
+{"kind":"notes","id":"nt/vivbfi","slideIndex":5,"text":""}
+{"kind":"slide","id":"sl/ybolyq","slideIndex":6,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"CROWN JEWELS","textShapes":14,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/s7mt8ri1","slideIndex":6,"position":{"left":56,"top":40,"width":620,"height":22},"text":"CROWN JEWELS","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/7mdcfmhw","slideIndex":6,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-7-title","text":"Tlamatini reaches where software touches the real world.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/6l4b6h0b","slideIndex":6,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Four high-value surfaces make the category concrete.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/hcvulwzy","slideIndex":6,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/gbmtcrid","slideIndex":6,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fadcjmhs","slideIndex":6,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/u94bah07","slideIndex":6,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"07","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"textbox","id":"sh/4f6dgbi9","slideIndex":6,"position":{"left":56,"top":428,"width":268,"height":26},"text":"Unreal Engine","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/alwj254b","slideIndex":6,"position":{"left":56,"top":462,"width":268,"height":72},"text":"Direct control and one-prompt C++ project scaffolding.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/wnel4vmh","slideIndex":6,"position":{"left":348,"top":428,"width":268,"height":26},"text":"Blender","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/xon2x03m","slideIndex":6,"position":{"left":348,"top":462,"width":268,"height":72},"text":"Editable scenes, materials, screenshots, and renders.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/jq5kzals","slideIndex":6,"position":{"left":640,"top":428,"width":268,"height":26},"text":"STM32er","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/kryl8fmd","slideIndex":6,"position":{"left":640,"top":462,"width":268,"height":72},"text":"Build, flash, observe, and preflight embedded work.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/ytcjul43","slideIndex":6,"position":{"left":932,"top":428,"width":268,"height":26},"text":"ESP32er","geometry":"rect","lineWidth":0,"style":{"fontSize":17,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zulknqlo","slideIndex":6,"position":{"left":932,"top":462,"width":268,"height":72},"text":"PlatformIO firmware workflows tied to field evidence.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"image","id":"im/kfq18zq5","slideIndex":6,"position":{"left":56,"top":220,"width":268,"height":188},"fit":"cover","name":"","alt":"Unreal Engine"}
+{"kind":"image","id":"im/0rax8bad","slideIndex":6,"position":{"left":348,"top":220,"width":268,"height":188},"fit":"cover","name":"","alt":"Blender"}
+{"kind":"image","id":"im/9gjy50ra","slideIndex":6,"position":{"left":640,"top":220,"width":268,"height":188},"fit":"cover","name":"","alt":"STM32er"}
+{"kind":"image","id":"im/mdsfalsj","slideIndex":6,"position":{"left":932,"top":220,"width":268,"height":188},"fit":"cover","name":"","alt":"ESP32er"}
+{"kind":"notes","id":"nt/ybolyq","slideIndex":6,"text":""}
+{"kind":"slide","id":"sl/uly6fj","slideIndex":7,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"TRUST POSITION","textShapes":13,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/sf2xcjid","slideIndex":7,"position":{"left":56,"top":40,"width":620,"height":22},"text":"TRUST POSITION","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/retw3ehs","slideIndex":7,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-8-title","text":"Capability is not permission.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/qdkfa907","slideIndex":7,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Human command is a product principle and an explicit operating boundary.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/5cre14zm","slideIndex":7,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/4bid8ji1","slideIndex":7,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/3a9wzehg","slideIndex":7,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/i90v690v","slideIndex":7,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"08","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/g7id4zi5","slideIndex":7,"position":{"left":688,"top":220,"width":536,"height":92},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/e1svqdcj","slideIndex":7,"position":{"left":688,"top":220,"width":5,"height":92},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/f21cjid4","slideIndex":7,"position":{"left":710,"top":238,"width":494,"height":30},"text":"INSPECT","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/g3adsnup","slideIndex":7,"position":{"left":710,"top":278,"width":494,"height":20},"text":"See the planned action, selected tool, and operating context before execution.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/14julsva","slideIndex":7,"position":{"left":688,"top":330,"width":536,"height":92},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/6d8bmdcn","slideIndex":7,"position":{"left":688,"top":330,"width":5,"height":92},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/rehcfyd8","slideIndex":7,"position":{"left":710,"top":348,"width":494,"height":30},"text":"APPROVE OR DENY","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/sfato3ut","slideIndex":7,"position":{"left":710,"top":388,"width":494,"height":20},"text":"Ask Execs gates selected actions. Netstat is exempt. Step-by-Step paces setup.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/t0juh8ve","slideIndex":7,"position":{"left":688,"top":440,"width":536,"height":92},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/i98bitcr","slideIndex":7,"position":{"left":688,"top":440,"width":5,"height":92},"geometry":"rect","fillColor":"#E56855","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/jahcbydw","slideIndex":7,"position":{"left":710,"top":458,"width":494,"height":30},"text":"CANCEL AND REPORT","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/nedsjuto","slideIndex":7,"position":{"left":710,"top":498,"width":494,"height":20},"text":"Hard cancellation and execution reporting preserve operator control and evidence.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/md4rqpsj","slideIndex":7,"position":{"left":688,"top":560,"width":500,"height":44},"text":"Plain-Python agents remain under the user’s jurisdiction and responsibility.","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"image","id":"im/gz694nid","slideIndex":7,"position":{"left":56,"top":210,"width":590,"height":410},"fit":"cover","name":"","alt":"Human operator with approval and stop controls"}
+{"kind":"notes","id":"nt/uly6fj","slideIndex":7,"text":""}
+{"kind":"slide","id":"sl/iqizjc","slideIndex":8,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"BEACHHEAD","textShapes":13,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/gred8jil","slideIndex":8,"position":{"left":56,"top":40,"width":620,"height":22},"text":"BEACHHEAD","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fq5cfe10","slideIndex":8,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-9-title","text":"Start with teams where one person already carries the whole system.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/epwv690v","slideIndex":8,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Technical founders, embedded teams, robotics labs, and creative-technology studios feel the integration tax most acutely.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/t43ud4ja","slideIndex":8,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/s3ud4jip","slideIndex":8,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/r2lcbe14","slideIndex":8,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/61cv290j","slideIndex":8,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"09","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/503u94jy","slideIndex":8,"position":{"left":56,"top":230,"width":360,"height":300},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/4zut0zid","slideIndex":8,"position":{"left":56,"top":230,"width":5,"height":300},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/m1cfqhs3","slideIndex":8,"position":{"left":78,"top":248,"width":318,"height":30},"text":"TECHNICAL FOUNDERS","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/nmlgjm9o","slideIndex":8,"position":{"left":78,"top":288,"width":318,"height":228},"text":"Codebase + deployment + automation\n\nLaunch hypothesis: Fastest path to a complete bounded workflow","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/onexs7a9","slideIndex":8,"position":{"left":446,"top":230,"width":360,"height":300},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/9onylcru","slideIndex":8,"position":{"left":446,"top":230,"width":5,"height":300},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/excfmxs7","slideIndex":8,"position":{"left":468,"top":248,"width":318,"height":30},"text":"EMBEDDED / ROBOTICS","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/zylgf29c","slideIndex":8,"position":{"left":468,"top":288,"width":318,"height":228},"text":"Firmware + instruments + observed motion\n\nLaunch hypothesis: Distinctive proof beyond code-only agents","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/0zuxo7ax","slideIndex":8,"position":{"left":836,"top":230,"width":360,"height":300},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/103yhcri","slideIndex":8,"position":{"left":836,"top":230,"width":5,"height":300},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/qtsfixsv","slideIndex":8,"position":{"left":858,"top":248,"width":318,"height":30},"text":"CREATIVE TECHNOLOGY","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ru1wb29g","slideIndex":8,"position":{"left":858,"top":288,"width":318,"height":228},"text":"Code + Unreal/Blender + assets\n\nLaunch hypothesis: Visible outputs and repeatable production steps","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/fyhcjyp8","slideIndex":8,"position":{"left":88,"top":565,"width":1080,"height":42},"text":"Commercial discipline: select the primary vertical after measured activation, retention, support burden, and paid conversion.","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#E56855","bold":true,"alignment":"center"}}
+{"kind":"notes","id":"nt/iqizjc","slideIndex":8,"text":""}
+{"kind":"slide","id":"sl/0e983p","slideIndex":9,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"OFFER DESIGN","textShapes":24,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/1476x03a","slideIndex":9,"position":{"left":56,"top":40,"width":620,"height":22},"text":"OFFER DESIGN","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/e1gn254j","slideIndex":9,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-10-title","text":"Keep the MIT core open; sell implementation and trust.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/f2poval4","slideIndex":9,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Launch-now offers create revenue without pretending enterprise roadmap features already ship.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/o7y58fml","slideIndex":9,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/ps761k36","slideIndex":9,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/25gn654f","slideIndex":9,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/36pozal0","slideIndex":9,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"10","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/4be5wbmh","slideIndex":9,"position":{"left":56,"top":220,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/5wnmpg32","slideIndex":9,"position":{"left":56,"top":220,"width":5,"height":165},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/t4fut4b6","slideIndex":9,"position":{"left":78,"top":238,"width":180,"height":30},"text":"Community","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/s36d0zal","slideIndex":9,"position":{"left":78,"top":278,"width":318,"height":88},"text":"MIT source and public releases","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/72xcrutg","slideIndex":9,"position":{"left":276,"top":238,"width":116,"height":22},"text":"CURRENT","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"right"}}
+{"kind":"shape","id":"sh/61ovypcv","slideIndex":9,"position":{"left":446,"top":220,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/hszux4bi","slideIndex":9,"position":{"left":446,"top":220,"width":5,"height":165},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/grqd4zax","slideIndex":9,"position":{"left":468,"top":238,"width":180,"height":30},"text":"Launch Lab","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/fqxcvutc","slideIndex":9,"position":{"left":468,"top":278,"width":318,"height":88},"text":"Installation, model setup, workflow design, operator training","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/upov29sr","slideIndex":9,"position":{"left":666,"top":238,"width":116,"height":22},"text":"LAUNCH NOW","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"right"}}
+{"kind":"shape","id":"sh/pwzu1obe","slideIndex":9,"position":{"left":836,"top":220,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/4vqd8jat","slideIndex":9,"position":{"left":836,"top":220,"width":5,"height":165},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/ozyx4ni5","slideIndex":9,"position":{"left":858,"top":238,"width":180,"height":30},"text":"Workflow Pack","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/907exsjq","slideIndex":9,"position":{"left":858,"top":278,"width":318,"height":88},"text":"Customer-specific .flw design and validation","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/mxgf2d0z","slideIndex":9,"position":{"left":1056,"top":238,"width":116,"height":22},"text":"LAUNCH NOW","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"right"}}
+{"kind":"shape","id":"sh/nypwvi1k","slideIndex":9,"position":{"left":56,"top":410,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/w3ix87i1","slideIndex":9,"position":{"left":56,"top":410,"width":5,"height":165},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/x4ry1sjm","slideIndex":9,"position":{"left":78,"top":428,"width":180,"height":30},"text":"Integration Sprint","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/a1gf6x0b","slideIndex":9,"position":{"left":78,"top":468,"width":318,"height":88},"text":"Unreal, Blender, STM32, ESP32, ESPHome, or Arduino support","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/b29wz21w","slideIndex":9,"position":{"left":276,"top":428,"width":116,"height":22},"text":"LAUNCH NOW","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"right"}}
+{"kind":"shape","id":"sh/s7exw3ix","slideIndex":9,"position":{"left":446,"top":410,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/d8nep8ji","slideIndex":9,"position":{"left":446,"top":410,"width":5,"height":165},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/fyx8rapc","slideIndex":9,"position":{"left":468,"top":428,"width":180,"height":30},"text":"Readiness Review","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ux4ri5or","slideIndex":9,"position":{"left":468,"top":468,"width":318,"height":88},"text":"Configuration, permissions, connector scope, and recovery","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/h0fqt072","slideIndex":9,"position":{"left":666,"top":428,"width":116,"height":22},"text":"LAUNCH NOW","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","bold":true,"alignment":"right"}}
+{"kind":"shape","id":"sh/gz69kf6x","slideIndex":9,"position":{"left":836,"top":410,"width":360,"height":165},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/7ad8nqp0","slideIndex":9,"position":{"left":836,"top":410,"width":5,"height":165},"geometry":"rect","fillColor":"#8B78D3","lineColor":"#8B78D3","lineWidth":1}
+{"kind":"textbox","id":"sh/694relof","slideIndex":9,"position":{"left":858,"top":428,"width":180,"height":30},"text":"Enterprise Layer","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/tcvqp076","slideIndex":9,"position":{"left":858,"top":468,"width":318,"height":88},"text":"Signed channel, policy, fleet, identity, support SLAs","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/sbm9gv6l","slideIndex":9,"position":{"left":1056,"top":428,"width":116,"height":22},"text":"ROADMAP","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#8B78D3","bold":true,"alignment":"right"}}
+{"kind":"notes","id":"nt/0e983p","slideIndex":9,"text":""}
+{"kind":"slide","id":"sl/idux02","slideIndex":10,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"GO TO MARKET","textShapes":18,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/kz6pw76t","slideIndex":10,"position":{"left":56,"top":40,"width":620,"height":22},"text":"GO TO MARKET","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/jyx8n2p8","slideIndex":10,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-11-title","text":"Lead with reproducible proof, then convert expertise into engagements.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ydo7uxon","slideIndex":10,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Every campaign claim should point to a demo, workflow file, build log, or bounded result.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/t4zqtw7a","slideIndex":10,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/83q90r6p","slideIndex":10,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/72h8rmp4","slideIndex":10,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/6187yhoj","slideIndex":10,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"11","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/98vqhs76","slideIndex":10,"position":{"left":78,"top":245,"width":260,"height":250},"geometry":"roundRect","fillColor":"#111516","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/o7mponql","slideIndex":10,"position":{"left":98,"top":267,"width":220,"height":24},"text":"PROOF","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/i9wfmt0v","slideIndex":10,"position":{"left":98,"top":318,"width":220,"height":42},"text":"3 hero demos","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ja5gvy10","slideIndex":10,"position":{"left":98,"top":385,"width":220,"height":80},"text":"Unreal/Blender · robotics loop · project-to-workflow","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/4bexojil","slideIndex":10,"position":{"left":372,"top":245,"width":260,"height":250},"geometry":"roundRect","fillColor":"#111516","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/5cnyxoj6","slideIndex":10,"position":{"left":392,"top":267,"width":220,"height":24},"text":"DESIGN","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/6dwfqt0r","slideIndex":10,"position":{"left":392,"top":318,"width":220,"height":42},"text":"10 partners","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/repgzy1c","slideIndex":10,"position":{"left":392,"top":385,"width":220,"height":80},"text":"Embedded · creative technology · small engineering teams","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/sfyxs3ix","slideIndex":10,"position":{"left":666,"top":245,"width":260,"height":250},"geometry":"roundRect","fillColor":"#111516","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/t07y18ji","slideIndex":10,"position":{"left":686,"top":267,"width":220,"height":24},"text":"CONVERT","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/e1gzud0n","slideIndex":10,"position":{"left":686,"top":318,"width":220,"height":42},"text":"Paid services","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/f2pg3i18","slideIndex":10,"position":{"left":686,"top":385,"width":220,"height":80},"text":"Launch Lab · integration sprint · readiness review","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/b69wrixg","slideIndex":10,"position":{"left":960,"top":245,"width":260,"height":250},"geometry":"roundRect","fillColor":"#171C1D","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/a50fidgv","slideIndex":10,"position":{"left":980,"top":267,"width":220,"height":24},"text":"FOCUS","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#E56855","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/x8ret8fm","slideIndex":10,"position":{"left":980,"top":318,"width":220,"height":42},"text":"1 vertical wedge","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/c7ixkny1","slideIndex":10,"position":{"left":980,"top":385,"width":220,"height":80},"text":"Choose by retention, revenue, margin, and repeatability","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"notes","id":"nt/idux02","slideIndex":10,"text":""}
+{"kind":"slide","id":"sl/8grjcb","slideIndex":11,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"MARKET TAILWINDS","textShapes":17,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/ep0bipcv","slideIndex":11,"position":{"left":56,"top":40,"width":620,"height":22},"text":"MARKET TAILWINDS","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/1cbutkv6","slideIndex":11,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-12-title","text":"Exposure is broad; the winning systems will improve work without erasing agency.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/0bitkfu1","slideIndex":11,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"External evidence supports the category need, not a claim of measured Tlamatini impact.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/netcvudc","slideIndex":11,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/2dkbmpcr","slideIndex":11,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/pgbux4vi","slideIndex":11,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/of2dozux","slideIndex":11,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"12","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/bitczudo","slideIndex":11,"position":{"left":56,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/ahkvq9c3","slideIndex":11,"position":{"left":74,"top":248,"width":224,"height":48},"text":"1 in 4","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ofi1cjml","slideIndex":11,"position":{"left":74,"top":305,"width":224,"height":38},"text":"workers in occupations with some GenAI exposure","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/pgri5on6","slideIndex":11,"position":{"left":342,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/2dgja94f","slideIndex":11,"position":{"left":360,"top":248,"width":224,"height":48},"text":"+14%","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ne903e50","slideIndex":11,"position":{"left":360,"top":305,"width":224,"height":38},"text":"average productivity in a customer-support field study","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/cji1g3mh","slideIndex":11,"position":{"left":628,"top":230,"width":260,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/xkri9832","slideIndex":11,"position":{"left":646,"top":248,"width":224,"height":48},"text":"2.2B","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#E56855","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/ah0jet4r","slideIndex":11,"position":{"left":646,"top":305,"width":224,"height":38},"text":"people still offline in 2025","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/bi907y5c","slideIndex":11,"position":{"left":914,"top":230,"width":310,"height":128},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"textbox","id":"sh/k721k3mt","slideIndex":11,"position":{"left":932,"top":248,"width":274,"height":48},"text":"~945 TWh","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#8B78D3","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/l8b2d83e","slideIndex":11,"position":{"left":932,"top":305,"width":274,"height":38},"text":"projected data-centre electricity demand in 2030","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/t47ix8vi","slideIndex":11,"position":{"left":56,"top":410,"width":180,"height":30},"text":"Implication","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/83y143ex","slideIndex":11,"position":{"left":56,"top":450,"width":1040,"height":86},"text":"Human-commanded, adaptable, local-first operating layers can capture productivity while making infrastructure, skills, and accountability visible.","geometry":"rect","lineWidth":0,"style":{"fontSize":23,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/72p0vydc","slideIndex":11,"position":{"left":56,"top":655,"width":1120,"height":20},"text":"Sources: ILO (2025); Brynjolfsson, Li & Raymond, NBER w31161; ITU Facts and Figures 2025; IEA Energy and AI (2025).","geometry":"rect","lineWidth":0,"style":{"fontSize":8,"typeface":"Arial","color":"#727B77","alignment":"left"}}
+{"kind":"notes","id":"nt/8grjcb","slideIndex":11,"text":""}
+{"kind":"slide","id":"sl/mby9ut","slideIndex":12,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"COMPETITIVE POSITION","textShapes":14,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/ahone1s7","slideIndex":12,"position":{"left":56,"top":40,"width":620,"height":22},"text":"COMPETITIVE POSITION","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/xkfm9gby","slideIndex":12,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-13-title","text":"Tlamatini occupies the bridge between code depth and real-world surface breadth.","geometry":"rect","lineWidth":0,"style":{"fontSize":28,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/cj65gbad","slideIndex":12,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Positioning is a strategic hypothesis; it is not a benchmark or market-share claim.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/zmh4bqto","slideIndex":12,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/yl8nilsj","slideIndex":12,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/loz6d0bu","slideIndex":12,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/knq5kva9","slideIndex":12,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"13","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/fqd4zmtk","slideIndex":12,"position":{"left":185,"top":560,"width":900,"height":2},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"shape","id":"sh/ep436hsz","slideIndex":12,"position":{"left":185,"top":245,"width":2,"height":315},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/kjuh0rq5","slideIndex":12,"position":{"left":120,"top":570,"width":180,"height":20},"text":"NARROW SURFACE","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/lkny9wrq","slideIndex":12,"position":{"left":980,"top":570,"width":180,"height":20},"text":"BROAD SURFACE","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"textbox","id":"sh/yhczyh8f","slideIndex":12,"position":{"left":68,"top":210,"width":120,"height":34},"text":"HIGH PROJECT DEPTH","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"textbox","id":"sh/zilg7m9k","slideIndex":12,"position":{"left":56,"top":520,"width":132,"height":28},"text":"LOW PROJECT DEPTH","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/8neh4rqh","slideIndex":12,"position":{"left":430,"top":300,"width":20,"height":20},"geometry":"roundRect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/9onidwr2","slideIndex":12,"position":{"left":458,"top":298,"width":190,"height":28},"text":"Coding agents","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#36B7D9","alignment":"left"}}
+{"kind":"shape","id":"sh/mlwz218b","slideIndex":12,"position":{"left":770,"top":460,"width":20,"height":20},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/7m5gb69w","slideIndex":12,"position":{"left":798,"top":458,"width":190,"height":28},"text":"Automation platforms","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#42A783","alignment":"left"}}
+{"kind":"shape","id":"sh/orahs7qx","slideIndex":12,"position":{"left":620,"top":390,"width":20,"height":20},"geometry":"roundRect","fillColor":"#8B78D3","lineColor":"#8B78D3","lineWidth":1}
+{"kind":"textbox","id":"sh/ps3y1cri","slideIndex":12,"position":{"left":648,"top":388,"width":190,"height":28},"text":"Agent frameworks","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#8B78D3","alignment":"left"}}
+{"kind":"shape","id":"sh/58ve58jm","slideIndex":12,"position":{"left":910,"top":285,"width":20,"height":20},"geometry":"roundRect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/472xw3i1","slideIndex":12,"position":{"left":938,"top":283,"width":190,"height":28},"text":"Tlamatini","geometry":"rect","lineWidth":0,"style":{"fontSize":13,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"notes","id":"nt/mby9ut","slideIndex":12,"text":""}
+{"kind":"slide","id":"sl/qro01s","slideIndex":13,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"DEFENSIBILITY","textShapes":14,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/690jmhcj","slideIndex":13,"position":{"left":56,"top":40,"width":620,"height":22},"text":"DEFENSIBILITY","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/tcb2xwba","slideIndex":13,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-14-title","text":"The moat must become accumulated operational proof.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/sb21orup","slideIndex":13,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Breadth alone is replicable; trusted workflows, validated integrations, and retained operators compound.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/j69kr2t8","slideIndex":13,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/i50jihcn","slideIndex":13,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/58r2tcbe","slideIndex":13,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/k7i1k7ut","slideIndex":13,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"14","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/32tk36tc","slideIndex":13,"position":{"left":56,"top":220,"width":555,"height":150},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/21kju1cr","slideIndex":13,"position":{"left":56,"top":220,"width":5,"height":150},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/w725w3id","slideIndex":13,"position":{"left":78,"top":238,"width":513,"height":30},"text":"Integration depth","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/xsbmp8zy","slideIndex":13,"position":{"left":78,"top":278,"width":513,"height":78},"text":"Direct engine and hardware paths create hard-earned implementation knowledge.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/a5knud0n","slideIndex":13,"position":{"left":669,"top":220,"width":555,"height":150},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/b6t4nyh8","slideIndex":13,"position":{"left":669,"top":220,"width":5,"height":150},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/o325s3ih","slideIndex":13,"position":{"left":691,"top":238,"width":513,"height":30},"text":"Inspectable operating model","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/94bml8z2","slideIndex":13,"position":{"left":691,"top":278,"width":513,"height":78},"text":"Readable agents, explicit user jurisdiction, and local-first context support trust.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/m103qt0b","slideIndex":13,"position":{"left":56,"top":400,"width":555,"height":150},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/n294jy1w","slideIndex":13,"position":{"left":56,"top":400,"width":5,"height":150},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/0zilojil","slideIndex":13,"position":{"left":78,"top":418,"width":513,"height":30},"text":"Workflow capture","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/10rmhojq","slideIndex":13,"position":{"left":78,"top":458,"width":513,"height":78},"text":"Reusable .flw assets can encode customer-specific processes and operating evidence.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/hkzu5g7i","slideIndex":13,"position":{"left":669,"top":400,"width":555,"height":150},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/gjqtwv6x","slideIndex":13,"position":{"left":669,"top":400,"width":5,"height":150},"geometry":"rect","fillColor":"#E56855","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/vihs3qpc","slideIndex":13,"position":{"left":691,"top":418,"width":513,"height":30},"text":"Proof network","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/uh8bulor","slideIndex":13,"position":{"left":691,"top":458,"width":513,"height":78},"text":"Demos, case studies, validated packs, and partner expertise become the real distribution advantage.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"notes","id":"nt/qro01s","slideIndex":13,"text":""}
+{"kind":"slide","id":"sl/pjketo","slideIndex":14,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"ILLUSTRATIVE CAPITAL PLAN","textShapes":17,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/v21cfil0","slideIndex":14,"position":{"left":56,"top":40,"width":620,"height":22},"text":"ILLUSTRATIVE CAPITAL PLAN","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/w3at8n2l","slideIndex":14,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-15-title","text":"$1.5M can fund 18 months of commercial proof.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/x4juhs36","slideIndex":14,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Assumption for investor discussion, not a current financing commitment or forecast.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/mdsb2d4j","slideIndex":14,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/ny1cbil4","slideIndex":14,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/8zat4nm9","slideIndex":14,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/90juds3u","slideIndex":14,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"15","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"textbox","id":"sh/69cbexkn","slideIndex":14,"position":{"left":72,"top":225,"width":80,"height":34},"text":"45%","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Arial","color":"#36B7D9","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/7ulcn2l8","slideIndex":14,"position":{"left":164,"top":230,"width":540,"height":22},"geometry":"roundRect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/jypwzm18","slideIndex":14,"position":{"left":730,"top":225,"width":390,"height":34},"text":"Product + reliability","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"textbox","id":"sh/yxgvqh0n","slideIndex":14,"position":{"left":72,"top":289,"width":80,"height":34},"text":"25%","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/l07e1wje","slideIndex":14,"position":{"left":164,"top":294,"width":300,"height":22},"geometry":"roundRect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/kzydsrit","slideIndex":14,"position":{"left":730,"top":289,"width":390,"height":34},"text":"Design-partner delivery","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"textbox","id":"sh/729w361k","slideIndex":14,"position":{"left":72,"top":353,"width":80,"height":34},"text":"15%","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Arial","color":"#E56855","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/610vu10z","slideIndex":14,"position":{"left":164,"top":358,"width":180,"height":22},"geometry":"roundRect","fillColor":"#E56855","lineColor":"#E56855","lineWidth":1}
+{"kind":"textbox","id":"sh/t4re5gja","slideIndex":14,"position":{"left":730,"top":353,"width":390,"height":34},"text":"Security + release trust","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"textbox","id":"sh/s3idwbi5","slideIndex":14,"position":{"left":72,"top":417,"width":80,"height":34},"text":"10%","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/fq9w761g","slideIndex":14,"position":{"left":164,"top":422,"width":120,"height":22},"geometry":"roundRect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/u50vy10v","slideIndex":14,"position":{"left":730,"top":417,"width":390,"height":34},"text":"Developer marketing","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"textbox","id":"sh/ql4zq5k3","slideIndex":14,"position":{"left":72,"top":481,"width":80,"height":34},"text":"5%","geometry":"rect","lineWidth":0,"style":{"fontSize":20,"typeface":"Arial","color":"#8B78D3","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/rmdgzalo","slideIndex":14,"position":{"left":164,"top":486,"width":60,"height":22},"geometry":"roundRect","fillColor":"#8B78D3","lineColor":"#8B78D3","lineWidth":1}
+{"kind":"textbox","id":"sh/cnmhsf29","slideIndex":14,"position":{"left":730,"top":481,"width":390,"height":34},"text":"Operations + legal","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","alignment":"left"}}
+{"kind":"shape","id":"sh/dovy1k3u","slideIndex":14,"position":{"left":56,"top":568,"width":1168,"height":58},"geometry":"roundRect","fillColor":"#171C1D","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/2xkfm5k7","slideIndex":14,"position":{"left":82,"top":584,"width":1110,"height":28},"text":"Milestone: 10 activated design partners, paid service conversion, one retained vertical wedge, and measured workflow reuse.","geometry":"rect","lineWidth":0,"style":{"fontSize":15,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"center"}}
+{"kind":"notes","id":"nt/pjketo","slideIndex":14,"text":""}
+{"kind":"slide","id":"sl/ztyr9r","slideIndex":15,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"XAIHT / TLAMATINI","textShapes":7,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"shape","id":"sh/n258fa5k","slideIndex":15,"position":{"left":0,"top":0,"width":790,"height":720},"geometry":"rect","fillColor":"#090B0C","lineWidth":0}
+{"kind":"textbox","id":"sh/m1wr65oz","slideIndex":15,"position":{"left":58,"top":56,"width":260,"height":22},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/1gnqd0ne","slideIndex":15,"position":{"left":58,"top":190,"width":650,"height":130},"text":"Invest in the proof, not the promise.","geometry":"rect","lineWidth":0,"style":{"fontSize":46,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/0fup4v69","slideIndex":15,"position":{"left":58,"top":350,"width":610,"height":110},"text":"Tlamatini already demonstrates the breadth. The company-building task is to turn that breadth into a narrow, repeatable, trusted commercial system.","geometry":"rect","lineWidth":0,"style":{"fontSize":19,"typeface":"Arial","color":"#CDD2CE","alignment":"left"}}
+{"kind":"textbox","id":"sh/zel8bq5o","slideIndex":15,"position":{"left":58,"top":535,"width":620,"height":58},"text":"Build the human-commanded operations layer with us.","geometry":"rect","lineWidth":0,"style":{"fontSize":22,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"shape","id":"sh/edc72lo3","slideIndex":15,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/lc7qpkny","slideIndex":15,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/kby9gz6d","slideIndex":15,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/6x4jyxsn","slideIndex":15,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"16","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"image","id":"im/14z6psfe","slideIndex":15,"position":{"left":0,"top":0,"width":1280,"height":720},"fit":"cover","name":"","alt":"Invest in the proof, not the promise."}
+{"kind":"notes","id":"nt/ztyr9r","slideIndex":15,"text":""}
+{"kind":"slide","id":"sl/iuwau1","slideIndex":16,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"WORKSPACE + PHONE","textShapes":15,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/adkn6tgn","slideIndex":16,"position":{"left":56,"top":40,"width":620,"height":22},"text":"WORKSPACE + PHONE","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/xgb61ofe","slideIndex":16,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-17-title","text":"One local account. More ways to work.","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/wf258jyt","slideIndex":16,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"Use Canvas on the PC and send a typed prompt to an approved local account from the website.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/na9ovexc","slideIndex":16,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/m90n29gr","slideIndex":16,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/9cb6xof2","slideIndex":16,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/obi54jyh","slideIndex":16,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"17","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/76do7yxg","slideIndex":16,"position":{"left":56,"top":216,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/6547edgv","slideIndex":16,"position":{"left":56,"top":216,"width":5,"height":164},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/47q50zup","slideIndex":16,"position":{"left":78,"top":234,"width":520,"height":30},"text":"CANVAS","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/58j6t4va","slideIndex":16,"position":{"left":78,"top":274,"width":520,"height":92},"text":"Each tab keeps its own state. Choose the documents to share with chat.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/i58nypcj","slideIndex":16,"position":{"left":642,"top":216,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/j6horud4","slideIndex":16,"position":{"left":642,"top":216,"width":5,"height":164},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/w3q5wfud","slideIndex":16,"position":{"left":664,"top":234,"width":520,"height":30},"text":"HOSTED PROMPTS","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/h4z6pkvy","slideIndex":16,"position":{"left":664,"top":274,"width":520,"height":92},"text":"Phone → xaiht.org → XT → Remote-Controller → the running local Tlamatini engine.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/u18nupcn","slideIndex":16,"position":{"left":56,"top":410,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/v2honad8","slideIndex":16,"position":{"left":56,"top":410,"width":5,"height":164},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/8z65sfuh","slideIndex":16,"position":{"left":78,"top":428,"width":520,"height":30},"text":"VISIBLE CONTROL","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/90fmlkv2","slideIndex":16,"position":{"left":78,"top":468,"width":520,"height":92},"text":"Track progress and replies. Ask Execs asks for approval on selected actions. Netstat is exempt.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/9w7mpwnq","slideIndex":16,"position":{"left":642,"top":410,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/ovylwr65","slideIndex":16,"position":{"left":642,"top":410,"width":5,"height":164},"geometry":"rect","fillColor":"#8B78D3","lineColor":"#8B78D3","lineWidth":1}
+{"kind":"textbox","id":"sh/nupkn65k","slideIndex":16,"position":{"left":664,"top":428,"width":520,"height":30},"text":"PRIVACY","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/mtg3u1of","slideIndex":16,"position":{"left":664,"top":468,"width":520,"height":92},"text":"The website receives and stores content over HTTPS. The relay has no end-to-end encryption, post-quantum protection or phone audio.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/1s72lwnu","slideIndex":16,"position":{"left":56,"top":655,"width":1120,"height":20},"text":"XAIHT / TLAMATINI  ·  2.1.1  ·  DOCUMENTATION REVIEW 13 DECEMBER 2026","geometry":"rect","lineWidth":0,"style":{"fontSize":8,"typeface":"Arial","color":"#727B77","alignment":"left"}}
+{"kind":"notes","id":"nt/iuwau1","slideIndex":16,"text":""}
+{"kind":"slide","id":"sl/uz2ju3","slideIndex":17,"layout":{"id":"ly/1cnmps7i","name":"Blank"},"title":"EVIDENCE / 23 NOVEMBER","textShapes":15,"backgroundColor":"rgba(9,11,12,1)"}
+{"kind":"textbox","id":"sh/7i58fuhs","slideIndex":17,"position":{"left":56,"top":40,"width":620,"height":22},"text":"EVIDENCE / 23 NOVEMBER","geometry":"rect","lineWidth":0,"style":{"fontSize":10,"typeface":"Arial","color":"#42A783","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/8je98zid","slideIndex":17,"position":{"left":56,"top":76,"width":1110,"height":76},"name":"slide-18-title","text":"What the tests covered","geometry":"rect","lineWidth":0,"style":{"fontSize":34,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/9knqh4zi","slideIndex":17,"position":{"left":56,"top":158,"width":1060,"height":38},"text":"These observations apply to the account, devices and test cases used on 23 November.","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/ulgra903","slideIndex":17,"position":{"left":56,"top":681,"width":1168,"height":1},"geometry":"rect","fillColor":"#303738","lineColor":"#303738","lineWidth":0}
+{"kind":"textbox","id":"sh/v6psjeho","slideIndex":17,"position":{"left":56,"top":688,"width":240,"height":18},"text":"XAIHT / TLAMATINI","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#D6A84B","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/w7y9cji9","slideIndex":17,"position":{"left":410,"top":688,"width":460,"height":18},"text":"INVESTOR BRIEF","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"center"}}
+{"kind":"textbox","id":"sh/h87al4zu","slideIndex":17,"position":{"left":1170,"top":688,"width":54,"height":18},"text":"18","geometry":"rect","lineWidth":0,"style":{"fontSize":9,"typeface":"Arial","color":"#9CA5A1","alignment":"right"}}
+{"kind":"shape","id":"sh/i9gre90f","slideIndex":17,"position":{"left":56,"top":216,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/japsneh0","slideIndex":17,"position":{"left":56,"top":216,"width":5,"height":164},"geometry":"rect","fillColor":"#D6A84B","lineColor":"#D6A84B","lineWidth":1}
+{"kind":"textbox","id":"sh/ryxkrmx8","slideIndex":17,"position":{"left":78,"top":234,"width":520,"height":30},"text":"SOURCE AND DATA","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/qxojyhwn","slideIndex":17,"position":{"left":78,"top":274,"width":520,"height":92},"text":"7/7 MySQL checks and 76/76 integration checks passed. The latter included real model answers and labeled deterministic cases.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/d0z2twfe","slideIndex":17,"position":{"left":642,"top":216,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/cz610ret","slideIndex":17,"position":{"left":642,"top":216,"width":5,"height":164},"geometry":"rect","fillColor":"#36B7D9","lineColor":"#36B7D9","lineWidth":1}
+{"kind":"textbox","id":"sh/3axknmxc","slideIndex":17,"position":{"left":664,"top":234,"width":520,"height":30},"text":"PHYSICAL PHONE","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/29ojuhwr","slideIndex":17,"position":{"left":664,"top":274,"width":520,"height":92},"text":"Ángela confirmed a prompt and answer on an English account, persistence after reload and an Executer approval prompt.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/pwf2pcf2","slideIndex":17,"position":{"left":56,"top":410,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/4b61w7eh","slideIndex":17,"position":{"left":56,"top":410,"width":5,"height":164},"geometry":"rect","fillColor":"#42A783","lineColor":"#42A783","lineWidth":1}
+{"kind":"textbox","id":"sh/n6hkz6xg","slideIndex":17,"position":{"left":78,"top":428,"width":520,"height":30},"text":"STILL TO PROVE","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/m58j61wv","slideIndex":17,"position":{"left":78,"top":468,"width":520,"height":92},"text":"Phone denial without execution, cancellation, reconnect and isolation across editions still require testing.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"shape","id":"sh/ixwve9kf","slideIndex":17,"position":{"left":642,"top":410,"width":562,"height":164},"geometry":"roundRect","fillColor":"#111516","lineColor":"#303738","lineWidth":1}
+{"kind":"shape","id":"sh/jy5wnel0","slideIndex":17,"position":{"left":642,"top":410,"width":5,"height":164},"geometry":"rect","fillColor":"#8B78D3","lineColor":"#8B78D3","lineWidth":1}
+{"kind":"textbox","id":"sh/kzedgz2l","slideIndex":17,"position":{"left":664,"top":428,"width":520,"height":30},"text":"DEPLOYMENT","geometry":"rect","lineWidth":0,"style":{"fontSize":16,"typeface":"Arial","color":"#F2F3EE","bold":true,"alignment":"left"}}
+{"kind":"textbox","id":"sh/50nep43q","slideIndex":17,"position":{"left":664,"top":468,"width":520,"height":92},"text":"The team verified matching desktop and website updates. A subsequent wording change passed its build and remained local.","geometry":"rect","lineWidth":0,"style":{"fontSize":12,"typeface":"Arial","color":"#9CA5A1","alignment":"left"}}
+{"kind":"textbox","id":"sh/61wvi9kb","slideIndex":17,"position":{"left":56,"top":655,"width":1120,"height":20},"text":"XAIHT / TLAMATINI  ·  2.1.1  ·  DOCUMENTATION REVIEW 13 DECEMBER 2026","geometry":"rect","lineWidth":0,"style":{"fontSize":8,"typeface":"Arial","color":"#727B77","alignment":"left"}}
+{"kind":"notes","id":"nt/uz2ju3","slideIndex":17,"text":""}
