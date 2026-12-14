@@ -59,7 +59,7 @@ Launch pages open their showcases with the animated Voice Mode stage.
 
 Both languages list **93 workflow agents**, **74 chat-agent launchers**, **117 built-in Multi-Turn tools** and **29 skills**. The public catalog groups the same 93 names into nine categories. The desktop dossier groups them into thirteen.
 
-The Home and Tlamatini shortcuts lead to `/tlamatini?lang=en#kyber` or `/tlamatini?lang=es#kyber`. The spotlight groups six existing catalog entries by task. [Kyber presentation](src/lib/kyber.ts) keeps these entries out of the remaining list and links to the December 2026 NSA and NIST guidance. The NSA advisory concerns U.S. national security systems. NIST addresses public and private organizations.
+Below the Home overview, **Explore agents** (Spanish **Ver agentes**) expands the three Kyber tasks to show all six agents and both migration guides. **View in catalog** and the Tlamatini shortcut lead to `/tlamatini?lang=en#kyber` or `/tlamatini?lang=es#kyber`, where the details are always visible. Both views use the [same catalog entries](src/lib/kyber.ts). The December 2026 NSA advisory concerns U.S. national security systems. NIST addresses public and private organizations.
 
 KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryptor and KyberDecryptor protect files in authenticated CMS envelopes. KyberSigner creates detached signatures. KyberVerifSign reports signature validity and certificate trust separately. KyberCertIssuer issues private X.509 certificates. These operations run in Tlamatini on Windows. The website relay uses HTTPS and does not provide this file protection.
 

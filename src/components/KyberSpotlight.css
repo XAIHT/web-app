@@ -16,7 +16,7 @@
 .kyber-link strong, .kyber-link svg { color: #85dfc9; }
 .kyber-link svg, .kyber-tasks svg { flex-shrink: 0; }
 .kyber-link:hover { border-color: #75cebb; background: #14302d; }
-.kyber-link:focus-visible, .kyber a:focus-visible { outline: 2px solid #85dfc9; outline-offset: 4px; }
+.kyber-link:focus-visible, .kyber a:focus-visible, .kyber button:focus-visible { outline: 2px solid #85dfc9; outline-offset: 4px; }
 .kyber {
   --inset: clamp(22px, 3vw, 38px);
   margin: 28px 0 38px;
@@ -48,13 +48,13 @@
 }
 .kyber-label strong { color: #f1ca87; font-size: 15px; letter-spacing: .15em; }
 .kyber-label strong::after { content: ''; display: inline-block; width: 28px; height: 1px; background: #9c875f; margin: 0 0 5px 13px; }
-.kyber-intro h3 { margin: 10px 0 12px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.14; letter-spacing: -.025em; }
-.kyber-intro h3 + p { text-wrap: pretty; max-width: 64ch; font-size: 16px; line-height: 1.55; }
+.kyber-intro :is(h2, h3) { margin: 10px 0 12px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.14; letter-spacing: -.025em; }
+.kyber-intro :is(h2, h3) + p { text-wrap: pretty; max-width: 64ch; font-size: 16px; line-height: 1.55; }
 .kyber-tasks, .kyber-guidance { display: grid; border-top: 1px solid #263c3a; }
 .kyber-tasks { grid-template-columns: repeat(3, 1fr); padding: 26px 0; }
 .kyber-tasks section { padding-inline: var(--inset); }
 .kyber-tasks section + section { border-left: 1px solid #2a3b39; }
-.kyber-tasks h4 { display: flex; gap: 10px; align-items: center; font-size: 17px; line-height: 1.35; }
+.kyber-tasks :is(h3, h4) { display: flex; gap: 10px; align-items: center; font-size: 17px; line-height: 1.35; }
 .kyber-tasks svg { color: #e2bb7a; }
 .kyber-tasks code { display: block; margin: 18px 0 4px; font: 500 14px/1.45 'IBM Plex Mono', monospace; color: #83e0c8; }
 .kyber-tasks p { font-size: 14px; line-height: 1.5; }
@@ -74,6 +74,27 @@
 .kyber-guidance strong { display: inline-flex; align-items: center; gap: 3px; color: #8cdcc9; }
 .kyber-guidance a:hover { color: #fff; }
 .kyber-guidance a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.kyber-preview { --inset: clamp(20px, 2.6vw, 32px); margin: clamp(32px, 5vw, 56px) 0 0; }
+.kyber-preview .kyber-intro { padding-block: 24px 14px; }
+.kyber-preview h2 { margin: 8px 0; font-size: clamp(1.4rem, 2.4vw, 1.8rem); }
+.kyber-preview h2 + p { font-size: 15px; }
+.kyber-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin-top: 5px; }
+.kyber-actions button, .kyber-actions .kyber-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8ce4cb;
+}
+.kyber-actions button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.kyber-actions .kyber-link { background: none; border: 0; padding: 0; color: #c2d4d0; font-weight: 400; }
+.kyber-actions .kyber-link svg { color: inherit; }
+.kyber-actions :is(button, a):hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.kyber-preview .kyber-tasks { padding-block: 17px; }
+.kyber-preview .kyber-tasks h3 { font-size: 15px; font-weight: 600; }
+.kyber-preview .kyber-tasks svg { width: 18px; height: 18px; }
 @media (max-width: 880px) {
   .kyber-guidance { grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
   .kyber-guidance > p { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 4px 12px; }
@@ -86,12 +107,16 @@
   .kyber-intro img { width: min(41%, 152px); height: auto; top: 4px; bottom: auto; }
   .kyber-label { flex-direction: column; align-items: flex-start; gap: 1px; font-size: 11px; }
   .kyber-label strong::after { display: none; }
-  .kyber-intro h3 { margin-top: 20px; text-wrap: balance; }
-  .kyber-intro h3 + p { font-size: 15px; }
+  .kyber-intro :is(h2, h3) { margin-top: 20px; text-wrap: balance; }
+  .kyber-intro :is(h2, h3) + p { font-size: 15px; }
+  .kyber-preview .kyber-intro { padding-block: 20px 10px; }
+  .kyber-actions { column-gap: 16px; }
   .kyber-tasks, .kyber-guidance { grid-template-columns: 1fr; }
   .kyber-tasks { padding: 0 var(--inset); }
   .kyber-tasks section { padding: 20px 0; }
   .kyber-tasks section + section { border-left: 0; border-top: 1px solid #2a3b39; }
+  .kyber-preview .kyber-tasks { padding-block: 10px; }
+  .kyber-preview .kyber-tasks section { padding-block: 10px; }
   .kyber-tasks code { margin-top: 13px; }
   .kyber-guidance a { display: grid; grid-template-columns: 4em 1fr; }
 }

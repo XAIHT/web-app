@@ -1,9 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@/components/LocalizedLink';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import { KyberLink } from '@/components/KyberSpotlight';
+import KyberSpotlight from '@/components/KyberSpotlight';
+import { presentAgents } from '@/lib/kyber';
 import Footer from '@/components/Footer';
 import TerminaterShowcase from '@/components/TerminaterShowcase';
 import LiveEditorShowcase from '@/components/LiveEditorShowcase';
@@ -44,6 +45,12 @@ function OverviewSection() {
   const t = useT();
   const o = t.home.overview;
   const edition = useEdition();
+  const [showAgents, setShowAgents] = useState(false);
+
+  useEffect(() => {
+    // Expanding the catalog moves every animated section below the overview.
+    ScrollTrigger.refresh();
+  }, [showAgents]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -136,10 +143,13 @@ function OverviewSection() {
                 </div>
               ))}
             </div>
-            <div className="mt-6 flex justify-center"><KyberLink /></div>
           </div>
         </div>
       </div>
+      <KyberSpotlight
+        featured={presentAgents(t.tlamatini.agents).featured}
+        preview={{ expanded: showAgents, toggle: () => setShowAgents(open => !open) }}
+      />
     </section>
   );
 }

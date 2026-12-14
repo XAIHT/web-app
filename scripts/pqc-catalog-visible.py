@@ -63,8 +63,40 @@ def report(rows, status):
 
 
 
+def check_home_preview(page, lang, name):
+    panel = page.locator('#overview #kyber-preview')
+    panel.evaluate("e => e.scrollIntoView({behavior:'instant', block:'center'})")
+    require_browser_foreground(page)
+    expect(panel.locator('h2')).to_have_text('Post-quantum file protection' if lang == 'en'
+                                             else 'Protección poscuántica de archivos')
+    expect(panel.locator('.kyber-tasks h3')).to_have_count(3)
+    expect(panel.locator('code')).to_have_count(0)
+    expect(panel.locator('.kyber-guidance')).to_have_count(0)
+    toggle = panel.get_by_role('button')
+    expect(toggle).to_have_attribute('aria-expanded', 'false')
+    page.screenshot(path=OUT / (name + '-preview.png'))
+    toggle.focus()
+    toggle.press('Enter')
+    expect(toggle).to_have_attribute('aria-expanded', 'true')
+    assert panel.locator('code').all_text_contents() == [NEW[0], NEW[5], *NEW[1:5]]
+    expect(panel.locator('.kyber-guidance a')).to_have_count(2)
+    assert panel.evaluate("""e => document.documentElement.scrollWidth <= innerWidth + 1 &&
+        [e, ...e.querySelectorAll('section,code,p,a,button')].every(el =>
+            !el.clientWidth || el.scrollWidth <= el.clientWidth + 2)""")
+    if panel.bounding_box()['height'] <= page.viewport_size['height']:
+        panel.evaluate("e => e.scrollIntoView({behavior:'instant', block:'center'})")
+        panel.screenshot(path=OUT / (name + '-expanded.png'))
+    else:
+        page.screenshot(path=OUT / (name + '-expanded.png'))
+    toggle.click()
+    expect(toggle).to_have_attribute('aria-expanded', 'false')
+    expect(panel.locator('code')).to_have_count(0)
+
+
 def check_feature(page, origin, lang, width, route, name):
     """Follow both public entry points, with the selected language intact."""
+    if route == '/':
+        check_home_preview(page, lang, name)
     link = page.locator('.kyber-link')
     path = '/tlamatini?lang=' + lang + '#kyber'
     expect(link).to_have_attribute('href', path)
