@@ -31,7 +31,7 @@ export default function Tlachihuani() {
               <div className="xt-product-label"><XtMark />{c.title} <small>v{tlachihuaniRelease.version}</small></div>
               <div className="xt-actions">
                 <Link className="xt-text-link" to={tlachihuaniRelease.guideUrl}>{c.guide}</Link>
-                <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer">
+                <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}>
                   {h.get}<ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
@@ -71,7 +71,7 @@ export default function Tlachihuani() {
                 <h2 id="xt-setup-title">{c.setup.title}</h2>
                 <p>{c.setup.intro}</p>
                 <div className="xt-actions">
-                  <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer"><Download size={17} aria-hidden="true" />{c.download}</a>
+                  <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}><Download size={17} aria-hidden="true" />{c.download}</a>
                 </div>
                 <p className="xt-requirement"><ShieldCheck size={16} aria-hidden="true" />{c.requirement}</p>
               </header>
@@ -106,7 +106,7 @@ export default function Tlachihuani() {
             <h2 id="xt-closing-title">{c.closing.title}</h2>
             <p>{c.closing.desc}</p>
             <div className="xt-actions">
-              <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer"><Download size={17} aria-hidden="true" />{c.download}</a>
+              <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}><Download size={17} aria-hidden="true" />{c.download}</a>
               <a href={tlachihuaniRelease.releaseUrl} className="xt-text-link" target="_blank" rel="noopener noreferrer">{c.releases}</a>
               <a href={tlachihuaniRelease.repoUrl} className="xt-text-link" target="_blank" rel="noopener noreferrer">{c.repository}</a>
             </div>

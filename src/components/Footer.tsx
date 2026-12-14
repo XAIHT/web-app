@@ -6,12 +6,16 @@ import { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useT, useLanguage } from '@/i18n/context';
 import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 import { tlachihuaniCopy } from '@/i18n/tlachihuani';
+import { analyticsCopy } from '@/i18n/analytics';
+import { useAnalyticsState } from '@/hooks/useAnalyticsState';
+import { openCookieSettings, setPrivacyNoticeOpen } from '@/lib/analytics';
 
 export default function Footer() {
   const t = useT();
   const edition = useEdition();
   const { pathname } = useLocation();
   const { lang } = useLanguage();
+  const analytics = useAnalyticsState();
   const isCompanion = pathname === '/tlachihuani';
   return (
     <footer style={{ background: '#111', borderTop: '1px solid #222' }}>
@@ -74,6 +78,16 @@ export default function Footer() {
           >
             {t.footer.reportIssue}
           </a>
+          {analytics.measurementId && (
+            <>
+              <button type="button" onClick={() => setPrivacyNoticeOpen(true)} className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors">
+                {analyticsCopy[lang].footer.privacy}
+              </button>
+              <button type="button" onClick={openCookieSettings} className="text-sm text-[#888] hover:text-[#f0f0f0] transition-colors" data-testid="analytics-cookie-settings">
+                {analyticsCopy[lang].footer.cookies}
+              </button>
+            </>
+          )}
         </div>
         <span className="font-mono text-[11px] text-[#555]">
           {t.footer.builtWith}

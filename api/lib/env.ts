@@ -29,4 +29,12 @@ export const env = {
   // or by decoding any id_token from this account at https://jwt.io.
   // The DB column is called `unionId` for legacy reasons but stores the Google sub.
   ownerUnionId: process.env.OWNER_GOOGLE_SUB ?? "",
+
+  // Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Optional: when it is
+  // empty or malformed the site loads no analytics and shows no cookie banner.
+  gaMeasurementId: (process.env.GA_MEASUREMENT_ID ?? "").trim(),
+
+  // Optional read-only GitHub token. Without it the download counts still work
+  // under GitHub's anonymous limit (60 requests per hour per server address).
+  githubToken: (process.env.GITHUB_TOKEN ?? "").trim(),
 };

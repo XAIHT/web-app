@@ -3,6 +3,7 @@ import { notesRouter } from "./notes-router";
 import { rcRouter } from "./rc-router";
 import { rcCommandRouter } from "./rc-command-router";
 import { rcAccessRouter } from "./rc-access-router";
+import { analyticsRouter } from "./analytics-router";
 import { createRouter, publicQuery } from "./middleware";
 
 export const appRouter = createRouter({
@@ -12,6 +13,7 @@ export const appRouter = createRouter({
   rc: rcRouter,
   rcCommands: rcCommandRouter,
   rcAccess: rcAccessRouter,
+  analytics: analyticsRouter,
 });
 
 export type AppRouter = typeof appRouter;

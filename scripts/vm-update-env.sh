@@ -12,12 +12,22 @@ set -euo pipefail
 #     GOOGLE_CLIENT_ID='$GOOGLE_CLIENT_ID' \
 #     GOOGLE_CLIENT_SECRET='$GOOGLE_CLIENT_SECRET' \
 #     OWNER_GOOGLE_SUB='${OWNER_GOOGLE_SUB:-}' \
+#     GA_MEASUREMENT_ID='${GA_MEASUREMENT_ID:-}' \
+#     GITHUB_TOKEN='${GITHUB_TOKEN:-}' \
 #     bash ~/vm-update-env.sh"
 
 : "${DB_PASSWORD:?DB_PASSWORD env var is required}"
 : "${GOOGLE_CLIENT_ID:?GOOGLE_CLIENT_ID env var is required}"
 : "${GOOGLE_CLIENT_SECRET:?GOOGLE_CLIENT_SECRET env var is required}"
 OWNER_GOOGLE_SUB="${OWNER_GOOGLE_SUB:-}"
+
+# Optional values: a value passed in wins; otherwise the one already in
+# /etc/xaiht/app.env is kept, so a later run without them does not erase them.
+existing_value() {
+  sudo grep "^$1=" /etc/xaiht/app.env 2>/dev/null | head -n 1 | cut -d= -f2- || true
+}
+GA_MEASUREMENT_ID="${GA_MEASUREMENT_ID:-$(existing_value GA_MEASUREMENT_ID)}"
+GITHUB_TOKEN="${GITHUB_TOKEN:-$(existing_value GITHUB_TOKEN)}"
 
 # Reuse existing APP_SECRET if one is already set (otherwise generate fresh).
 # Rotating APP_SECRET invalidates every existing session.
@@ -45,6 +55,9 @@ GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
 PUBLIC_BASE_URL=https://xaiht.org
 
 OWNER_GOOGLE_SUB=${OWNER_GOOGLE_SUB}
+
+GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID}
+GITHUB_TOKEN=${GITHUB_TOKEN}
 EOF
 
 sudo chmod 600 /etc/xaiht/app.env

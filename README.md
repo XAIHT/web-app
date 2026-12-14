@@ -563,6 +563,8 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `PUBLIC_BASE_URL` | ✅* | Public origin used to build the OAuth `redirect_uri`. Must **exactly** match the registered URI (`http://localhost:3000` in dev, `https://xaiht.org` in prod). |
 | `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on sign-in. |
 | `RC_MAX_MEMBERS` | — | Approved RC membership capacity; default `20`, valid range `1..100`. |
+| `GA_MEASUREMENT_ID` | — | Google Analytics 4 measurement ID (`G-…`). Empty = no analytics, no cookie banner, no cookies. See [docs/analytics.md](docs/analytics.md). |
+| `GITHUB_TOKEN` | — | Optional read-only token for the administrator page `/stats` (completed downloads counted by GitHub). |
 
 <sub>* Required to exercise sign-in. The landing pages render without auth.</sub>
 
