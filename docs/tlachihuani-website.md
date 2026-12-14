@@ -106,7 +106,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.5.2** and Tlamatini **2.1.1** retain their separate version
+Tlachihuani **1.5.2** and Tlamatini **2.2.0** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 

@@ -179,7 +179,7 @@ Investor proof:
 
 ## Current product alignment · 23 November 2026
 
-**Tlamatini 2.1.1** and **Tlachihuani 1.5.2** are the latest releases, dated 13 December 2026. Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the four first-use gestures. File and line totals come from the English 2.1.1 dossier. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.2.0** shipped on 14 December 2026 in English and Spanish. STM32er, ESP32er, Arduiner and ESPHomer report compilation, upload and device verification separately. **Tlachihuani 1.5.2** remains the latest companion release (13 Dec 2026). Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the four first-use gestures. File and line totals use the English 2.2.0 source inventory. The remote prompt evidence dates from 23 November.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).
 

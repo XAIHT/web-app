@@ -164,7 +164,7 @@ function addProductReview(p, deck) {
     cards.forEach(([label, body], i) =>
       card(slide, 56 + (i % 2) * 586, 216 + Math.floor(i / 2) * 194, 562, 164,
         label, body, [C.maize, C.cyan, C.jade, C.iris][i]));
-    source(slide, 'XAIHT / TLAMATINI  ·  2.1.1  ·  DOCUMENTATION REVIEW 13 DECEMBER 2026');
+    source(slide, 'XAIHT / TLAMATINI  ·  2.2.0  ·  DOCUMENTATION REVIEW 14 DECEMBER 2026');
   }
 }
 
@@ -217,23 +217,23 @@ async function createInvestorDeck() {
   });
 
   s = p.slides.add();
-  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Tlamatini 2.1.1 product review, 13 December 2026.');
+  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Tlamatini 2.2.0 product review, 14 December 2026.');
   metric(s, 56, 230, 260, '93', 'workflow agents', C.maize);
   metric(s, 342, 230, 260, '117', 'Multi-Turn tools', C.cyan);
   metric(s, 628, 230, 260, '29', 'inspectable skills', C.jade);
-  metric(s, 914, 230, 310, '428,744', 'effective authored lines', C.iris);
+  metric(s, 914, 230, 310, '430,123', 'effective authored lines', C.iris);
   card(s, 56, 390, 360, 170, 'Local-first core', 'Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.', C.jade);
   card(s, 444, 390, 360, 170, 'Cross-surface execution', 'Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.', C.cyan);
   card(s, 832, 390, 392, 170, 'Bounded operation', 'Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.', C.coral);
-  source(s, 'Source — collect_facts(), 13 December 2026. These figures measure the software inventory.');
+  source(s, 'Source — collect_facts(), 14 December 2026. These figures measure the software inventory.');
 
   s = p.slides.add();
   header(s, deck, 7, 'Crown jewels', 'Tlamatini reaches where software touches the real world.', 'Four high-value surfaces make the category concrete.');
   const jewels = [
     ['06-unreal-engine-studio.png', 'Unreal Engine', 'Direct control and one-prompt C++ project scaffolding.'],
     ['07-blender-product-studio.png', 'Blender', 'Editable scenes, materials, screenshots, and renders.'],
-    ['09-stm32-robotics-bench.png', 'STM32er', 'Build, flash, observe, and preflight embedded work.'],
-    ['10-esp32-smart-agriculture.png', 'ESP32er', 'PlatformIO firmware workflows tied to field evidence.'],
+    ['09-stm32-robotics-bench.png', 'STM32er', 'Check the board and ST-LINK before flashing.'],
+    ['10-esp32-smart-agriculture.png', 'ESP32er', 'Build with Arduino or ESP-IDF and check serial output.'],
   ];
   for (let i = 0; i < jewels.length; i++) {
     const [file, titleValue, body] = jewels[i];
@@ -554,7 +554,7 @@ async function main() {
     generated: new Date().toISOString(),
     investorSlides: investor.slides.items.length,
     competitionSlides: competition.slides.items.length,
-    claimsSnapshot: '2026-12-13 / Tlamatini v2.1.1 / 93 agents / 117 Multi-Turn tools / 29 skills',
+    claimsSnapshot: '2026-12-14 / Tlamatini v2.2.0 / 93 agents / 117 Multi-Turn tools / 29 skills',
   }, null, 2));
 }
 

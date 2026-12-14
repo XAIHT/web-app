@@ -8,7 +8,7 @@ local Tlamatini accounts.
 
 This implementation first shipped in Tlachihuani **1.2.0**; the latest Tlachihuani
 release is **1.5.2**. It works with both Tlamatini editions at their latest released
-version, **2.1.1**. Publishing the matching
+version, **2.2.0**. Publishing the matching
 website and installing rebuilt native binaries are separate rollout steps.
 
 ## Connection model

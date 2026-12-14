@@ -8,7 +8,7 @@ of Applied AI
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 External research: 15 July 2026
-Product review: Tlamatini 2.1.1, 13 December 2026
+Product review: Tlamatini 2.2.0, 14 December 2026
 Status: scenarios and research hypotheses, not measured
 population-level outcomes
 
@@ -20,8 +20,8 @@ External research: 15 July 2026
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 Research paper and policy brief
-External research snapshot: 15 July 2026; product documentation refreshed 13 December 2026 Product
-snapshot — Tlamatini 2.1.1 with 93 workflow agents, 117 built-in Multi-Turn tools and 29 skills Status: Prospective
+External research snapshot: 15 July 2026; product documentation refreshed 14 December 2026 Product
+snapshot — Tlamatini 2.2.0 with 93 workflow agents, 117 built-in Multi-Turn tools and 29 skills Status: Prospective
 analysis. Tlamatini has not yet produced measured population-level economic or social outcomes.
 Abstract
 Agentic artificial intelligence is shifting the unit of value from generated content to bounded action
@@ -68,7 +68,7 @@ External research: 15 July 2026
 3
 action is unsafe, or the operator cannot inspect and stop the process. Conversely, a modest model can create value
 when paired with reliable tools, constrained workflows, domain knowledge, and clear responsibility.
-Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.1.1 offers 131 editable prompts,
+Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.2.0 offers 131 editable prompts,
 93 workflow agents including six for post-quantum files, 117 built-in Multi-Turn tools, and 29 skills. It combines hybrid
 project retrieval, file and development tools, visual workflows, explicit approval modes, hard cancellation, external
 Model Context Protocol (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct
@@ -100,7 +100,7 @@ Verified product snapshot
 Value
 Meaning
 Release
-2.1.1
+2.2.0
 Latest released version
 Workflow agents
 93
@@ -112,12 +112,12 @@ Skills
 29
 Inspectable SKILL.md playbooks
 Effective authored lines
-428,744
+430,123
 Generator-derived source inventory
 Table 1. Product counts describe the current technical surface, not adoption or impact.
 Product claims are taken from the live Tlamatini repository and its documentation generator, with source code and
-executable inventories ranked above carried website copy. At the 13 December product review, the source inventory
-reports 2,059 tracked files, 428,744 effective authored lines, 93 workflow agents, 74 wrapped chat-agent tools, 21
+executable inventories ranked above carried website copy. At the 14 December product review, the source inventory
+reports 2,065 tracked files, 430,123 effective authored lines, 93 workflow agents, 74 wrapped chat-agent tools, 21
 
 --- PAGE 4 ---
 XAIHT / TLAMATINI
@@ -266,10 +266,10 @@ may reproduce dominant-market styles, licensing conflicts, or stereotypes. Human
 consent remain essential.
 5.5 Embedded systems, robotics, and local problem solving
 Figure. Embedded validation links code to instruments. Field deployments require local experts and real sensor evidence.
-STM32, ESP32, ESPHome, and Arduino toolchains connect AI assistance to sensing, control, agriculture, buildings,
-education, and small-scale manufacturing. Video-Analyzer and Camcorder suggest a closed evidence loop in which
-physical motion is recorded and judged before another iteration. Such loops could make prototyping and
-maintenance more accessible.
+Tlamatini reports compilation, upload and device checks separately for STM32, ESP32, ESPHome and Arduino
+projects. A team can check a sensor’s serial output before using its readings. Video-Analyzer and Camcorder
+suggest a closed evidence loop in which physical motion is recorded and judged before another iteration. Such loops
+could make prototyping and maintenance more accessible.
 Physical systems also raise the risk ceiling. Model output is probabilistic and cannot be treated as a safety
 certification. Hardware selection, power, mechanical limits, fail-safe design, test coverage, and legal responsibility
 remain with qualified humans. High-risk deployments require independent engineering controls that do not depend on
@@ -632,5 +632,5 @@ United Nations Conference on Trade and Development. (2025). Technology and Innov
 Intelligence for Development. https://unctad.org/system/files/official-document/tir2025overview_en.pdf
 World Bank. (2025). Digital Progress and Trends Report 2025: Strengthening AI Foundations.
 https://www.worldbank.org/en/publication/dptr2025-ai-foundations/report
-XAIHT. (2026). Tlamatini 2.1.1 source repository and generated project dossier. Product inventory review, 13 December 2026.
+XAIHT. (2026). Tlamatini 2.2.0 source repository and generated project dossier. Product inventory review, 14 December 2026.
 https://github.com/XAIHT/Tlamatini

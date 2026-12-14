@@ -26,11 +26,15 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Tlamatini 2.1.1
+### Tlamatini 2.2.0
+
+STM32er, ESP32er, Arduiner and ESPHomer report the build, upload and device checks separately.
+Choose the board and framework before compiling. Both setup guides link to the edition’s Windows ZIP
+and its matching SHA-256 file.
 
 The English and Spanish editions distinguish spoken and typed messages, including corrections.
 Tlamatini can explain which of her 93 workflow agents to use and when Ask Execs requests approval.
-See the [13 December product notes](docs/tlamatini-2.1.1.md) for both editions and Tlachihuani 1.5.2.
+See the [14 December product notes](docs/tlamatini-2.2.0.md) for both editions and Tlachihuani 1.5.2.
 
 Both editions offer 131 editable prompts. The catalog selects the appropriate mode for each card.
 Canvas protects unsaved work if the file on disk changes. The six Kyber agents use separate
@@ -85,11 +89,11 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-2.1.1.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
+See [the website release notes](docs/tlamatini-2.2.0.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
 [1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
 and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish Tlamatini download controls use their respective **v2.1.1**
+The English and Spanish Tlamatini download controls use their respective **v2.2.0**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, tagged source ZIP, and guide. Changing the
 website language changes these destinations together.
@@ -147,7 +151,7 @@ Tlachihuani and HandGI have a single English interface.
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **2.1.1**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **2.2.0**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.

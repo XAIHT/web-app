@@ -32,8 +32,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="description"]')?.setAttribute('content', isCompanion
       ? tlachihuaniCopy[lang].intro
       : lang === 'es'
-      ? `Tlamatini ${editions.es.tag} en español: trabaja con documentos en pestañas, elige el contexto del chat y aprende con Live Editor. Controla Unreal Engine y Blender, programa STM32 y ESP32, habla y escucha.`
-      : `Tlamatini ${editions.en.tag} in English: work across document tabs, choose chat context, and learn with Live Editor. Control Unreal Engine and Blender, program STM32 and ESP32, speak and listen.`);
+      ? `Tlamatini ${editions.es.tag} en español. Compila y verifica firmware para STM32 y ESP32, controla Unreal Engine y Blender o conversa con ella en el Modo de voz.`
+      : `Tlamatini ${editions.en.tag} in English. Build and verify STM32 and ESP32 firmware, control Unreal Engine and Blender, or talk with her in Voice Mode.`);
     try { window.localStorage.setItem(STORAGE_KEY, lang); } catch { /* Optional persistence. */ }
   }, [lang, location.pathname]);
 

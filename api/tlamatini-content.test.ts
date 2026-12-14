@@ -66,6 +66,19 @@ const canvasCopy = (lang: 'en' | 'es') => {
 };
 
 describe('Tlamatini current release website truth contract', () => {
+  it.each(['en', 'es'] as const)('describes the four firmware agents and separate device checks in %s', lang => {
+    const { home, tlamatini } = translations[lang];
+    const agents = tlamatini.agents.groups.flatMap(group => group.agents);
+    const agentText = (name: string) => agents.find(agent => agent.name === name)?.desc;
+    expect(agentText('STM32er')).toContain('ST-LINK');
+    expect(agentText('ESP32er')).toMatch(/ESP-IDF.*ESP32-S3.*ESP32-C6/);
+    expect(agentText('Arduiner')).toContain('Arduino CLI');
+    expect(agentText('ESPHomer')).toContain('secrets.yaml');
+    expect(home.tools.items.find(item => item.id === 'esp_firmware')?.desc).toContain('ESP-IDF');
+    const steps = tlamatini.features.items.find(item => item.id === 'embedded')?.description;
+    expect(steps).toMatch(lang === 'en' ? /build.*upload.*expected message/ : /compilación.*cargó.*mensaje esperado/);
+  });
+
   it('promotes Interactor without inventing an additional workflow agent', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];

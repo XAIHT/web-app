@@ -194,11 +194,11 @@ def infrastructure_drawing():
 def snapshot_table(style):
     data = [
         ["Verified product snapshot", "Value", "Meaning"],
-        ["Release", "2.1.1", "Latest released version"],
+        ["Release", "2.2.0", "Latest released version"],
         ["Workflow agents", "93", "Plain-Python agent programs"],
         ["Multi-Turn tools", "117", "74 wrapped + 21 core + 12 ACPX + 10 MCP"],
         ["Skills", "29", "Inspectable SKILL.md playbooks"],
-        ["Effective authored lines", "428,744", "Generator-derived source inventory"],
+        ["Effective authored lines", "430,123", "Generator-derived source inventory"],
     ]
     table = Table(data, colWidths=[50 * mm, 30 * mm, 84 * mm], repeatRows=1)
     table.setStyle(TableStyle([
@@ -365,7 +365,7 @@ def build():
         Paragraph("XAIHT RESEARCH / PROSPECTIVE ASSESSMENT", style["cover_kicker"]),
         Paragraph("Human-Commanded<br/>Agentic Operations<br/>and the Diffusion<br/>of Applied AI", style["cover_title"]),
         Paragraph("A prospective global and regional impact assessment of XAIHT Tlamatini", style["cover_subtitle"]),
-        Paragraph("External research: 15 July 2026<br/>Product review: Tlamatini 2.1.1, 13 December 2026<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
+        Paragraph("External research: 15 July 2026<br/>Product review: Tlamatini 2.2.0, 14 December 2026<br/>Status: scenarios and research hypotheses, not measured population-level outcomes", style["cover_meta"]),
         NextPageTemplate("body"),
         PageBreak(),
     ]

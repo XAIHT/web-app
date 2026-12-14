@@ -37,17 +37,17 @@ describe('summarizeReleases', () => {
   it('adds up every file of every published release and skips drafts', () => {
     const summary = summarizeReleases([
       release('v2.1.0', '2026-12-12T10:00:00Z', [['a.zip', 10], ['b.zip', 5]]),
-      release('v2.1.1', '2026-12-13T10:00:00Z', [['a.zip', 7]]),
-      release('v2.2.0-beta.1', '2026-12-14T10:00:00Z', [['a.zip', 3]], { prerelease: true }),
+      release('v2.2.0', '2026-12-14T10:00:00Z', [['a.zip', 7]]),
+      release('v2.2.1-beta.1', '2026-12-15T10:00:00Z', [['a.zip', 3]], { prerelease: true }),
       release('v9.9.9', '2026-12-15T10:00:00Z', [['a.zip', 1000]], { draft: true }),
       { tag_name: '', assets: [] },
       'not a release',
     ]);
     expect(summary.totalDownloads).toBe(25);
-    expect(summary.releases.map((item) => item.tag)).toEqual(['v2.2.0-beta.1', 'v2.1.1', 'v2.1.0']);
+    expect(summary.releases.map((item) => item.tag)).toEqual(['v2.2.1-beta.1', 'v2.2.0', 'v2.1.0']);
     expect(summary.releases[2]).toMatchObject({ downloads: 15, assets: [{ name: 'a.zip', downloads: 10 }, { name: 'b.zip', downloads: 5 }] });
     // The latest release is the newest one that is not a pre-release.
-    expect(summary.latest?.tag).toBe('v2.1.1');
+    expect(summary.latest?.tag).toBe('v2.2.0');
   });
 
   it('treats strange counts as zero and an unexpected answer as no releases', () => {
@@ -72,7 +72,7 @@ describe('createDownloadStatsSource', () => {
 
   it('reads every page, every repository, and sends the token', async () => {
     const github = fakeGithub({
-      [page1]: () => json([release('v2.1.1', '2026-12-13T10:00:00Z', [['a.zip', 4]])], { headers: { link: `<${page2}>; rel="next"` } }),
+      [page1]: () => json([release('v2.2.0', '2026-12-14T10:00:00Z', [['a.zip', 4]])], { headers: { link: `<${page2}>; rel="next"` } }),
       [page2]: () => json([release('v2.1.0', '2026-12-12T10:00:00Z', [['a.zip', 6]])]),
     });
     const source = createDownloadStatsSource({ fetch: github.fetchImpl, token: 'test-token-123', now: () => 1_000_000 });
@@ -117,7 +117,7 @@ describe('createDownloadStatsSource', () => {
     const github = fakeGithub({
       [page1]: () => (limited
         ? json({ message: 'API rate limit exceeded' }, { status: 403, headers: { 'x-ratelimit-remaining': '0' } })
-        : json([release('v2.1.1', '2026-12-13T10:00:00Z', [['a.zip', 8]])])),
+        : json([release('v2.2.0', '2026-12-14T10:00:00Z', [['a.zip', 8]])])),
     });
     const source = createDownloadStatsSource({ fetch: github.fetchImpl, token: 'test-token-123', now: () => time });
     await source.get();

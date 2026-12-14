@@ -8,10 +8,12 @@ function edition(repository: string, version: string, label: string, language: s
   const repoUrl = `https://github.com/XAIHT/${repository}`;
   const tag = `v${version}`;
   const installerName = `${repository}_Release_${tag}_Win11x64.zip`;
+  const installerUrl = `${repoUrl}/releases/download/${tag}/${installerName}`;
   return {
     repository, version, tag, label, language, repoUrl, installerName,
     releaseUrl: `${repoUrl}/releases/tag/${tag}`,
-    installerUrl: `${repoUrl}/releases/download/${tag}/${installerName}`,
+    installerUrl,
+    checksumUrl: `${installerUrl}.sha256`,
     sourceUrl: `${repoUrl}/archive/refs/tags/${tag}.zip`,
     sourceFolder: `${repository}-${version}`,
     docsUrl: `${repoUrl}/blob/main/README.md`,
@@ -21,7 +23,7 @@ function edition(repository: string, version: string, label: string, language: s
 
 // Both editions share one published version; each owns its release and ZIP.
 // Each edition retains its own repository and Windows release asset naming contract.
-export const LATEST_RELEASE = '2.1.1';
+export const LATEST_RELEASE = '2.2.0';
 export const editions = {
   en: edition('Tlamatini', LATEST_RELEASE, 'English edition', 'English'),
   es: edition('Tlamatini-Spanish', LATEST_RELEASE, 'Edición en español', 'Español'),

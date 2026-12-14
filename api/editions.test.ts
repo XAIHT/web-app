@@ -6,10 +6,11 @@ import { developerInstallation, installationSteps } from '@/i18n/installation';
 import { translations } from '@/i18n/translations';
 
 describe('language selects the application edition', () => {
-  it('advertises 2.1.1 as the one latest release for both editions', () => {
-    expect(LATEST_RELEASE).toBe('2.1.1');
+  it('advertises 2.2.0 as the one latest release for both editions', () => {
+    expect(LATEST_RELEASE).toBe('2.2.0');
     expect(editions.en.version).toBe(LATEST_RELEASE);
     expect(editions.es.version).toBe(LATEST_RELEASE);
+    expect(readFileSync('index.html', 'utf8')).toContain(`Tlamatini ${LATEST_RELEASE}`);
   });
 
   it.each(['en', 'es'] as const)('explains the source of a message and a correction in %s', lang => {
@@ -43,7 +44,9 @@ describe('language selects the application edition', () => {
     expect(e.docsUrl).toBe(`${base}/blob/main/README.md`);
     expect(e.issuesUrl).toBe(`${base}/issues`);
     const steps = installationSteps(lang);
-    expect(steps.install_tlamatini).toContain(e.installerUrl);
+    expect(e.checksumUrl).toBe(`${e.installerUrl}.sha256`);
+    expect(steps.install_tlamatini).toContain(`](${e.installerUrl})`);
+    expect(steps.install_tlamatini).toContain(`](${e.checksumUrl})`);
     expect(steps.install_tlamatini).not.toContain(e.sourceUrl);
     expect(developerInstallation(lang)).toContain(e.sourceUrl);
     expect(developerInstallation(lang)).toContain(`cd ${e.sourceFolder}`);
