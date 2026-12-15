@@ -43,13 +43,18 @@ function requireRole(role: string) {
 export const authedQuery = t.procedure.use(requireAuth);
 export const adminQuery = authedQuery.use(requireRole("admin"));
 
+/** The one test for "is this the site's owner". The owner lock and the menu link both use it. */
+export function isSiteOwner(user: { role: string; unionId: string } | null | undefined): boolean {
+  return !!user && user.role === "admin" && !!env.ownerUnionId && user.unionId === env.ownerUnionId;
+}
+
 /**
  * Only the site's owner: an administrator whose Google account is the one named
  * in OWNER_GOOGLE_SUB. Another administrator, if one ever exists, is refused,
  * and so is everyone when OWNER_GOOGLE_SUB is not set.
  */
 export const ownerQuery = adminQuery.use(async ({ ctx, next }) => {
-  if (!env.ownerUnionId || ctx.user.unionId !== env.ownerUnionId) {
+  if (!isSiteOwner(ctx.user)) {
     throw new TRPCError({ code: "FORBIDDEN", message: ErrorMessages.insufficientRole });
   }
   ctx.resHeaders.set("Cache-Control", "no-store");

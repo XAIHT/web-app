@@ -74,6 +74,10 @@ reports. Only the account whose Google `sub` equals `OWNER_GOOGLE_SUB` can read 
 procedures behind it answer `UNAUTHORIZED` without a session and `FORBIDDEN` for every other
 account, administrators included.
 
+The site menu shows a **Visits** link to that account only. `auth.me` answers `isOwner`, decided
+by `isSiteOwner` in `api/middleware.ts` (the same test the three procedures use), and
+`src/components/Navigation.tsx` draws the link only when it is true.
+
 | Data on the page | Where it is taken from |
 |---|---|
 | Requests, IP addresses, paths, status codes, bytes, referrers, user agents | nginx access log, `/var/log/nginx/access.log*` on the server (14 days), read by `api/lib/access-log.ts` |

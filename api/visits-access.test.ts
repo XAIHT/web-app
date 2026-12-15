@@ -6,6 +6,7 @@ import path from "node:path";
 import { SITE_PAGES } from "@contracts/analytics";
 import type { User } from "../db/schema";
 import { analyticsRouter } from "./analytics-router";
+import { authRouter } from "./auth-router";
 import { env } from "./lib/env";
 
 const OWNER_SUB = "google-owner";
@@ -72,6 +73,31 @@ describe("visit data is for the owner only", () => {
   it("refuses a day or a range that is not well formed", async () => {
     await expect(caller(owner).accesses({ day: "14/12/2026" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
     await expect(caller(owner).googleReports({ range: "century" as never })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  });
+});
+
+describe("the Visits link in the site menu", () => {
+  const me = (who: User) => authRouter.createCaller(context(who)).me();
+
+  it("is offered to the owner and to nobody else", async () => {
+    expect((await me(owner)).isOwner).toBe(true);
+    expect((await me(otherAdmin)).isOwner).toBe(false);
+    expect((await me(member)).isOwner).toBe(false);
+    expect((await me(user(5, OWNER_SUB, "user"))).isOwner).toBe(false);
+  });
+
+  it("is offered to nobody when the owner is not named on the server", async () => {
+    env.ownerUnionId = "";
+    expect((await me(owner)).isOwner).toBe(false);
+    expect((await me(user(4, "", "admin"))).isOwner).toBe(false);
+  });
+
+  it("is drawn only behind that answer, in both languages", () => {
+    const read = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
+    expect(read("../src/components/Navigation.tsx")).toContain('{user?.isOwner && <Link to="/visits"');
+    const texts = read("../src/i18n/translations.ts");
+    expect(texts).toContain("visits: 'Visits',");
+    expect(texts).toContain("visits: 'Visitas',");
   });
 });
 

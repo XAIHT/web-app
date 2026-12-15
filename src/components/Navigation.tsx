@@ -67,6 +67,8 @@ export default function Navigation({ dark = false }: NavigationProps) {
       <Link to="/tlachihuani" onClick={closeMenu} className={`nav-link ${isTlachihuani ? 'active' : ''}`} aria-current={isTlachihuani ? 'page' : undefined}>Tlachihuani</Link>
       {isAuthenticated && <Link to="/tlamatini-rc" onClick={closeMenu}
         className={`nav-link ${location.pathname === '/tlamatini-rc' ? 'active' : ''}`}>{t.nav.remote}</Link>}
+      {user?.isOwner && <Link to="/visits" onClick={closeMenu}
+        className={`nav-link ${location.pathname === '/visits' ? 'active' : ''}`}>{t.nav.visits}</Link>}
     </>
   );
   const account = isAuthenticated && user ? (

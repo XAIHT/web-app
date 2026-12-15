@@ -1,10 +1,11 @@
 import * as cookie from "cookie";
 import { Session } from "@contracts/constants";
 import { getSessionCookieOptions } from "./lib/cookies";
-import { createRouter, authedQuery } from "./middleware";
+import { createRouter, authedQuery, isSiteOwner } from "./middleware";
 
 export const authRouter = createRouter({
-  me: authedQuery.query((opts) => opts.ctx.user),
+  // isOwner only decides whether the menu shows the Visits link. The data itself is locked by ownerQuery.
+  me: authedQuery.query(({ ctx }) => ({ ...ctx.user, isOwner: isSiteOwner(ctx.user) })),
   logout: authedQuery.mutation(async ({ ctx }) => {
     const opts = getSessionCookieOptions(ctx.req.headers);
     ctx.resHeaders.append(
