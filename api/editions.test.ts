@@ -63,6 +63,19 @@ describe('language selects the application edition', () => {
     expect(translations[lang].edition.source).toContain(lang.toUpperCase());
   });
 
+  it('uses the installer edition label next to download buttons only', () => {
+    const badge = readFileSync('src/components/EditionDetails.tsx', 'utf8');
+    expect(badge).toContain('forDownload ? edition.installerTag : edition.tag');
+    for (const component of ['AsciiIntro', 'EditionDetails', 'Footer']) {
+      const source = readFileSync(`src/components/${component}.tsx`, 'utf8');
+      expect(source).toContain('<EditionLabel forDownload />');
+      expect(source).toContain('href={edition.installerUrl}');
+    }
+    for (const page of ['Home', 'Launch', 'Tlamatini']) {
+      expect(readFileSync(`src/pages/${page}.tsx`, 'utf8')).toContain('<EditionLabel />');
+    }
+  });
+
   it('translates instructions without translating commands, models, or filenames', () => {
     const es = installationSteps('es');
     expect(es.install_tlamatini).toContain('Descarga Tlamatini en español');

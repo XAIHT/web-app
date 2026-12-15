@@ -2,9 +2,9 @@ import { Download, Code2, BookOpen, ExternalLink } from 'lucide-react';
 import { useEdition, useT } from '@/i18n/context';
 import './EditionDetails.css';
 
-export function EditionLabel() {
+export function EditionLabel({ forDownload = false }: { forDownload?: boolean }) {
   const edition = useEdition();
-  return <p className="edition-label"><span aria-hidden="true" />{edition.label} <span aria-hidden="true">/</span> {edition.tag}</p>;
+  return <p className="edition-label"><span aria-hidden="true" />{edition.label} <span aria-hidden="true">/</span> {forDownload ? edition.installerTag : edition.tag}</p>;
 }
 
 export default function EditionDetails() {
@@ -12,7 +12,7 @@ export default function EditionDetails() {
   const c = useT().edition;
   return (
     <div className="edition-details">
-      <EditionLabel />
+      <EditionLabel forDownload />
       <h3>{c.title}</h3>
       <p>{c.description}</p>
       <div className="edition-actions">
