@@ -39,12 +39,19 @@ describe('language selects the application edition', () => {
     expect(e.repoUrl).toBe(base);
     expect(e.tag).toBe(`v${LATEST_RELEASE}`);
     expect(e.releaseUrl).toBe(`${base}/releases/tag/${e.tag}`);
-    expect(e.installerUrl).toBe(`${base}/releases/download/${e.tag}/${repository}_Release_${e.tag}_Win11x64.zip`);
+    expect(e.installerTag).toBe('v2.1.1');
+    expect(e.installerUrl).toBe(`${base}/releases/download/${e.installerTag}/${repository}_Release_${e.installerTag}_Win11x64.zip`);
     expect(e.sourceUrl).toBe(`${base}/archive/refs/tags/${e.tag}.zip`);
     expect(e.docsUrl).toBe(`${base}/blob/main/README.md`);
     expect(e.issuesUrl).toBe(`${base}/issues`);
     const steps = installationSteps(lang);
-    expect(e.checksumUrl).toBe(`${e.installerUrl}.sha256`);
+    expect(e.checksumUrl).toBe(`/downloads/${e.installerName}.sha256`);
+    const digest = lang === 'en'
+      ? '5efdc942524e454c3211d459808d78e835834916b7be127878eef16ebb0edc8d'
+      : '775238ceee0e2257a51292e43244fa75d81f8e94a93d63e3298a4a63b54a3282';
+    expect(readFileSync(`public${e.checksumUrl}`, 'utf8')).toBe(`${digest}  ${e.installerName}\n`);
+    expect(translations[lang].edition.download).toContain(e.installerTag);
+    expect(translations[lang].edition.description).toContain(e.installerTag);
     expect(steps.install_tlamatini).toContain(`](${e.installerUrl})`);
     expect(steps.install_tlamatini).toContain(`](${e.checksumUrl})`);
     expect(steps.install_tlamatini).not.toContain(e.sourceUrl);

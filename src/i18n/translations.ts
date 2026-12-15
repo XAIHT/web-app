@@ -25,8 +25,8 @@ const en = {
   edition: {
     selector: 'Website language and Tlamatini edition',
     title: 'Tlamatini. In your language.',
-    description: `Tlamatini ${editions.en.version} is the latest release. Type or speak to her. She can tell how each request and correction arrived. In Voice Mode, interrupt her or use Steer to guide her while she works. Setup installs exactly where you choose, and Abort installation undoes every change. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
-    download: 'Download Windows · EN',
+    description: `See the Tlamatini ${editions.en.tag} release notes. The Windows installer offered here is temporarily ${editions.en.installerTag}. Type or speak to her. She can tell how each request and correction arrived. In Voice Mode, interrupt her or use Steer to guide her while she works. Setup installs exactly where you choose, and Abort installation undoes every change. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
+    download: `Download Windows · EN · ${editions.en.installerTag}`,
     source: 'Source ZIP · EN',
     guide: 'English guide',
     release: 'Release notes',
@@ -80,7 +80,7 @@ const en = {
       { key: 'M', action: 'Mute or unmute your microphone' },
       { key: 'Space', action: 'Skip what she is saying' },
     ],
-    download: `Download English ${editions.en.tag}`,
+    download: `Download English ${editions.en.installerTag}`,
     guide: 'Read the Voice Mode guide',
     requirement: `Included in ${editions.en.tag} | Windows 11 x64 | Uses the microphone of the device showing the page (localhost or HTTPS)`,
   },
@@ -93,7 +93,7 @@ const en = {
     imageLabel: 'Inside Tlamatini',
     enlarge: 'Enlarge Live Editor screenshot',
     close: 'Close screenshot',
-    download: `Download English ${editions.en.tag}`,
+    download: `Download English ${editions.en.installerTag}`,
     explore: 'Discover Terminater',
     requirement: `Included in ${editions.en.tag} | Windows 11 x64`,
     views: [
@@ -122,7 +122,7 @@ const en = {
     imageLabel: 'Inside Tlamatini',
     enlarge: 'Enlarge product screenshot',
     close: 'Close screenshot',
-    download: `Download English ${editions.en.tag}`,
+    download: `Download English ${editions.en.installerTag}`,
     explore: 'Explore the whole platform',
     requirement: 'Windows 11 x64',
     views: [
@@ -566,7 +566,7 @@ const en = {
     installation: {
       label: 'Quick Start',
       title: 'Installation',
-      desc: `Get Tlamatini ${editions.en.tag} ready on Windows 11 x64 in five steps. Her installer includes Python. Have an internet connection and your Ollama account ready for the default cloud models. Follow the video or work through the guide below, then choose a guided example from the prompt catalog.`,
+      desc: `Get Tlamatini ${editions.en.installerTag} ready on Windows 11 x64 in five steps. Her installer includes Python. Have an internet connection and your Ollama account ready for the default cloud models. Follow the video or work through the guide below, then choose a guided example from the prompt catalog.`,
       developer: 'For developers: run from source instead',
       optionalTorrenter: 'Optional: set up Torrenter downloads',
       steps: [
@@ -784,8 +784,8 @@ const es: Translations = {
   edition: {
     selector: 'Idioma del sitio y edición de Tlamatini',
     title: 'Tlamatini. Ahora también en español.',
-    description: `Tlamatini ${editions.es.version} es la última versión publicada. Háblale o escríbele. Ella distingue cómo llegó cada petición y cada corrección. En el Modo de voz puedes interrumpirla o usar Guiar mientras trabaja. La instalación va justo donde eliges y Abortar instalación deshace cada cambio. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
-    download: 'Descargar Windows · ES',
+    description: `Consulta las notas de Tlamatini ${editions.es.tag}. El instalador de Windows de esta página es temporalmente ${editions.es.installerTag}. Háblale o escríbele. Ella distingue cómo llegó cada petición y cada corrección. En el Modo de voz puedes interrumpirla o usar Guiar mientras trabaja. La instalación va justo donde eliges y Abortar instalación deshace cada cambio. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
+    download: `Descargar Windows · ES · ${editions.es.installerTag}`,
     source: 'Código ZIP · ES',
     guide: 'Guía en español',
     release: 'Notas de la versión',
@@ -839,7 +839,7 @@ const es: Translations = {
       { key: 'M', action: 'Silencia o activa tu micrófono' },
       { key: 'Espacio', action: 'Salta lo que está diciendo' },
     ],
-    download: `Descargar español ${editions.es.tag}`,
+    download: `Descargar español ${editions.es.installerTag}`,
     guide: 'Lee la guía del Modo de voz',
     requirement: `Incluido en ${editions.es.tag} | Windows 11 x64 | Usa el micrófono del equipo que muestra la página (localhost o HTTPS)`,
   },
@@ -852,7 +852,7 @@ const es: Translations = {
     imageLabel: 'Dentro de Tlamatini',
     enlarge: 'Ampliar captura de Live Editor',
     close: 'Cerrar captura',
-    download: `Descargar español ${editions.es.tag}`,
+    download: `Descargar español ${editions.es.installerTag}`,
     explore: 'Descubre Terminater',
     requirement: `Incluido en ${editions.es.tag} | Windows 11 x64`,
     views: [
@@ -881,7 +881,7 @@ const es: Translations = {
     imageLabel: 'Dentro de Tlamatini',
     enlarge: 'Ampliar captura del producto',
     close: 'Cerrar captura',
-    download: `Descargar español ${editions.es.tag}`,
+    download: `Descargar español ${editions.es.installerTag}`,
     explore: 'Explora toda la plataforma',
     requirement: 'Windows 11 x64',
     views: [
@@ -1378,7 +1378,7 @@ const es: Translations = {
     installation: {
       label: 'Inicio Rápido',
       title: 'Instalación',
-      desc: `Prepara Tlamatini en español ${editions.es.tag} en Windows 11 x64 con cinco pasos. Su instalador incluye Python. Ten a mano tu cuenta de Ollama y conexión a internet para los modelos predeterminados en la nube. Sigue el video o esta guía y elige un ejemplo guiado del catálogo de prompts.`,
+      desc: `Prepara Tlamatini en español ${editions.es.installerTag} en Windows 11 x64 con cinco pasos. Su instalador incluye Python. Ten a mano tu cuenta de Ollama y conexión a internet para los modelos predeterminados en la nube. Sigue el video o esta guía y elige un ejemplo guiado del catálogo de prompts.`,
       developer: 'Para desarrolladores: ejecutar desde el código',
       optionalTorrenter: 'Opcional: configurar descargas con Torrenter',
       steps: [

@@ -17,7 +17,7 @@ describe('Voice Mode showcase', () => {
     const copy = translations[lang].voiceMode;
     const other = translations[lang === 'en' ? 'es' : 'en'].voiceMode;
     expect(copy.label).toContain(editions[lang].tag);
-    expect(copy.download).toContain(editions[lang].tag);
+    expect(copy.download).toContain(editions[lang].installerTag);
     expect(copy.requirement).toContain(editions[lang].tag);
     expect(copy.script.map(line => [line.who, line.state])).toEqual(other.script.map(line => [line.who, line.state]));
     expect(new Set(copy.script.map(line => line.state))).toEqual(new Set(['listening', 'speaking', 'paused', 'stopped']));

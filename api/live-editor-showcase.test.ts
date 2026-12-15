@@ -37,7 +37,7 @@ describe('Live Editor showcase', () => {
     expect(copy.benefits[2].desc).toMatch(/all dirty tabs and pending saves|todas las pestañas modificadas y guardados pendientes/);
     expect(copy.benefits[2].desc).toMatch(/Save before leaving|Guarda antes de salir/);
     expect(copy.benefits[2].desc).toMatch(/browser limits|límites del navegador/);
-    expect(copy.download).toContain(editions[lang].tag);
+    expect(copy.download).toContain(editions[lang].installerTag);
   });
 
   it('reuses the established gallery, accessible tabs and modal pattern', () => {

@@ -19,6 +19,7 @@ export default function EditionDetails() {
         <a className="xaiht-btn xaiht-btn-filled" href={edition.installerUrl}>
           <Download size={17} aria-hidden="true" />{c.download}
         </a>
+        <a href={edition.checksumUrl}>SHA-256 · {edition.installerTag}</a>
         <a className="xaiht-btn xaiht-btn-outline" href={edition.sourceUrl}>
           <Code2 size={17} aria-hidden="true" />{c.source}
         </a>
@@ -32,7 +33,7 @@ export default function EditionDetails() {
       <a className="edition-repository" href={edition.repoUrl} target="_blank" rel="noopener noreferrer">
         XAIHT / {edition.repository}<ExternalLink size={13} aria-hidden="true" />
       </a>
-      <p className="edition-platform">Windows 11 x64 · ZIP · {edition.tag}</p>
+      <p className="edition-platform">Windows 11 x64 · ZIP · {edition.installerTag}</p>
     </div>
   );
 }
