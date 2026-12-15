@@ -53,7 +53,7 @@ RestartSec=10
 ExecStartPre=-/usr/bin/docker stop xaiht-app
 ExecStartPre=-/usr/bin/docker rm xaiht-app
 ExecStartPre=/usr/bin/docker pull ${IMAGE}
-ExecStart=/usr/bin/docker run --rm --name xaiht-app --network host --env-file /etc/xaiht/app.env ${IMAGE}
+ExecStart=/usr/bin/docker run --rm --name xaiht-app --network host --env-file /etc/xaiht/app.env -v /var/log/nginx:/var/log/nginx:ro ${IMAGE}
 ExecStop=/usr/bin/docker stop xaiht-app
 
 [Install]

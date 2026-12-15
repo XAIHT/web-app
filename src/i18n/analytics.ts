@@ -43,7 +43,7 @@ export const analyticsCopy: Record<Lang, AnalyticsCopy> = {
     footer: { cookies: 'Cookie settings', privacy: 'Privacy' },
     notice: {
       title: 'Privacy notice',
-      intro: 'xaiht.org is run by XAIHT. This notice explains the optional Google Analytics measurement on this website.',
+      intro: 'xaiht.org is run by XAIHT. This notice explains the optional Google Analytics measurement and the server records of this website.',
       sections: [
         {
           heading: 'What is measured, only after you accept',
@@ -84,6 +84,14 @@ export const analyticsCopy: Record<Lang, AnalyticsCopy> = {
           ],
         },
         {
+          heading: 'Server records',
+          items: [
+            'Like every web server, ours writes one line for each request: the internet address (IP), the time, the page asked for, the answer and the browser name. This happens whether or not you accept analytics.',
+            'These records are kept for 14 days and only the site administrator can read them. They are used to count visits and to keep the site secure.',
+            'They are not shared with Google or with anyone else.',
+          ],
+        },
+        {
           heading: 'Your choice',
           items: [
             'Change it at any time with Cookie settings at the bottom of the page. Declining deletes the analytics cookies.',
@@ -113,7 +121,7 @@ export const analyticsCopy: Record<Lang, AnalyticsCopy> = {
     footer: { cookies: 'Configuración de cookies', privacy: 'Privacidad' },
     notice: {
       title: 'Aviso de privacidad',
-      intro: 'xaiht.org es operado por XAIHT. Este aviso explica la medición opcional con Google Analytics en este sitio web.',
+      intro: 'xaiht.org es operado por XAIHT. Este aviso explica la medición opcional con Google Analytics y los registros del servidor de este sitio web.',
       sections: [
         {
           heading: 'Qué se mide, solo si aceptas',
@@ -151,6 +159,14 @@ export const analyticsCopy: Record<Lang, AnalyticsCopy> = {
               label: 'Cómo usa Google los datos de los sitios que usan sus servicios',
             },
             'Los informes se conservan durante el periodo elegido en Google Analytics, como máximo 14 meses.',
+          ],
+        },
+        {
+          heading: 'Registros del servidor',
+          items: [
+            'Como todo servidor web, el nuestro escribe una línea por cada solicitud: la dirección de internet (IP), la hora, la página solicitada, la respuesta y el nombre del navegador. Esto ocurre aceptes o no la analítica.',
+            'Estos registros se conservan 14 días y solo el administrador del sitio puede leerlos. Se usan para contar las visitas y mantener seguro el sitio.',
+            'No se comparten con Google ni con nadie más.',
           ],
         },
         {

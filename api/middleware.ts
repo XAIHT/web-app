@@ -43,6 +43,19 @@ function requireRole(role: string) {
 export const authedQuery = t.procedure.use(requireAuth);
 export const adminQuery = authedQuery.use(requireRole("admin"));
 
+/**
+ * Only the site's owner: an administrator whose Google account is the one named
+ * in OWNER_GOOGLE_SUB. Another administrator, if one ever exists, is refused,
+ * and so is everyone when OWNER_GOOGLE_SUB is not set.
+ */
+export const ownerQuery = adminQuery.use(async ({ ctx, next }) => {
+  if (!env.ownerUnionId || ctx.user.unionId !== env.ownerUnionId) {
+    throw new TRPCError({ code: "FORBIDDEN", message: ErrorMessages.insufficientRole });
+  }
+  ctx.resHeaders.set("Cache-Control", "no-store");
+  return next();
+});
+
 export const requireSameOrigin = t.middleware(async ({ ctx, next }) => {
   const expected = new URL(env.publicBaseUrl || ctx.req.url).origin;
   if (ctx.req.method !== "POST" || ctx.req.headers.get("origin") !== expected || ctx.req.headers.get("sec-fetch-site") === "cross-site")

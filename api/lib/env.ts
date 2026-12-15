@@ -37,4 +37,13 @@ export const env = {
   // Optional read-only GitHub token. Without it the download counts still work
   // under GitHub's anonymous limit (60 requests per hour per server address).
   githubToken: (process.env.GITHUB_TOKEN ?? "").trim(),
+
+  // Owner-only /visits page. The folder with the web server's access log
+  // (nginx "combined" format); the container must be able to read it.
+  accessLogDir: (process.env.ACCESS_LOG_DIR ?? "").trim() || "/var/log/nginx",
+
+  // Optional, for the Google Analytics section of /visits: the numeric GA4
+  // property ID and the base64 of a read-only service account's JSON key.
+  gaPropertyId: (process.env.GA_PROPERTY_ID ?? "").trim(),
+  gaServiceAccountKeyB64: (process.env.GA_SERVICE_ACCOUNT_KEY_B64 ?? "").trim(),
 };

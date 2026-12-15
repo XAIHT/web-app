@@ -1,7 +1,9 @@
 // Completed downloads counted by GitHub, for site administrators — XAIHT.
+import { Link } from 'react-router';
 import Navigation from '@/components/Navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/i18n/context';
+import { localizePath } from '@/i18n/editions';
 import { trpc } from '@/lib/trpc';
 
 const card = 'rounded-lg border border-[#222] bg-[#111] p-6';
@@ -12,6 +14,7 @@ const copy = {
     intro: 'Completed downloads of every published release file, as counted by GitHub.',
     note: 'GitHub counts every download of a release file, from this site or from anywhere else, including repeated downloads by the same person. It cannot tell a finished download from a cancelled one, and it does not count the automatic "Source code" archives. Visits and download clicks (tries) are in Google Analytics.',
     analytics: 'Open Google Analytics',
+    visits: 'All visits',
     loading: 'Reading GitHub…',
     forbidden: 'This page is only for site administrators.',
     failed: 'GitHub could not be read.',
@@ -34,6 +37,7 @@ const copy = {
     intro: 'Descargas completas de cada archivo de las versiones publicadas, según el conteo de GitHub.',
     note: 'GitHub cuenta cada descarga de un archivo de versión, desde este sitio o desde cualquier otro lugar, incluidas las descargas repetidas de una misma persona. No distingue una descarga terminada de una cancelada y no cuenta los archivos automáticos "Source code". Las visitas y los clics de descarga (intentos) están en Google Analytics.',
     analytics: 'Abrir Google Analytics',
+    visits: 'Todas las visitas',
     loading: 'Leyendo GitHub…',
     forbidden: 'Esta página es solo para los administradores del sitio.',
     failed: 'No se pudo leer GitHub.',
@@ -85,6 +89,7 @@ export default function DownloadStats() {
           <p className="mb-3 max-w-3xl text-[#999]">{c.intro}</p>
           <p className="mb-6 max-w-3xl text-sm text-[#888]" style={{ lineHeight: 1.6 }}>{c.note}</p>
           <div className="mb-8 flex flex-wrap items-center gap-3">
+            <Link to={localizePath('/visits', lang)} className="xaiht-btn xaiht-btn-outline">{c.visits}</Link>
             <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" className="xaiht-btn xaiht-btn-outline">{c.analytics}</a>
             {stats.data && (
               <button type="button" className="xaiht-btn xaiht-btn-outline" onClick={() => void stats.refetch()} disabled={stats.isFetching}>{c.refresh}</button>

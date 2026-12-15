@@ -569,6 +569,9 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `RC_MAX_MEMBERS` | — | Approved RC membership capacity; default `20`, valid range `1..100`. |
 | `GA_MEASUREMENT_ID` | — | Google Analytics 4 measurement ID (`G-…`). Empty = no analytics, no cookie banner, no cookies. See [docs/analytics.md](docs/analytics.md). |
 | `GITHUB_TOKEN` | — | Optional read-only token for the administrator page `/stats` (completed downloads counted by GitHub). |
+| `ACCESS_LOG_DIR` | `/var/log/nginx` | Folder with the web server's access logs, read by the owner page `/visits`. |
+| `GA_PROPERTY_ID` | — | Numeric Google Analytics 4 property ID for the Google sections of `/visits` (optional). |
+| `GA_SERVICE_ACCOUNT_KEY_B64` | — | Service-account JSON key as one line of base64, with the Viewer role on the property (optional). See [docs/analytics.md](docs/analytics.md). |
 
 <sub>* Required to exercise sign-in. The landing pages render without auth.</sub>
 

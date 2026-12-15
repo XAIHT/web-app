@@ -14,6 +14,8 @@ set -euo pipefail
 #     OWNER_GOOGLE_SUB='${OWNER_GOOGLE_SUB:-}' \
 #     GA_MEASUREMENT_ID='${GA_MEASUREMENT_ID:-}' \
 #     GITHUB_TOKEN='${GITHUB_TOKEN:-}' \
+#     GA_PROPERTY_ID='${GA_PROPERTY_ID:-}' \
+#     GA_SERVICE_ACCOUNT_KEY_B64='${GA_SERVICE_ACCOUNT_KEY_B64:-}' \
 #     bash ~/vm-update-env.sh"
 
 : "${DB_PASSWORD:?DB_PASSWORD env var is required}"
@@ -28,6 +30,9 @@ existing_value() {
 }
 GA_MEASUREMENT_ID="${GA_MEASUREMENT_ID:-$(existing_value GA_MEASUREMENT_ID)}"
 GITHUB_TOKEN="${GITHUB_TOKEN:-$(existing_value GITHUB_TOKEN)}"
+ACCESS_LOG_DIR="${ACCESS_LOG_DIR:-$(existing_value ACCESS_LOG_DIR)}"
+GA_PROPERTY_ID="${GA_PROPERTY_ID:-$(existing_value GA_PROPERTY_ID)}"
+GA_SERVICE_ACCOUNT_KEY_B64="${GA_SERVICE_ACCOUNT_KEY_B64:-$(existing_value GA_SERVICE_ACCOUNT_KEY_B64)}"
 
 # Reuse existing APP_SECRET if one is already set (otherwise generate fresh).
 # Rotating APP_SECRET invalidates every existing session.
@@ -58,6 +63,10 @@ OWNER_GOOGLE_SUB=${OWNER_GOOGLE_SUB}
 
 GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID}
 GITHUB_TOKEN=${GITHUB_TOKEN}
+
+ACCESS_LOG_DIR=${ACCESS_LOG_DIR}
+GA_PROPERTY_ID=${GA_PROPERTY_ID}
+GA_SERVICE_ACCOUNT_KEY_B64=${GA_SERVICE_ACCOUNT_KEY_B64}
 EOF
 
 sudo chmod 600 /etc/xaiht/app.env

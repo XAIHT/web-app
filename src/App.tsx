@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import TlamatiniRC from './pages/TlamatiniRC';
 import NotFound from './pages/NotFound';
 import DownloadStats from './pages/DownloadStats';
+import Visits from './pages/Visits';
 import AnalyticsConsent from './components/AnalyticsConsent';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/tlamatini-rc" element={<TlamatiniRC />} />
         <Route path="/stats" element={<DownloadStats />} />
+        <Route path="/visits" element={<Visits />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <AnalyticsConsent />
