@@ -67,7 +67,7 @@ describe('link classification', () => {
         params: {
           product: 'tlamatini',
           edition: lang,
-          version: edition.tag,
+          version: edition.installerTag,
           file_name: edition.installerName,
           download_type: 'installer',
           link_url: edition.installerUrl,

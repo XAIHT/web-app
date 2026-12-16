@@ -201,7 +201,7 @@ export default function AsciiIntro() {
       <div className="banner-edition">
         <div>
           <p className="banner-edition-name">Tlamatini</p>
-          <EditionLabel />
+          <EditionLabel forDownload />
         </div>
         <div className="banner-edition-actions">
           <a href={edition.installerUrl} className="xaiht-btn xaiht-btn-filled">

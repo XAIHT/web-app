@@ -33,7 +33,7 @@ export default function Footer() {
         <p className="text-[#888] mb-8 max-w-md mx-auto" style={{ fontSize: '1rem', lineHeight: 1.65 }}>
           {t.footer.ctaDesc}
         </p>
-        <div className="flex justify-center"><EditionLabel /></div>
+        <div className="flex justify-center"><EditionLabel forDownload /></div>
         <div className="flex items-center justify-center gap-4 flex-wrap">
           <a href={edition.installerUrl} className="xaiht-btn xaiht-btn-filled"><Download size={16} aria-hidden="true" />{t.edition.download}</a>
           <a

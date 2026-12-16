@@ -470,11 +470,11 @@ describe('Tlamatini current release website truth contract', () => {
     expect(developerInstallation('en')).toContain('python.exe -m pip install -r requirements.txt');
   });
 
-  it('keeps the published installer current without overstating the capabilities', () => {
+  it('labels the available installer without overstating the capabilities', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       expect(copy.tlamatini.hero.subtitle).toContain(editions[lang].tag);
-      expect(copy.tlamatini.installation.desc).toContain(editions[lang].tag);
+      expect(copy.tlamatini.installation.desc).toContain(editions[lang].installerTag);
       expect(copy.tlamatini.installation.desc).toContain('Windows 11 x64');
       expect(copy.tlamatini.hero.subtitle.endsWith(`| ${editions[lang].tag}`)).toBe(true);
       const packaging = copy.home.tools.items.find((tool) => tool.id === 'windows_delivery')?.desc ?? '';
@@ -569,7 +569,7 @@ describe('Tlamatini current release website truth contract', () => {
     }
   });
 
-  it('keeps one version consistent across the published release and source instructions', () => {
+  it('keeps the release notes and temporary installer distinct', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       expect(copy.home.overview.stats.version).toBe(lang === 'en' ? 'Version' : 'Versión');
@@ -579,14 +579,14 @@ describe('Tlamatini current release website truth contract', () => {
       expect(copy.tlamatini.hero.subtitle).not.toMatch(/Source|Installer|Código|Instalador/);
       expect(copy.footer.ctaDesc).toContain(editions[lang].tag);
       const install = copy.tlamatini.installation.desc;
-      expect(install).toContain(editions[lang].tag);
+      expect(install).toContain(editions[lang].installerTag);
       expect(install).toContain('Ollama');
       expect(installationSteps(lang).configure_models).toContain('Model Brain');
       expect(developerInstallation(lang)).toContain(editions[lang].sourceUrl);
-      expect(new Set(JSON.stringify(copy).match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
+      expect(new Set(JSON.stringify(copy).match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag, editions[lang].installerTag]));
     }
     const setup = Object.values(installationSteps('en')).join('\n');
-    expect(setup).toContain(`Tlamatini ${editions.en.tag} for Windows 11 x64`);
+    expect(setup).toContain(`Tlamatini ${editions.en.installerTag} for Windows 11 x64`);
     expect(setup).not.toContain('python -m venv');
     expect(developerInstallation('en')).toContain('Requires Python 3.12.10.');
     expect(setup).not.toMatch(/When published|earlier tag snapshot|Updates become available after publication/);

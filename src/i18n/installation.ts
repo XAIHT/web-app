@@ -5,7 +5,7 @@ import { tlachihuaniRelease } from '../lib/tlachihuani-release';
 export function installationSteps(lang: Lang): Record<string, string> {
   const edition = editions[lang];
   if (lang === 'en') return {
-    install_tlamatini: `1. [Download Tlamatini ${edition.tag} for Windows 11 x64](${edition.installerUrl}). Select **${edition.installerName}** and compare its SHA-256 with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
+    install_tlamatini: `1. [Download Tlamatini ${edition.installerTag} for Windows 11 x64](${edition.installerUrl}). Select **${edition.installerName}** and compare its SHA-256 with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
 2. Right-click the ZIP and choose **Extract All**. Open the extracted folder and keep **pkg.zip** beside **Installer.exe**.
 3. Open **Installer.exe**, choose your installation folder, review, and click **Install**. Tlamatini installs exactly in the folder you choose; **Abort installation** stops it and undoes every change. Python is included; you do not need to install it separately.
 4. Launch Tlamatini from her shortcut. If the browser does not open, visit [Tlamatini on this computer](http://127.0.0.1:8000/). Sign in with **user** / **changeme** and change the password immediately.
@@ -55,7 +55,7 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 Closing chat does not stop active downloads. **Remove record keeps files**; **Erase files** needs approval in XT. [Full Torrenter guide](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
   };
   return {
-    install_tlamatini: `1. [Descarga Tlamatini en español ${edition.tag} para Windows 11 x64](${edition.installerUrl}). Elige **${edition.installerName}** y compara su SHA-256 con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
+    install_tlamatini: `1. [Descarga Tlamatini en español ${edition.installerTag} para Windows 11 x64](${edition.installerUrl}). Elige **${edition.installerName}** y compara su SHA-256 con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
 2. Haz clic derecho en el ZIP y elige **Extraer todo**. Abre la carpeta extraída y conserva **pkg.zip** junto a **Installer.exe**.
 3. Abre **Installer.exe**, elige la carpeta de instalación, revisa y pulsa **Instalar**. Tlamatini se instala justo en la carpeta que elijas; **Abortar instalación** la detiene y deshace cada cambio. Python viene incluido; no necesitas instalarlo por separado.
 4. Inicia Tlamatini desde su acceso directo. Si el navegador no se abre, visita [Tlamatini en este equipo](http://127.0.0.1:8000/). Entra con **user** / **changeme** y cambia la contraseña de inmediato.
