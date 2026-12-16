@@ -39,7 +39,7 @@ This checkout is the **XAIHT website**, built with React 19, Hono, tRPC and MySQ
 
 ## Website agent catalog · 14 December 2026
 
-Both Tlamatini editions are at **2.2.0**. Tlachihuani is at **1.5.2**. [Current website notes](docs/tlamatini-2.2.0.md) cover the four firmware agents, installer names and matching checksums.
+Both Tlamatini editions are at **2.2.0**. Tlachihuani is at **1.7.1**. [Current website notes](docs/tlamatini-2.2.0.md) cover the four firmware agents, installer names and matching checksums.
 
 The [current inventory](README.md#local-file-protection) has 93 workflow agents, 74 chat launchers, 117 built-in tools and 29 skills. Keep the six file agents separate from LegacyBufferKeys and the two older buffer tools. Update both languages in `src/i18n/translations.ts`, the Home and Launch counts and `api/tlamatini-content.test.ts` together. The desktop notes below are historical.
 
