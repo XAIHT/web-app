@@ -105,6 +105,12 @@ describe('link classification', () => {
     expect(link?.params.link_url).toBe(`${ES}/issues/new`);
   });
 
+  it('does not count checksum requests as installer downloads', () => {
+    for (const edition of Object.values(editions)) {
+      expect(classifyLink(new URL(edition.checksumUrl, 'https://xaiht.org').href)).toBeNull();
+    }
+  });
+
   it('ignores every other link', () => {
     expect(classifyLink('https://xaiht.org/tlamatini')).toBeNull();
     expect(classifyLink('/tlachihuani')).toBeNull();

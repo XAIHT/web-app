@@ -47,7 +47,7 @@ describe('language selects the application edition', () => {
     expect(e.docsUrl).toBe(`${base}/blob/main/README.md`);
     expect(e.issuesUrl).toBe(`${base}/issues`);
     const steps = installationSteps(lang);
-    expect(e.checksumUrl).toBe(`${e.installerUrl}.sha256`);
+    expect(e.checksumUrl).toBe(`/api/downloads/${repository}_Release_v${LATEST_RELEASE}_Win11x64.zip.sha256`);
     expect(translations[lang].edition.description).not.toMatch(/temporarily|temporalmente/i);
     expect(translations[lang].edition.download).toContain(e.installerTag);
     expect(translations[lang].edition.description).toContain(e.installerTag);

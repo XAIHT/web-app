@@ -11,6 +11,7 @@ import {
 } from "./kimi/auth";
 import { Paths } from "@contracts/constants";
 import { registerRcRoutes } from "./rc/http";
+import { registerInstallerChecksums } from "./installer-checksums";
 
 const app = new Hono<{ Bindings: HttpBindings }>();
 
@@ -27,6 +28,7 @@ app.use("/api/trpc/*", async (c) => {
 });
 // Tlamatini-RC: Tlachihuani on a computer asks here for its messages.
 registerRcRoutes(app);
+registerInstallerChecksums(app, { token: env.githubToken });
 app.all("/api/*", (c) => c.json({ error: "Not Found" }, 404));
 
 export default app;

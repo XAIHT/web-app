@@ -34,8 +34,8 @@ export const env = {
   // empty or malformed the site loads no analytics and shows no cookie banner.
   gaMeasurementId: (process.env.GA_MEASUREMENT_ID ?? "").trim(),
 
-  // Optional read-only GitHub token. Without it the download counts still work
-  // under GitHub's anonymous limit (60 requests per hour per server address).
+  // The download counts and installer checksums share this optional read-only
+  // GitHub token. Without it, both use the server's anonymous request quota.
   githubToken: (process.env.GITHUB_TOKEN ?? "").trim(),
 
   // Owner-only /visits page. The folder with the web server's access log

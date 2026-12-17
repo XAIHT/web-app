@@ -14,7 +14,7 @@ function edition(repository: string, version: string, label: string, language: s
     repository, version, tag, label, language, repoUrl, installerTag, installerName,
     releaseUrl: `${repoUrl}/releases/tag/${tag}`,
     installerUrl,
-    checksumUrl: `${installerUrl}.sha256`,
+    checksumUrl: `/api/downloads/${installerName}.sha256`,
     sourceUrl: `${repoUrl}/archive/refs/tags/${tag}.zip`,
     sourceFolder: `${repository}-${version}`,
     docsUrl: `${repoUrl}/blob/main/README.md`,

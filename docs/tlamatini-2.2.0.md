@@ -25,6 +25,20 @@ Both editions update four existing hardware agents. The catalog still has 93 wor
 | English | [v2.2.0](https://github.com/XAIHT/Tlamatini/releases/tag/v2.2.0) | `Tlamatini_Release_v2.2.0_Win11x64.zip` |
 | Español | [v2.2.0](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.0) | `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip` |
 
-Each setup guide links to the ZIP and its `.zip.sha256` file in the same GitHub release. Use both files from a single public build. The language selector also switches the source archive and repository. Keep filenames and capitalization intact.
+Publish each Windows ZIP with the exact filename above. The site generates its
+`.zip.sha256` file on request using the SHA-256 digest GitHub records for that
+asset. No separate checksum upload is required. The language selector switches
+the installer, checksum, source archive and repository together.
+
+The server looks up the edition's published tag and checks for one completed,
+nonempty ZIP matching both the name and GitHub download URL. It returns one
+line containing the lowercase digest, two spaces, the ZIP filename and a final
+line feed. Compare it with the SHA-256 of the ZIP you built. This verifies
+integrity against GitHub's copy and does not authenticate the publisher.
+
+The server caches each digest for five minutes. If GitHub is unavailable or the
+release data fails validation, the site sends HTTP 503 with a localized message
+and retries on demand after three minutes. It never serves an expired digest
+when a refresh fails. The installer link goes directly to GitHub throughout.
 
 [Tlachihuani 1.8.0](tlachihuani-website.md) is the optional Windows companion. Its [SHA-256 file](../public/downloads/Tlachihuani_Release_v1.8.0_Win11x64.zip.sha256) matches the published Windows ZIP. The [13 December notes](tlamatini-2.1.1.md) cover HandGI upgrades and how Tlamatini distinguishes typed and spoken input.

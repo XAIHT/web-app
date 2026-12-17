@@ -96,10 +96,11 @@ and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 The English and Spanish Tlamatini download controls use their respective **v2.2.0**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, SHA-256 file, tagged source ZIP and guide.
-Changing the website language changes these destinations together. Each checksum
-is a GitHub asset next to its ZIP, with `.sha256` appended. Before deploying a
-version change, confirm that Ángela has published both pairs and that the ZIPs
-match their checksums. See the [asset names](docs/tlamatini-2.2.0.md#windows-11-x64).
+Changing the website language changes these destinations together. Ángela only
+needs to upload each Windows ZIP to its matching GitHub release. The site builds
+the `.zip.sha256` download from GitHub's SHA-256 digest for that exact ZIP.
+Before deploying a version change, compare both generated files with locally
+computed hashes of the [public ZIPs](docs/tlamatini-2.2.0.md#windows-11-x64).
 
 ### Approved Google users and remote access
 
@@ -508,6 +509,7 @@ Three full-viewport, GPU/canvas backgrounds ship as components and need **no bin
 GET  /api/oauth/start      → begin Google OAuth (redirect to Google)
 GET  /api/oauth/callback   → exchange code, set session, redirect to /
 ALL  /api/trpc/*           → tRPC fetch handler (appRouter)
+GET  /api/downloads/<installer>.sha256 → checksum for either current Tlamatini ZIP
 *    /api/*                → 404
 ```
 
@@ -571,7 +573,7 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on sign-in. |
 | `RC_MAX_MEMBERS` | — | Approved RC membership capacity; default `20`, valid range `1..100`. |
 | `GA_MEASUREMENT_ID` | — | Google Analytics 4 measurement ID (`G-…`). Empty = no analytics, no cookie banner, no cookies. See [docs/analytics.md](docs/analytics.md). |
-| `GITHUB_TOKEN` | — | Optional read-only token for the administrator page `/stats` (completed downloads counted by GitHub). |
+| `GITHUB_TOKEN` | — | Optional read-only GitHub token shared by `/stats` and the Tlamatini checksum endpoints. |
 | `ACCESS_LOG_DIR` | `/var/log/nginx` | Folder with the web server's access logs, read by the owner page `/visits`. |
 | `GA_PROPERTY_ID` | — | Numeric Google Analytics 4 property ID for the Google sections of `/visits` (optional). |
 | `GA_SERVICE_ACCOUNT_KEY_B64` | — | Service-account JSON key as one line of base64, with the Viewer role on the property (optional). See [docs/analytics.md](docs/analytics.md). |

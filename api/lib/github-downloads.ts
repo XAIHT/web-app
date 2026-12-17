@@ -125,6 +125,16 @@ function describeFailure(response: Response): string {
   return `GitHub answered with status ${response.status}.`;
 }
 
+export function githubApiHeaders(token?: string) {
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "xaiht-web",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
+
 export function createDownloadStatsSource(options: DownloadStatsOptions = {}) {
   const fetchImpl = options.fetch ?? globalThis.fetch.bind(globalThis);
   const now = options.now ?? Date.now;
@@ -133,12 +143,7 @@ export function createDownloadStatsSource(options: DownloadStatsOptions = {}) {
   const timeoutMs = options.timeoutMs ?? 10 * 1000;
   const maxPages = options.maxPages ?? 10;
 
-  const headers: Record<string, string> = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "xaiht-web",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
-  if (options.token) headers.Authorization = `Bearer ${options.token}`;
+  const headers = githubApiHeaders(options.token);
 
   let cached: DownloadStats | null = null;
   let cachedAt = Number.NEGATIVE_INFINITY;
