@@ -1,6 +1,7 @@
 import type { Env, Hono } from "hono";
 import { z } from "zod";
 import { editions } from "@/i18n/editions";
+import { tlachihuaniRelease } from "@/lib/tlachihuani-release";
 import { githubApiHeaders } from "./lib/github-downloads";
 
 const releaseSchema = z.object({
@@ -33,7 +34,7 @@ export function registerInstallerChecksums<E extends Env>(app: Hono<E>, options:
   const headers = githubApiHeaders(options.token);
 
   // The website selects both upstream resources. Visitor input never reaches GitHub.
-  for (const [lang, edition] of Object.entries(editions)) {
+  for (const [lang, edition] of Object.entries({ ...editions, companion: tlachihuaniRelease })) {
     const { repository, tag, installerName, installerUrl, checksumUrl } = edition;
     const url = `https://api.github.com/repos/XAIHT/${repository}/releases/tags/${tag}`;
     let cached: { digest: string | null; expires: number } | undefined;
@@ -68,7 +69,8 @@ export function registerInstallerChecksums<E extends Env>(app: Hono<E>, options:
       const digest = await getDigest();
       if (!digest) {
         c.header("Retry-After", String(RETRY_SECONDS));
-        return c.text(lang === "es"
+        const spanish = lang === "es" || (lang === "companion" && /^es\b/i.test(c.req.header("Accept-Language") ?? ""));
+        return c.text(spanish
           ? "No se pudo verificar la huella SHA-256 en GitHub. Vuelve a intentarlo en unos minutos."
           : "The SHA-256 checksum could not be verified on GitHub. Please try again in a few minutes.", 503);
       }

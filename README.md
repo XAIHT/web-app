@@ -509,7 +509,7 @@ Three full-viewport, GPU/canvas backgrounds ship as components and need **no bin
 GET  /api/oauth/start      → begin Google OAuth (redirect to Google)
 GET  /api/oauth/callback   → exchange code, set session, redirect to /
 ALL  /api/trpc/*           → tRPC fetch handler (appRouter)
-GET  /api/downloads/<installer>.sha256 → checksum for either current Tlamatini ZIP
+GET  /api/downloads/<installer>.sha256 → checksum for either Tlamatini edition or Tlachihuani
 *    /api/*                → 404
 ```
 
@@ -573,7 +573,7 @@ Copy `.env.example` → `.env`. Every variable is documented there; the essentia
 | `OWNER_GOOGLE_SUB` | — | Google `sub` of the account to auto-promote to `admin` on sign-in. |
 | `RC_MAX_MEMBERS` | — | Approved RC membership capacity; default `20`, valid range `1..100`. |
 | `GA_MEASUREMENT_ID` | — | Google Analytics 4 measurement ID (`G-…`). Empty = no analytics, no cookie banner, no cookies. See [docs/analytics.md](docs/analytics.md). |
-| `GITHUB_TOKEN` | — | Optional read-only GitHub token shared by `/stats` and the Tlamatini checksum endpoints. |
+| `GITHUB_TOKEN` | — | Optional read-only GitHub token shared by `/stats` and all three Windows checksum endpoints. |
 | `ACCESS_LOG_DIR` | `/var/log/nginx` | Folder with the web server's access logs, read by the owner page `/visits`. |
 | `GA_PROPERTY_ID` | — | Numeric Google Analytics 4 property ID for the Google sections of `/visits` (optional). |
 | `GA_SERVICE_ACCOUNT_KEY_B64` | — | Service-account JSON key as one line of base64, with the Viewer role on the property (optional). See [docs/analytics.md](docs/analytics.md). |

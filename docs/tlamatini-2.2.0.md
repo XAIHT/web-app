@@ -41,4 +41,4 @@ release data fails validation, the site sends HTTP 503 with a localized message
 and retries on demand after three minutes. It never serves an expired digest
 when a refresh fails. The installer link goes directly to GitHub throughout.
 
-[Tlachihuani 1.8.0](tlachihuani-website.md) is the optional Windows companion. Its [SHA-256 file](../public/downloads/Tlachihuani_Release_v1.8.0_Win11x64.zip.sha256) matches the published Windows ZIP. The [13 December notes](tlamatini-2.1.1.md) cover HandGI upgrades and how Tlamatini distinguishes typed and spoken input.
+[Tlachihuani 1.8.0](tlachihuani-website.md) is the optional Windows companion. Its checksum uses the same GitHub lookup with Tlachihuani’s own release tag and ZIP name. The [13 December notes](tlamatini-2.1.1.md) cover HandGI upgrades and how Tlamatini distinguishes typed and spoken input.

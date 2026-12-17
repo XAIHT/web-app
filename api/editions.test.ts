@@ -65,9 +65,8 @@ describe('language selects the application edition', () => {
   it('links both languages to the verified Tlachihuani checksum', () => {
     const { version, checksumUrl } = tlachihuaniRelease;
     const name = `Tlachihuani_Release_v${version}_Win11x64.zip`;
-    const digest = 'c53b20f11c471966a6e290cd6f95c3c9978f69ff4b19de79bdbf6d0cb06f9f06';
-    expect(checksumUrl).toBe(`/downloads/${name}.sha256`);
-    expect(readFileSync(`public${checksumUrl}`, 'utf8').trimEnd()).toBe(`${digest}  ${name}`);
+    expect(checksumUrl).toBe(`/api/downloads/${name}.sha256`);
+    expect(tlachihuaniRelease.installerUrl).toBe(`https://github.com/XAIHT/Tlachihuani/releases/download/v${version}/${name}`);
     for (const lang of ['en', 'es'] as const) {
       expect(installationSteps(lang).configure_torrenter).toContain(`](${checksumUrl})`);
     }

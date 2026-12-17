@@ -128,6 +128,13 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
+The site serves `/api/downloads/Tlachihuani_Release_v1.8.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.8.0`.
+Both languages share the endpoint. When updating the version, verify the asset
+name and compare the result with a local SHA-256 calculation. No static checksum
+or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.2.0.md#windows-11-x64)
+apply to all three installers.
+
 On 7 December 2026, the public releases check of the former repository exposed v0.2.1
 but no v1.2.1 release asset. The neutral releases-index CTA deliberately avoids promising a nonexistent
 direct download. Recheck actual asset URLs before replacing it with a direct ZIP.

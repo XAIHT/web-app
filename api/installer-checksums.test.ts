@@ -1,12 +1,13 @@
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { editions } from "@/i18n/editions";
+import { tlachihuaniRelease } from "@/lib/tlachihuani-release";
 import { registerInstallerChecksums } from "./installer-checksums";
 
 const { en, es } = editions;
 const digest = "aB09".repeat(16);
 
-function release(edition = en, hash = digest) {
+function release(edition: Pick<typeof en, "tag" | "installerName" | "installerUrl"> = en, hash = digest) {
   return {
     tag_name: edition.tag,
     published_at: "2026-12-17T12:00:00Z",
@@ -30,10 +31,10 @@ function server() {
   return { app, request, advance: (ms: number) => { time += ms; } };
 }
 
-describe("Tlamatini installer checksums", () => {
+describe("Windows installer checksums", () => {
   it("serves the exact checksum bytes for each edition from its own tagged release", async () => {
     const { app, request } = server();
-    for (const [edition, hash] of [[en, digest], [es, "f".repeat(64)]] as const) {
+    for (const [edition, hash] of [[en, digest], [es, "f".repeat(64)], [tlachihuaniRelease, "9".repeat(64)]] as const) {
       const metadata = release(edition, hash);
       request.mockResolvedValueOnce(Response.json({
         ...metadata, assets: [{ name: edition.installerName + ".sha256" }, ...metadata.assets],
@@ -56,7 +57,16 @@ describe("Tlamatini installer checksums", () => {
       expect(head.status).toBe(200);
       expect(await head.text()).toBe("");
     }
-    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenCalledTimes(3);
+  });
+
+  it("rejects a Tlamatini ZIP for the companion and returns a localized error", async () => {
+    const { app, request } = server();
+    request.mockResolvedValueOnce(Response.json({ ...release(), tag_name: tlachihuaniRelease.tag }));
+    const response = await app.request(tlachihuaniRelease.checksumUrl, { headers: { "Accept-Language": "es-MX" } });
+    expect(response.status).toBe(503);
+    expect(response.headers.get("content-disposition")).toBeNull();
+    expect(await response.text()).toContain("Vuelve a intentarlo");
   });
 
   it("never proxies unlisted filenames or writes", async () => {
