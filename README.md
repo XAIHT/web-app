@@ -95,8 +95,11 @@ and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
 The English and Spanish Tlamatini download controls use their respective **v2.2.0**
 Windows release assets. The installation section links directly to each
-edition's release notes, installer, tagged source ZIP, and guide. Changing the
-website language changes these destinations together.
+edition's release notes, installer, SHA-256 file, tagged source ZIP and guide.
+Changing the website language changes these destinations together. Each checksum
+is a GitHub asset next to its ZIP, with `.sha256` appended. Before deploying a
+version change, confirm that Ángela has published both pairs and that the ZIPs
+match their checksums. See the [asset names](docs/tlamatini-2.2.0.md#windows-11-x64).
 
 ### Approved Google users and remote access
 

@@ -25,6 +25,6 @@ Both editions update four existing hardware agents. The catalog still has 93 wor
 | English | [v2.2.0](https://github.com/XAIHT/Tlamatini/releases/tag/v2.2.0) | `Tlamatini_Release_v2.2.0_Win11x64.zip` |
 | Español | [v2.2.0](https://github.com/XAIHT/Tlamatini-Spanish/releases/tag/v2.2.0) | `Tlamatini-Spanish_Release_v2.2.0_Win11x64.zip` |
 
-Each setup guide links to the matching ZIP and a checksum with the same name followed by `.sha256`. The language selector also switches the source archive and repository. Keep filenames and capitalization intact.
+Each setup guide links to the ZIP and its `.zip.sha256` file in the same GitHub release. Use both files from a single public build. The language selector also switches the source archive and repository. Keep filenames and capitalization intact.
 
-[Tlachihuani 1.5.2](tlachihuani-website.md) remains the optional Windows companion. The [13 December notes](tlamatini-2.1.1.md) cover HandGI upgrades and how Tlamatini distinguishes typed and spoken input.
+[Tlachihuani 1.8.0](tlachihuani-website.md) is the optional Windows companion. Its [SHA-256 file](../public/downloads/Tlachihuani_Release_v1.8.0_Win11x64.zip.sha256) matches the published Windows ZIP. The [13 December notes](tlamatini-2.1.1.md) cover HandGI upgrades and how Tlamatini distinguishes typed and spoken input.

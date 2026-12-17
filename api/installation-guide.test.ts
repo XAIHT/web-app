@@ -52,7 +52,7 @@ describe('first-time installation guide', () => {
     expect(developer).toContain(editions[lang].sourceUrl);
     expect(developer).toContain('Python 3.12.10');
     expect(developer).toContain('python.exe Tlamatini/manage.py createsuperuser');
-    expect(developer).toContain(`$env:TLAMATINI_VERSION = '${editions[lang].version}'`);
+    expect(developer).toContain(`write_version_module(Path('Tlamatini/agent/_version.py'), '${editions[lang].version}')`);
     expect(installationSteps(lang).configure_torrenter).toMatch(/do not need it to start chatting|no lo necesitas para empezar a conversar/);
   });
 

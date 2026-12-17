@@ -197,7 +197,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(installation).toContain(edition.sourceUrl);
       expect(installation).toContain(edition.installerUrl);
       expect(installation).toContain(`cd ${edition.sourceFolder}`);
-      expect(installation).toContain('$env:TLAMATINI_VERSION');
+      expect(installation).not.toContain('$env:TLAMATINI_VERSION');
       expect(translations[lang].terminater.requirement).toBe('Windows 11 x64');
       expect(translations[lang].home.tools.items.find(item => item.id === 'browser_desktop')?.desc).toContain('Windows 11 x64');
     }
@@ -569,7 +569,7 @@ describe('Tlamatini current release website truth contract', () => {
     }
   });
 
-  it('keeps the release notes and temporary installer distinct', () => {
+  it('keeps release notes and Windows downloads on the same version', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       expect(copy.home.overview.stats.version).toBe(lang === 'en' ? 'Version' : 'Versión');
@@ -583,7 +583,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(install).toContain('Ollama');
       expect(installationSteps(lang).configure_models).toContain('Model Brain');
       expect(developerInstallation(lang)).toContain(editions[lang].sourceUrl);
-      expect(new Set(JSON.stringify(copy).match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag, editions[lang].installerTag]));
+      expect(new Set(JSON.stringify(copy).match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
     }
     const setup = Object.values(installationSteps('en')).join('\n');
     expect(setup).toContain(`Tlamatini ${editions.en.installerTag} for Windows 11 x64`);

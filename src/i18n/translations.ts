@@ -25,7 +25,7 @@ const en = {
   edition: {
     selector: 'Website language and Tlamatini edition',
     title: 'Tlamatini. In your language.',
-    description: `See the Tlamatini ${editions.en.tag} release notes. The Windows installer offered here is temporarily ${editions.en.installerTag}. Type or speak to her. She can tell how each request and correction arrived. In Voice Mode, interrupt her or use Steer to guide her while she works. Setup installs exactly where you choose, and Abort installation undoes every change. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
+    description: `Download Tlamatini ${editions.en.tag} for Windows 11 x64 and verify the ZIP with its SHA-256 file. Type or speak to her. She can tell how each request and correction arrived. In Voice Mode, interrupt her or use Steer to guide her while she works. Setup installs exactly where you choose, and Abort installation undoes every change. Keep up to 32 documents open, choose exactly which become chat context, and learn across files with Interactor. Get her English Windows installer, release notes, or complete guide.`,
     download: `Download Windows · EN · ${editions.en.installerTag}`,
     source: 'Source ZIP · EN',
     guide: 'English guide',
@@ -784,7 +784,7 @@ const es: Translations = {
   edition: {
     selector: 'Idioma del sitio y edición de Tlamatini',
     title: 'Tlamatini. Ahora también en español.',
-    description: `Consulta las notas de Tlamatini ${editions.es.tag}. El instalador de Windows de esta página es temporalmente ${editions.es.installerTag}. Háblale o escríbele. Ella distingue cómo llegó cada petición y cada corrección. En el Modo de voz puedes interrumpirla o usar Guiar mientras trabaja. La instalación va justo donde eliges y Abortar instalación deshace cada cambio. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
+    description: `Descarga Tlamatini ${editions.es.tag} para Windows 11 x64 y verifica el ZIP con su archivo SHA-256. Háblale o escríbele. Ella distingue cómo llegó cada petición y cada corrección. En el Modo de voz puedes interrumpirla o usar Guiar mientras trabaja. La instalación va justo donde eliges y Abortar instalación deshace cada cambio. Mantén hasta 32 documentos abiertos, elige cuáles forman el contexto del chat y aprende entre archivos con Interactor. Descarga su instalador en español, las notas de versión o la guía completa.`,
     download: `Descargar Windows · ES · ${editions.es.installerTag}`,
     source: 'Código ZIP · ES',
     guide: 'Guía en español',

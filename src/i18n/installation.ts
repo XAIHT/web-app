@@ -5,7 +5,7 @@ import { tlachihuaniRelease } from '../lib/tlachihuani-release';
 export function installationSteps(lang: Lang): Record<string, string> {
   const edition = editions[lang];
   if (lang === 'en') return {
-    install_tlamatini: `1. [Download Tlamatini ${edition.installerTag} for Windows 11 x64](${edition.installerUrl}). Select **${edition.installerName}** and compare its SHA-256 with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
+    install_tlamatini: `1. [Download Tlamatini ${edition.installerTag} for Windows 11 x64](${edition.installerUrl}). Compare the SHA-256 of **${edition.installerName}** with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
 2. Right-click the ZIP and choose **Extract All**. Open the extracted folder and keep **pkg.zip** beside **Installer.exe**.
 3. Open **Installer.exe**, choose your installation folder, review, and click **Install**. Tlamatini installs exactly in the folder you choose; **Abort installation** stops it and undoes every change. Python is included; you do not need to install it separately.
 4. Launch Tlamatini from her shortcut. If the browser does not open, visit [Tlamatini on this computer](http://127.0.0.1:8000/). Sign in with **user** / **changeme** and change the password immediately.
@@ -47,7 +47,7 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 [Model guide](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Canvas guide](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
     configure_torrenter: `Torrenter is optional: **you do not need it to start chatting**. It uses the separately installed **Tlachihuani Jobs and XT** companion.
 
-1. Download Tlachihuani's complete Windows installation ZIP from its [Windows releases](${tlachihuaniRelease.downloadUrl}). Verify its SHA-256, extract it, read **START-HERE.html**, and run **Installer.exe**. Services start **Stopped / Manual**; starting XT at sign-in starts only the tray icon.
+1. Download Tlachihuani's complete Windows installation ZIP from its [Windows releases](${tlachihuaniRelease.downloadUrl}). Verify its [SHA-256](${tlachihuaniRelease.checksumUrl}), extract it, read **START-HERE.html**, and run **Installer.exe**. Services start **Stopped / Manual**; starting XT at sign-in starts only the tray icon.
 2. Right-click **XT -> Start Services**, then open **Panels -> Torrenter Workspace** in Tlamatini. No pairing code is needed; use your normal account and enable Torrenter and Chat-Agent-Torrenter in Configure.
 3. Add a magnet or .torrent, inspect its metadata, choose files, and download. Extra metadata requests queue when all four slots are busy. Waiting is not completion.
 4. Check **Verified output** for the actual saved path and SHA-256. Files normally go to Windows Downloads/Torrenter, with this edition's content_generated/Torrenter as fallback. If both fail, delivery reports an error.
@@ -55,7 +55,7 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 Closing chat does not stop active downloads. **Remove record keeps files**; **Erase files** needs approval in XT. [Full Torrenter guide](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
   };
   return {
-    install_tlamatini: `1. [Descarga Tlamatini en español ${edition.installerTag} para Windows 11 x64](${edition.installerUrl}). Elige **${edition.installerName}** y compara su SHA-256 con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
+    install_tlamatini: `1. [Descarga Tlamatini en español ${edition.installerTag} para Windows 11 x64](${edition.installerUrl}). Compara el SHA-256 de **${edition.installerName}** con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
 2. Haz clic derecho en el ZIP y elige **Extraer todo**. Abre la carpeta extraída y conserva **pkg.zip** junto a **Installer.exe**.
 3. Abre **Installer.exe**, elige la carpeta de instalación, revisa y pulsa **Instalar**. Tlamatini se instala justo en la carpeta que elijas; **Abortar instalación** la detiene y deshace cada cambio. Python viene incluido; no necesitas instalarlo por separado.
 4. Inicia Tlamatini desde su acceso directo. Si el navegador no se abre, visita [Tlamatini en este equipo](http://127.0.0.1:8000/). Entra con **user** / **changeme** y cambia la contraseña de inmediato.
@@ -97,7 +97,7 @@ Usa **Step-by-Step** para avanzar con guía. El **micrófono junto a Enviar** di
 [Guía de modelos](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Guía del Canvas](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
     configure_torrenter: `Torrenter es opcional: **no lo necesitas para empezar a conversar**. Utiliza **Tlachihuani Jobs y XT**, un complemento que se instala por separado.
 
-1. Descarga el ZIP completo de Tlachihuani para Windows desde sus [versiones para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el SHA-256, extrae todo, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**; iniciar XT con Windows sólo abre el icono de la bandeja.
+1. Descarga el ZIP completo de Tlachihuani para Windows desde sus [versiones para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el [SHA-256](${tlachihuaniRelease.checksumUrl}), extrae todo, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**; iniciar XT con Windows sólo abre el icono de la bandeja.
 2. Haz clic derecho en **XT -> Start Services** y abre **Paneles -> Descargas de Torrenter** en Tlamatini. Sin código de vinculación: usa tu cuenta habitual y activa Torrenter y Chat-Agent-Torrenter en Configurar.
 3. Agrega un magnet o .torrent, revisa sus metadatos, elige archivos y descarga. Si las cuatro solicitudes de metadatos están ocupadas, las demás esperan en cola. Esperar no es completar.
 4. Revisa **Verified output** para conocer la ruta real y SHA-256. El destino habitual es Descargas de Windows/Torrenter, con content_generated/Torrenter de esta edición como alternativa. Si ambos destinos fallan, se informa del error.
@@ -109,21 +109,21 @@ Cerrar el chat no detiene descargas activas. **Remove record conserva archivos**
 export function developerInstallation(lang: Lang): string {
   const edition = editions[lang];
   const commands = `cd ${edition.sourceFolder}
-$env:TLAMATINI_VERSION = '${edition.version}'
 python -m venv venv
+.\\venv\\Scripts\\python.exe -c "from pathlib import Path; from Tlamatini.agent.version import write_version_module; write_version_module(Path('Tlamatini/agent/_version.py'), '${edition.version}')"
 .\\venv\\Scripts\\python.exe -m pip install -r requirements.txt
 .\\venv\\Scripts\\python.exe Tlamatini/manage.py migrate
 .\\venv\\Scripts\\python.exe Tlamatini/manage.py createsuperuser
 .\\venv\\Scripts\\python.exe Tlamatini/manage.py runserver --noreload`;
   return lang === 'en'
-    ? `This is an alternative for developers, not an extra installation step. Requires Python 3.12.10. [Download the ${edition.tag} source ZIP](${edition.sourceUrl}), extract it, then open PowerShell in its parent folder:
+    ? `This is an alternative for developers, not an extra installation step. Requires Python 3.12.10. [Download the ${edition.tag} source ZIP](${edition.sourceUrl}), extract it, then open PowerShell in its parent folder. The commands record the version in the extracted folder because the ZIP has no Git history.
 
 ~~~powershell
 ${commands}
 ~~~
 
 Open [Tlamatini](http://127.0.0.1:8000/) and sign in with the account you just created. Keep the terminal open. Continue with the same Ollama setup above. [Full installation and troubleshooting guide](${edition.docsUrl}#installation).`
-    : `Es una alternativa para desarrolladores, no un paso adicional. Requiere Python 3.12.10. [Descarga el ZIP de código ${edition.tag}](${edition.sourceUrl}), extráelo y abre PowerShell en la carpeta que lo contiene:
+    : `Es una alternativa para desarrolladores, no un paso adicional. Requiere Python 3.12.10. [Descarga el ZIP de código ${edition.tag}](${edition.sourceUrl}), extráelo y abre PowerShell en la carpeta que lo contiene. Los comandos guardan la versión en la carpeta extraída porque el ZIP no incluye el historial de Git.
 
 ~~~powershell
 ${commands}

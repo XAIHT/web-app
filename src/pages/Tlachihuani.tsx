@@ -81,6 +81,7 @@ export default function Tlachihuani() {
                 <p>{c.setup.intro}</p>
                 <div className="xt-actions">
                   <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}><Download size={17} aria-hidden="true" />{c.download}</a>
+                  <a href={tlachihuaniRelease.checksumUrl} className="xt-text-link" download>SHA-256 · v{tlachihuaniRelease.version}</a>
                 </div>
                 <p className="xt-requirement"><ShieldCheck size={16} aria-hidden="true" />{c.requirement}</p>
               </header>

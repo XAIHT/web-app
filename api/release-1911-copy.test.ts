@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 import { translations } from '@/i18n/translations';
 import { editions, LATEST_RELEASE } from '@/i18n/editions';
 import { installationSteps } from '@/i18n/installation';
 
 describe('current release copy and retained Prompt Flow contracts', () => {
-  it.each(['en', 'es'] as const)('distinguishes the documented release and temporary installer in %s', lang => {
+  it.each(['en', 'es'] as const)('keeps the Tlamatini copy and installer on one version in %s', lang => {
     const copy = translations[lang];
     expect(editions[lang].version).toBe(LATEST_RELEASE);
-    const content = JSON.stringify([copy, installationSteps(lang)]);
-    expect(new Set(content.match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag, editions[lang].installerTag]));
+    const { configure_torrenter, ...setup } = installationSteps(lang);
+    expect(configure_torrenter).toContain(tlachihuaniRelease.checksumUrl);
+    const content = JSON.stringify([copy, setup]);
+    expect(new Set(content.match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
     expect(content).not.toMatch(/source[- ]only|source version|versión fuente/i);
     expect(copy.liveEditor.intro).not.toMatch(/New in|Nuevo en/);
     expect(copy.tlamatini.agents.groups.flatMap(group => group.agents)).toHaveLength(93);
