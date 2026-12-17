@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
-import { ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
-import { HandGIExample, HandGILanguage, HandGIWalkthrough } from '@/components/HandGIShowcase';
+import { ArrowDown, ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
+import { HandGIExample, HandGILanguage, HandGITwoHands, HandGIWalkthrough } from '@/components/HandGIShowcase';
 import { handgiCopy } from '@/i18n/handgi';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -17,7 +17,7 @@ export default function Tlachihuani() {
   const c = tlachihuaniCopy[lang];
   const h = handgiCopy[lang];
   useEffect(() => {
-    const target = ['#handgi', '#gesture-studio', '#setup', '#capabilities'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
+    const target = ['#handgi', '#two-hands', '#gesture-studio', '#setup', '#capabilities'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [hash]);
@@ -42,12 +42,17 @@ export default function Tlachihuani() {
                 <h2>{h.tagline}</h2>
                 <p>{h.intro}</p>
                 <strong className="hg-limits">{h.capacity}</strong>
+                <Link className="hg-new" to="/tlachihuani#two-hands">
+                  <ArrowDown size={16} aria-hidden="true" />{h.twoHands.kicker}: {h.twoHands.title}
+                </Link>
               </div>
             </header>
             <HandGILanguage />
             <HandGIExample />
           </div>
         </section>
+
+        <HandGITwoHands />
 
         <HandGIWalkthrough />
 

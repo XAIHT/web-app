@@ -39,6 +39,44 @@ export function HandGIExample() {
   );
 }
 
+// Campaign stills for Resize Window (Tlachihuani 1.8.0). Each language has its own
+// text inside the image; the portrait in the first still is the AI-generated model, unchanged.
+const twoHandsImages = {
+  en: {
+    hero: '/images/tlachihuani/two-hands/en/hero.webp',
+    how: '/images/tlachihuani/two-hands/en/how-it-works.webp',
+    signs: '/images/tlachihuani/two-hands/en/four-signs.webp',
+  },
+  es: {
+    hero: '/images/tlachihuani/two-hands/es/hero.webp',
+    how: '/images/tlachihuani/two-hands/es/how-it-works.webp',
+    signs: '/images/tlachihuani/two-hands/es/four-signs.webp',
+  },
+} as const;
+
+export function HandGITwoHands() {
+  const { lang } = useLanguage();
+  const t = handgiCopy[lang].twoHands;
+  const images = twoHandsImages[lang];
+  return (
+    <section className="xt-section hg-two" id="two-hands" aria-labelledby="hg-two-title">
+      <div className="xt-shell">
+        <header className="xt-section-heading">
+          <span className="hg-kicker">{t.kicker}</span>
+          <h2 id="hg-two-title">{t.title}</h2>
+          <p>{t.intro}</p>
+        </header>
+        <div className="hg-two-gallery">
+          <img src={images.hero} alt={t.heroAlt} width="1920" height="1080" loading="lazy" decoding="async" />
+          <img src={images.how} alt={t.howAlt} width="1920" height="1080" loading="lazy" decoding="async" />
+          <img src={images.signs} alt={t.signsAlt} width="1920" height="1080" loading="lazy" decoding="async" />
+        </div>
+        <p className="hg-credit">{t.credit}</p>
+      </div>
+    </section>
+  );
+}
+
 export function HandGIWindow() {
   const { lang } = useLanguage();
   const t = handgiCopy[lang];

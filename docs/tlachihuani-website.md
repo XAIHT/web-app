@@ -30,13 +30,20 @@ existing sign-in and access controls.
 have an English-only Windows interface. Tlamatini has English and Spanish editions.
 Three still portraits show how a hand position becomes part of a gesture. The
 `#gesture-studio` link opens a static walkthrough of the real Windows dialogs.
+The `#two-hands` section shows the 1.8.0 Resize Window gesture in three stills:
+the portrait with the steps, the five moves and the four frame signs. A link under
+the HandGI heading jumps to it. Each language loads its own stills, converted from
+the campaign set in `campaign/assets/handgi-two-hands/`.
 The website does not request camera access or change Windows or HandGI settings.
 
 **Español.** La página explica HandGI en español e inglés. La interfaz de
 Tlachihuani y HandGI solo está en inglés. Tlamatini sí tiene ediciones en ambos
 idiomas. Tres imágenes fijas muestran cómo combinar señas para crear un gesto.
 La sección `#gesture-studio` identifica los controles de las ventanas reales de
-Windows. La página no pide acceso a la cámara ni modifica el equipo.
+Windows. La sección `#two-hands` muestra el gesto Resize Window de la versión 1.8.0
+en tres imágenes: el retrato con los pasos, los cinco movimientos y las cuatro señas
+de marco. Un enlace bajo el título de HandGI lleva a ella. Cada idioma carga sus
+propias imágenes. La página no pide acceso a la cámara ni modifica el equipo.
 
 | Stage / Etapa | Left hand | Right hand | Seña de la mano derecha |
 | --- | --- | --- | --- |

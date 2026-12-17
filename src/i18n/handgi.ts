@@ -16,6 +16,15 @@ type GuideCopy = {
   guide: string;
   path: string;
   privacy: string;
+  twoHands: {
+    kicker: string;
+    title: string;
+    intro: string;
+    heroAlt: string;
+    howAlt: string;
+    signsAlt: string;
+    credit: string;
+  };
   dialogs: {
     [D in typeof dialogGuide[number] as D['id']]: {
       title: string;
@@ -41,6 +50,15 @@ export const handgiCopy: Record<Lang, GuideCopy> = {
     guide: 'How to build this gesture in HandGI',
     path: 'From the XT tray',
     privacy: 'Hand control starts paused. HandGI processes camera images on your PC and requires a camera and compatible hardware.',
+    twoHands: {
+      kicker: 'New in Tlachihuani 1.8.0',
+      title: 'Hold a window with both hands.',
+      intro: 'Frame two opposite corners of the active window. Move your hands together to move it, apart or closer to resize it, and open either hand to let it go.',
+      heroAlt: 'Two hands. One window. A smiling woman raises an open hand beside the three steps of the Resize Window gesture: frame two opposite corners, pull apart or closer to resize, open a hand to let go.',
+      howAlt: 'How Resize Window works, in five drawings: show both hands, frame two opposite corners, move them together, pull apart or closer, open a hand.',
+      signsAlt: 'Four frame signs hold the four corners of a window: Front Left Hand Frame the upper left, Back Left the lower left, Front Right the upper right and Back Right the lower right.',
+      credit: 'AI-generated portrait. The hands are drawn from joints, the way HandGI shows them.',
+    },
     dialogs: {
       library: {
         title: 'Start a new gesture',
@@ -92,6 +110,15 @@ export const handgiCopy: Record<Lang, GuideCopy> = {
     guide: 'Cómo crear este gesto en HandGI',
     path: 'Desde el icono XT de la bandeja',
     privacy: 'El control por gestos empieza en pausa. HandGI procesa las imágenes en tu computadora y requiere cámara y hardware compatible.',
+    twoHands: {
+      kicker: 'Nuevo en Tlachihuani 1.8.0',
+      title: 'Sujeta una ventana con las dos manos.',
+      intro: 'Enmarca dos esquinas opuestas de la ventana activa. Mueve las manos juntas para moverla, sepáralas o acércalas para cambiar su tamaño y abre cualquiera para soltarla.',
+      heroAlt: 'Dos manos. Una ventana. Una mujer sonriente levanta la mano abierta junto a los tres pasos del gesto Resize Window: enmarca dos esquinas opuestas, sepáralas o acércalas para cambiar el tamaño y abre una mano para soltarla.',
+      howAlt: 'Así funciona Resize Window, en cinco dibujos: muestra las dos manos, enmarca dos esquinas opuestas, muévelas juntas, sepáralas o acércalas y abre una mano.',
+      signsAlt: 'Cuatro señas sujetan las cuatro esquinas de una ventana: Front Left Hand Frame la superior izquierda, Back Left la inferior izquierda, Front Right la superior derecha y Back Right la inferior derecha.',
+      credit: 'Retrato generado con IA. Las manos están dibujadas a partir de sus articulaciones, como las muestra HandGI.',
+    },
     dialogs: {
       library: {
         title: 'Crea un gesto nuevo',

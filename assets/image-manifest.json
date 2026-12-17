@@ -7,8 +7,8 @@
     "smartSubsample": true
   },
   "jpegQuality": 82,
-  "sourceBytes": 79787043,
-  "outputBytes": 7575376,
+  "sourceBytes": 85080080,
+  "outputBytes": 8391176,
   "assets": [
     {
       "source": "images_fro-mTlamatini/TorsoTlamatini.png",
@@ -69,6 +69,78 @@
       "outputBytes": 285818,
       "sourceSha256": "b7734cbc35d3a241f66bb294c7ba9e2c2ee508bf938cf270e3a160148784dc86",
       "outputSha256": "b091a6b895d7b756cf5452ae829dfc9f128d86f07f9319cafaf94d045f4f2b03"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/en/two-hands-hero-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/en/hero.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 1956478,
+      "outputBytes": 221274,
+      "sourceSha256": "5dd23a435100c5edcc5de022b28d83da54027a39c0524f75a90595f844998d27",
+      "outputSha256": "02cd4c2d7e7df054a1688c25b1d3ebe10bed72306257bca9e92cd044165fd005"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/en/two-hands-how-it-works-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/en/how-it-works.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 325565,
+      "outputBytes": 89416,
+      "sourceSha256": "e3ba4f864ba6f77fc37e61c20e0dd05c81c4e75c79c63fcad089972522914131",
+      "outputSha256": "efd75a371f6349cf244c0564a48333b263aaed8f944ff0c10800a66aca549042"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/en/two-hands-four-signs-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/en/four-signs.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 350294,
+      "outputBytes": 89334,
+      "sourceSha256": "07007b9250b5e5959147b2250b3eb105158117c0be3b17e48a0bb8f8e5288d0d",
+      "outputSha256": "c0f2e8f28bf609424e693bc3c6713bd21216e327a87185ae5d05ef427b593ce4"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/es/two-hands-hero-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/es/hero.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 1951713,
+      "outputBytes": 227224,
+      "sourceSha256": "b5f0da1641f7c8a66a49eb43ca7d4e239ca0a761d8ab5fbf9a5287ac2c316ff4",
+      "outputSha256": "87b14851f247da6085729699c2ed402f4dc6d20522daf92a80f052cfe816b27e"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/es/two-hands-how-it-works-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/es/how-it-works.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 337480,
+      "outputBytes": 91406,
+      "sourceSha256": "7c8a972211002142132df7af705502cb2be551353ec8935f824ed0b37382305e",
+      "outputSha256": "a7ca44ed39b02dc5c1c9fac798d860b17ff06b656707b85bd4b80d6277df88e8"
+    },
+    {
+      "source": "campaign/assets/handgi-two-hands/es/two-hands-four-signs-1920x1080.png",
+      "destination": "public/images/tlachihuani/two-hands/es/four-signs.webp",
+      "width": 1920,
+      "height": 1080,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 371507,
+      "outputBytes": 97146,
+      "sourceSha256": "2b84d169cc60617203cd21628ff745bbead832d74c35f2b05d73d2fce225531d",
+      "outputSha256": "5731815cddc177c8bec8949155ec548b447458b2e4c80cdd320fbba9a08ffc14"
     },
     {
       "source": "assets/image-sources/artifact-rag.jpg",

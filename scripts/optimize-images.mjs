@@ -12,6 +12,12 @@ const sources = [
   ['images_fro-mTlamatini/ShouldersUoTlamatini.png', 'tlamatini/shoulders-tlamatini.webp'],
   ['images_fro-mTlamatini/RealisticTlamatini.png', 'tlamatini/realistic-tlamatini.webp'],
   ['images_fro-mTlamatini/HiIamTlamatini.png', 'tlamatini/hi-i-am-tlamatini.webp'],
+  // Resize Window stills on the Tlachihuani page; their masters are the campaign set.
+  ...['en', 'es'].flatMap((lang) => [
+    [`campaign/assets/handgi-two-hands/${lang}/two-hands-hero-1920x1080.png`, `tlachihuani/two-hands/${lang}/hero.webp`],
+    [`campaign/assets/handgi-two-hands/${lang}/two-hands-how-it-works-1920x1080.png`, `tlachihuani/two-hands/${lang}/how-it-works.webp`],
+    [`campaign/assets/handgi-two-hands/${lang}/two-hands-four-signs-1920x1080.png`, `tlachihuani/two-hands/${lang}/four-signs.webp`],
+  ]),
 ];
 
 async function collectSources(directory, target) {

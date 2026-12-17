@@ -53,5 +53,7 @@ python make_two_hands_ads.py --lang es --only hero,square  # just some
 
 Needs Python with Pillow on Windows; the fonts come from `C:\Windows\Fonts`.
 
-These are campaign resources. They are not part of the website build and are
-not published anywhere.
+The hero, how-it-works and four-signs images of both languages also appear in
+the `#two-hands` section of the website's Tlachihuani page. `npm run images:optimize`
+converts them to `public/images/tlachihuani/two-hands/{en,es}/` as WebP. Run it
+again after you regenerate these PNGs.

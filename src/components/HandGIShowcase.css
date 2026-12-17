@@ -31,6 +31,23 @@
 .hg-heading h2 { font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.12; letter-spacing: -.04em; }
 .hg-heading p { max-width: 66ch; margin-top: 12px; font-size: 17px; line-height: 1.55; color: #c2d1cd; }
 .hg-limits { display: block; font-size: 16px; color: #98e5d9; font-weight: 550; margin-top: 6px; }
+.hg-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid #e4c18570;
+  border-radius: 8px;
+  background: #e4c1851a;
+  color: #f5dfb9;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.hg-new:hover, .hg-new:focus-visible { background: #e4c18533; color: #fff3dc; }
+.hg-new svg { flex: none; color: #e7c995; }
 .hg-equation { font-size: 19px; letter-spacing: -.025em; color: #f1faf8; }
 .hg-language, .xt-heading > p.hg-language {
   display: flex;
@@ -142,6 +159,21 @@
   font-size: clamp(9px, 1.8cqw, 14px);
   box-shadow: 0 0 0 2px #15191d, 0 0 0 4px #efc77952;
 }
+.xt-section.hg-two {
+  padding-block: 70px;
+  background: linear-gradient(#0c0e0f, #0f1515);
+  border-bottom: 1px solid #28312f;
+}
+.hg-two .xt-section-heading { max-width: 76ch; margin-bottom: 30px; }
+.hg-two .xt-section-heading h2 { margin-top: 10px; }
+.hg-two-gallery { display: grid; gap: 28px; }
+.hg-two-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #60756f85, 0 20px 48px #0005;
+}
 .hg-privacy { display: flex; align-items: flex-start; gap: 12px; color: #b6d6d1; font-size: 15px; line-height: 1.6; border-top: 1px solid #31403e; padding-top: 28px; }
 .hg-privacy svg { flex: none; margin-top: 2px; color: #91e4d1; }
 @media (max-width: 980px) {
@@ -180,7 +212,8 @@
   .hg-arrow { width: 14px; height: 14px; left: calc(100% + 8px); top: calc(50% - 24px); }
   .hg-portraits b { font-size: 11px; }
   .hg-credit { font-size: 12px; margin-top: 14px; }
-  .xt-section.hg-walk { padding: 46px 18px; }
+  .xt-section.hg-walk, .xt-section.hg-two { padding: 46px 18px; }
+  .hg-two-gallery { gap: 18px; }
   .hg-walk .xt-section-heading { margin-bottom: 22px; }
   .hg-dialog { padding: 28px 0; gap: 18px; }
   .hg-dialog h3 { margin-top: 6px; }
