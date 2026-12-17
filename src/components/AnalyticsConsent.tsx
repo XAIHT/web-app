@@ -1,6 +1,6 @@
 // Google Analytics consent banner, privacy notice and page/click measurement — XAIHT.
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation, useMatch } from 'react-router';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAnalyticsState } from '@/hooks/useAnalyticsState';
 import { analyticsCopy } from '@/i18n/analytics';
@@ -30,7 +30,7 @@ export default function AnalyticsConsent() {
     refetchOnWindowFocus: false,
   });
   const previousLang = useRef(lang);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const handGI = useMatch('/tlachihuani');
   const measuring = state.decision === 'granted' && state.measurementId !== null;
 
   // The server decides whether analytics exists at all.
@@ -72,64 +72,10 @@ export default function AnalyticsConsent() {
     };
   }, [measuring]);
 
-  useEffect(() => {
-    if (state.settingsOpen) headingRef.current?.focus();
-  }, [state.settingsOpen]);
-
-  const showBanner = shouldShowConsentBanner(state);
-
   return (
     <>
-      {showBanner && (
-        <section
-          aria-labelledby="analytics-consent-title"
-          data-testid="analytics-consent"
-          className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-6 sm:pb-6"
-        >
-          <div
-            className="mx-auto flex max-w-[960px] flex-col gap-4 rounded-lg p-5 sm:flex-row sm:items-center sm:gap-6"
-            style={{ background: 'rgba(17, 17, 17, 0.97)', border: '1px solid #2e2e2e', boxShadow: '0 12px 40px rgba(0, 0, 0, 0.55)' }}
-          >
-            <div className="flex-1">
-              <h2
-                id="analytics-consent-title"
-                ref={headingRef}
-                tabIndex={-1}
-                className="mb-1 font-semibold text-[#f0f0f0] outline-none"
-                style={{ fontSize: '1rem' }}
-              >
-                {copy.banner.title}
-              </h2>
-              <p className="text-sm text-[#b5b5b5]" style={{ lineHeight: 1.6 }}>{copy.banner.body}</p>
-              {state.settingsOpen && state.decision && (
-                <p className="mt-1 text-sm text-[#7ddfcf]" data-testid="analytics-current-choice">
-                  {copy.banner.current[state.decision]}
-                </p>
-              )}
-              <button
-                type="button"
-                onClick={() => setPrivacyNoticeOpen(true)}
-                className="mt-2 text-sm text-[#7ddfcf] underline underline-offset-4 hover:text-[#f0f0f0]"
-              >
-                {copy.banner.privacy}
-              </button>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button type="button" onClick={denyConsent} className="xaiht-btn xaiht-btn-outline" data-testid="analytics-decline">
-                {copy.banner.decline}
-              </button>
-              <button type="button" onClick={grantConsent} className="xaiht-btn xaiht-btn-outline" data-testid="analytics-accept">
-                {copy.banner.accept}
-              </button>
-              {state.settingsOpen && state.decision && (
-                <button type="button" onClick={closeCookieSettings} className="text-sm text-[#888] hover:text-[#f0f0f0]">
-                  {copy.banner.keep}
-                </button>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+      {/* HandGI places the same prompt after the photo guide for small screens. */}
+      {!handGI && <AnalyticsConsentBanner />}
 
       <Dialog open={state.privacyOpen} onOpenChange={setPrivacyNoticeOpen}>
         <DialogContent
@@ -170,5 +116,83 @@ export default function AnalyticsConsent() {
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+export function AnalyticsConsentBanner() {
+  const { lang } = useLanguage();
+  const copy = analyticsCopy[lang];
+  const state = useAnalyticsState();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (!state.settingsOpen) return;
+    // Only an explicit request from the footer should move focus or scroll.
+    const opener = document.activeElement;
+    const heading = headingRef.current;
+    const card = heading?.closest('section');
+    heading?.focus({ preventScroll: true });
+    if (!card || getComputedStyle(card).position === 'fixed') return;
+    const frame = requestAnimationFrame(() => card.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    return () => {
+      cancelAnimationFrame(frame);
+      if (opener instanceof HTMLButtonElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+        opener.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    };
+  }, [state.settingsOpen]);
+
+  if (!shouldShowConsentBanner(state)) return null;
+
+  return (
+    <section
+      aria-labelledby="analytics-consent-title"
+      data-testid="analytics-consent"
+      className="analytics-consent fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-6 sm:pb-6"
+    >
+      <div
+        className="mx-auto flex max-w-[960px] flex-col gap-4 rounded-lg p-5 sm:flex-row sm:items-center sm:gap-6"
+        style={{ background: 'rgba(17, 17, 17, 0.97)', border: '1px solid #2e2e2e', boxShadow: '0 12px 40px rgba(0, 0, 0, 0.55)' }}
+      >
+        <div className="flex-1">
+          <h2
+            id="analytics-consent-title"
+            ref={headingRef}
+            tabIndex={-1}
+            className="mb-1 font-semibold text-[#f0f0f0] outline-none"
+            style={{ fontSize: '1rem' }}
+          >
+            {copy.banner.title}
+          </h2>
+          <p className="text-sm text-[#b5b5b5]" style={{ lineHeight: 1.6 }}>{copy.banner.body}</p>
+          {state.settingsOpen && state.decision && (
+            <p className="mt-1 text-sm text-[#7ddfcf]" data-testid="analytics-current-choice">
+              {copy.banner.current[state.decision]}
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => setPrivacyNoticeOpen(true)}
+            className="mt-2 text-sm text-[#7ddfcf] underline underline-offset-4 hover:text-[#f0f0f0]"
+          >
+            {copy.banner.privacy}
+          </button>
+        </div>
+        <div className="analytics-actions flex flex-wrap items-center gap-3">
+          <button type="button" onClick={denyConsent} className="xaiht-btn xaiht-btn-outline" data-testid="analytics-decline">
+            {copy.banner.decline}
+          </button>
+          <button type="button" onClick={grantConsent} className="xaiht-btn xaiht-btn-outline" data-testid="analytics-accept">
+            {copy.banner.accept}
+          </button>
+          {state.settingsOpen && state.decision && (
+            <button type="button" onClick={closeCookieSettings} className="text-sm text-[#888] hover:text-[#f0f0f0]">
+              {copy.banner.keep}
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }

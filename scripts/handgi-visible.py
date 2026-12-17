@@ -2,7 +2,7 @@
 """Visible Chrome check for the HandGI photo walkthrough. Build the website first.
 
 Run with Tlamatini's bundled Python from the visible development console. Inspect
-browser-waiting.png in the printed output folder, then create browser.confirmed.
+browser-waiting.png in the printed output folder, then create browser.confirmed. Repeat for mobile-waiting.png and mobile.confirmed.
 --serve keeps the anonymous local preview available for interactive review.
 """
 from __future__ import annotations
@@ -27,6 +27,7 @@ sys.path.insert(0, str(SOURCE / 'scripts'))
 from check_python_quality import require_visible_console
 from playwright.sync_api import expect, sync_playwright
 import panel_search_title_visible as photos
+import prompt_flow_connections_visible as focus
 from prompt_flow_connections_visible import require_browser_foreground as front
 
 
@@ -169,6 +170,121 @@ def check_resize(page, out, lang, layout):
         capture(page, out, f'{lang}-{layout}-pair-{pose}', '.hg-recipe')
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     print('Resize portraits and both hand pairs passed', lang, layout, flush=True)
+
+
+def check_mobile_consent(page, origin, out, lang, tags):
+    """First visit with analytics configured. Keep the test local, including after opt-in."""
+    front(page)
+    url = origin + '/tlachihuani?lang=' + lang
+    banner = page.get_by_test_id('analytics-consent')
+    page.goto(url, wait_until='domcontentloaded')
+    expect(banner).to_have_count(1)
+    expect(banner.locator('h2')).to_have_text(
+        'Can we measure your visit?' if lang == 'en' else '¿Podemos medir tu visita?')
+    expect(page.get_by_test_id('analytics-decline')).to_have_text('Decline' if lang == 'en' else 'Rechazar')
+    expect(page.get_by_test_id('analytics-accept')).to_have_text('Accept' if lang == 'en' else 'Aceptar')
+    page.evaluate('document.fonts.ready.then(() => true)')
+    for width, height in ((390, 844), (320, 568), (844, 390), (768, 1024)):
+        front(page)
+        page.set_viewport_size({'width': width, 'height': height})
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        page.wait_for_timeout(300)
+        assert banner.evaluate("""el => {
+          const box = el.getBoundingClientRect();
+          const before = document.querySelector('.hg-links').getBoundingClientRect();
+          const after = document.querySelector('.hg-recipe').getBoundingClientRect();
+          return box.top >= before.bottom && box.bottom <= after.top &&
+            document.documentElement.scrollWidth <= innerWidth &&
+            [...el.querySelectorAll('button')].every(b => b.offsetHeight >= 44);
+        }"""), (lang, width, 'consent overlaps controls or overflows')
+        if width == 390:
+            capture(page, out, lang + '-consent-first-visit')
+        for group in ('.hg-tour', '.hg-recipe'):
+            buttons = page.locator(group + ' .hg-choices button')
+            expect(buttons).to_have_count(4 if group == '.hg-tour' else 2)
+            for button in buttons.all():
+                front(page)
+                button.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                button.tap()
+                expect(button).to_have_attribute('aria-pressed', 'true')
+                expect(banner).to_be_visible()
+        print('Consent left all photo controls usable', lang, width, flush=True)
+
+    page.set_viewport_size({'width': 390, 'height': 844})
+    capture(page, out, lang + '-consent-card', '[data-testid="analytics-consent"]')
+    banner.get_by_text('Privacy notice' if lang == 'en' else 'Aviso de privacidad', exact=True).tap()
+    notice = page.get_by_test_id('analytics-privacy-notice')
+    expect(notice).to_be_visible()
+    notice.get_by_role('button', name='Close' if lang == 'en' else 'Cerrar').tap()
+    expect(notice).to_have_count(0)
+    assert not page.evaluate("localStorage.getItem('xaiht-analytics-consent')")
+    page.get_by_test_id('analytics-decline').tap()
+    expect(banner).to_have_count(0)
+    page.reload(wait_until='domcontentloaded')
+    settings = page.get_by_test_id('analytics-cookie-settings')
+    expect(settings).to_be_visible()
+    expect(banner).to_have_count(0)
+    settings.tap()
+    expect(banner.locator('h2')).to_be_focused()
+    expect(page.get_by_test_id('analytics-current-choice')).to_be_visible()
+    page.wait_for_timeout(350)
+    nav = page.locator('.site-navigation').bounding_box()
+    assert banner.locator('h2').bounding_box()['y'] >= nav['y'] + nav['height']
+    expect(page.get_by_test_id('analytics-accept')).to_be_in_viewport(ratio=1)
+    expect(page.get_by_test_id('analytics-decline')).to_be_in_viewport(ratio=1)
+    capture(page, out, lang + '-consent-settings')
+    keep = 'Keep my choice' if lang == 'en' else 'Mantener mi elección'
+    banner.get_by_text(keep, exact=True).tap()
+    expect(settings).to_be_focused()
+    expect(settings).to_be_in_viewport()
+    settings.tap()
+    expect(banner.locator('h2')).to_be_focused()
+    assert not tags, 'Analytics requested before consent'
+    with page.expect_request('https://www.googletagmanager.com/**'):
+        page.get_by_test_id('analytics-accept').tap()
+    expect(banner).to_have_count(0)
+    expect(settings).to_be_focused()
+    expect(settings).to_be_in_viewport()
+    assert page.evaluate("JSON.parse(localStorage.getItem('xaiht-analytics-consent')).decision") == 'granted'
+    print('Consent privacy, decline, reload, reopen and accept passed', lang, flush=True)
+
+
+def check_consent(browser, origin, out, errors):
+    # Plain static previews have no analytics.config endpoint, so the banner never appears.
+    def local_config(route):
+        methods = urlsplit(route.request.url).path.split('/')[-1].split(',')
+        config = {'measurementId': 'G-TEST1234'}
+        values = [config if method == 'analytics.config' else None for method in methods]
+        route.fulfill(json=[{'result': {'data': {'json': value}}} for value in values])
+
+    mobile = browser.new_context(is_mobile=True, has_touch=True, viewport={'width': 390, 'height': 844})
+    mobile.route(origin + '/api/trpc/**', local_config)
+    tags = []
+
+    def intercept_tag(route):
+        tags.append(route.request.url)
+        route.fulfill(content_type='application/javascript', body='')
+
+    mobile.route('https://www.googletagmanager.com/**', intercept_tag)
+    page = mobile.new_page()
+    page.set_default_timeout(8000)
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.bring_to_front()
+    page.wait_for_timeout(650)
+    focus.TEST_BROWSER_WINDOW = None  # This context has its own Chrome window.
+    front(page)
+    page.goto(origin + '/tlachihuani?lang=en', wait_until='domcontentloaded')
+    expect(page.get_by_test_id('analytics-consent')).to_be_visible()
+    photos.visibility_gate('mobile', page)
+    for lang in ('en', 'es'):
+        front(page)
+        page.evaluate("localStorage.removeItem('xaiht-analytics-consent')")
+        tags.clear()
+        try:
+            check_mobile_consent(page, origin, out, lang, tags)
+        except Exception:
+            page.screenshot(path=out / (lang + '-consent-failure.png'))
+            raise
 
 
 def check(page, origin, out, lang):
@@ -316,12 +432,14 @@ def main():
                     except Exception:
                         page.screenshot(path=out / (lang + '-failure.png'))
                         raise
+                check_consent(browser, origin, out, errors)
                 assert not errors, errors
                 first.bring_to_front()
+                focus.TEST_BROWSER_WINDOW = None
                 first.wait_for_timeout(500)
                 front(first)
                 photos.photograph('final-desktop')
-                print('HANDGI PASS — both languages, six viewport widths. Chrome retained.', flush=True)
+                print('HANDGI PASS — both languages, six viewport widths and mobile consent. Chrome retained.', flush=True)
             if args.serve:
                 print('Local preview ready', origin + '/tlachihuani?lang=en',
                       origin + '/tlachihuani?lang=es', flush=True)

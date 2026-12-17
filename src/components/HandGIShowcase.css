@@ -166,6 +166,20 @@
 }
 .hg-privacy { display: flex; align-items: flex-start; gap: 12px; color: #b6d6d1; font-size: 15px; line-height: 1.6; border-top: 1px solid #31403e; padding-top: 28px; }
 .hg-privacy svg { flex: none; margin-top: 2px; color: #91e4d1; }
+/* Keep both sets of photo controls usable while the visitor decides. */
+@media (max-width: 980px), (pointer: coarse) {
+  .hg-hero .analytics-consent {
+    position: static;
+    margin-top: 24px;
+    padding: 0;
+    scroll-margin-top: 80px;
+    overflow-wrap: anywhere;
+  }
+  .hg-hero .analytics-consent button { min-height: 44px; }
+  .hg-hero .analytics-actions { gap: 8px; justify-content: center; }
+  .hg-hero .analytics-actions button:not(.xaiht-btn) { width: 100%; }
+  .hg-hero .analytics-actions .xaiht-btn { flex: 1 1 6.5rem; padding: 10px; font-size: 1rem; }
+}
 @media (max-width: 980px) {
   .hg-equation, .hg-result { font-size: 16px; }
   .hg-mast { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px 28px; }
