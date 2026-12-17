@@ -29,3 +29,14 @@ PNG originals are under `assets/image-sources/tlachihuani/`. The regular image
 pipeline preserves each pixel of the four dialog captures using lossless WebP.
 The page positions letter markers separately. Keep the actual English interface
 visible in both languages and update the marker coordinates if a capture changes.
+
+## Resize Window
+
+Five additional AI-generated portraits use the same fictional adult model. The
+`handgi-resize-*.webp` series shows both hands in view, the default grip, a wider
+grip, release and the other diagonal. They show a mirrored view. The lock markers
+are HTML elements positioned for the uncropped 3:2 portraits. The small window
+is a diagram. These are illustrations, with no camera input or recognition result.
+
+The original PNGs are under `assets/image-sources/tlachihuani/`. The older
+campaign posters remain separate from this bilingual guide.

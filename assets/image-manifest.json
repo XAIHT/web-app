@@ -7,8 +7,8 @@
     "smartSubsample": true
   },
   "jpegQuality": 82,
-  "sourceBytes": 85080080,
-  "outputBytes": 8391176,
+  "sourceBytes": 96322980,
+  "outputBytes": 9407628,
   "assets": [
     {
       "source": "images_fro-mTlamatini/TorsoTlamatini.png",
@@ -285,6 +285,66 @@
       "outputBytes": 77664,
       "sourceSha256": "f071cd74bc2982b36dca0bf71a890e32e1523ef235e8eb2da1c5cf48da1746b2",
       "outputSha256": "fd711e61491d97755edd79a863623a1e9ec12d3b4592587503493bd88a9a1649"
+    },
+    {
+      "source": "assets/image-sources/tlachihuani/handgi-resize-grip.png",
+      "destination": "public/images/tlachihuani/handgi-resize-grip.webp",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 2367800,
+      "outputBytes": 226268,
+      "sourceSha256": "d8b0882fcf1e302e3888167b51c20ff4057772786550e0b003ad36aa9c4a8bf1",
+      "outputSha256": "060fc55ac1f4d84a380ae2d14de4f961777fcf0b4c8d66373edf5c383c987079"
+    },
+    {
+      "source": "assets/image-sources/tlachihuani/handgi-resize-ready.png",
+      "destination": "public/images/tlachihuani/handgi-resize-ready.webp",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 2253019,
+      "outputBytes": 202970,
+      "sourceSha256": "722cb09516d44de591833db8da3e4d0254448970da6f5872837068d66eddae1d",
+      "outputSha256": "87be41649c60da7379f0e932f746f6cd78c8ff9f53106ff9a2759f9f720ac478"
+    },
+    {
+      "source": "assets/image-sources/tlachihuani/handgi-resize-release.png",
+      "destination": "public/images/tlachihuani/handgi-resize-release.webp",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 2182549,
+      "outputBytes": 194000,
+      "sourceSha256": "f0f122ca25931e90336c2ba3b54b19cdd3d7d0079bfc6c7baa385812a6c8e631",
+      "outputSha256": "819cc763d92d233720e77bd305cab7992d9837691b2521f6b270ae2c54627dd0"
+    },
+    {
+      "source": "assets/image-sources/tlachihuani/handgi-resize-reverse.png",
+      "destination": "public/images/tlachihuani/handgi-resize-reverse.webp",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 2198190,
+      "outputBytes": 190958,
+      "sourceSha256": "8b07cb46a1a6ce9941b51a0bb516050b292cce91c765c49ef0614aef8106e14f",
+      "outputSha256": "5df6e12f1e39b637eafe38688ddb228b5c877c9593f095fbc58cdd83351f5773"
+    },
+    {
+      "source": "assets/image-sources/tlachihuani/handgi-resize-spread.png",
+      "destination": "public/images/tlachihuani/handgi-resize-spread.webp",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "quality": 88,
+      "sourceBytes": 2241342,
+      "outputBytes": 202256,
+      "sourceSha256": "871b6386909f206ca09d196ade24987040081e47fb7b93830add7f8282c8d797",
+      "outputSha256": "ba55f447fc9f17548a72bcad07032158537c64d962d6ea23a94197dcaa9ffc2d"
     },
     {
       "source": "assets/image-sources/tlachihuani/handgi-sign-fist.png",

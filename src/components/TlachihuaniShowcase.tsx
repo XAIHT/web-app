@@ -21,7 +21,7 @@ export function TlachihuaniTeaser() {
       <div className="xt-shell xt-teaser-inner">
         <XtMark />
         <p>{c.teaser}</p>
-        <img className="hg-teaser-art" src="/images/tlachihuani/handgi-sign-peace.webp" width="100" height="75" loading="lazy" alt="" />
+        <img className="hg-teaser-art" src="/images/tlachihuani/handgi-resize-grip.webp" width="108" height="72" loading="lazy" alt="" />
         <Link to="/tlachihuani" className="xt-text-link">{c.explore}</Link>
       </div>
     </aside>

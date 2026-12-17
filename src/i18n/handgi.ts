@@ -17,12 +17,23 @@ type GuideCopy = {
   path: string;
   privacy: string;
   twoHands: {
-    kicker: string;
+    tour: string;
+    steps: Record<'ready' | 'grip' | 'spread' | 'release', { label: string; caption: string }>;
+    alt: Record<'ready' | 'grip' | 'spread' | 'release' | 'reverse', string>;
+    link: string;
     title: string;
     intro: string;
-    heroAlt: string;
-    howAlt: string;
-    signsAlt: string;
+    pairs: string;
+    grip: string;
+    reverse: string;
+    preset: string;
+    action: string;
+    left: string;
+    right: string;
+    start: string;
+    finish: string;
+    corners: Record<'grip' | 'reverse', [string, string]>;
+    save: string;
     credit: string;
   };
   dialogs: {
@@ -36,35 +47,60 @@ type GuideCopy = {
 
 export const handgiCopy: Record<Lang, GuideCopy> = {
   en: {
-    tagline: 'Create your own gestures.',
-    intro: 'A sign is one hand position. This custom example adds a peace sign to minimize a window. You can combine signs from either hand or both.',
+    tagline: 'Resize a window with both hands.',
+    intro: 'Frame opposite corners of the active window. Spread your hands to enlarge it, bring them closer to shrink it, or move both in the same direction to reposition it.',
     get: 'Get Tlachihuani',
     language: 'Tlachihuani and HandGI are available only in English.',
     editions: 'Tlamatini has English and Spanish editions.',
-    example: 'Example · Right hand',
+    example: 'Custom example · Right hand',
     equation: '3 signs → 1 gesture',
-    capacity: 'Up to 1,000 gestures · Up to 100 stages each',
+    capacity: 'Up to 1,000 gestures · 100 stages per gesture',
     result: 'Minimize the active window',
     photos: 'AI-generated portraits. The Windows dialogs show still images with the camera off.',
     signs: { open: 'Open hand', peace: 'Peace sign', fist: 'Closed fist' },
-    guide: 'How to build this gesture in HandGI',
+    guide: 'Create a one-hand shortcut',
     path: 'From the XT tray',
     privacy: 'Hand control starts paused. HandGI processes camera images on your PC and requires a camera and compatible hardware.',
     twoHands: {
-      kicker: 'New in Tlachihuani 1.8.0',
-      title: 'Hold a window with both hands.',
-      intro: 'Frame two opposite corners of the active window. Move your hands together to move it, apart or closer to resize it, and open either hand to let it go.',
-      heroAlt: 'Two hands. One window. A smiling woman raises an open hand beside the three steps of the Resize Window gesture: frame two opposite corners, pull apart or closer to resize, open a hand to let go.',
-      howAlt: 'How Resize Window works, in five drawings: show both hands, frame two opposite corners, move them together, pull apart or closer, open a hand.',
-      signsAlt: 'Four frame signs hold the four corners of a window: Front Left Hand Frame the upper left, Back Left the lower left, Front Right the upper right and Back Right the lower right.',
-      credit: 'AI-generated portrait. The hands are drawn from joints, the way HandGI shows them.',
+      tour: 'Resize Window in four photos',
+      steps: {
+        ready: { label: 'Start', caption: 'Bring both hands into view. Once HandGI sees them, you have two seconds to form the corners in the default gesture.' },
+        grip: { label: 'Grip', caption: 'Point your index fingers inward. Fold the other three fingers on each hand. Left thumb down, right thumb up. A lock marks each corner.' },
+        spread: { label: 'Resize', caption: 'Pull the corners apart. Keep one hand still to stretch the window from just the other corner. Fixed-size dialogs can only move.' },
+        release: { label: 'Release', caption: 'Open either hand. The window stays at the size and position it had when you started to let go.' },
+      },
+      alt: {
+        ready: 'A woman holds both hands up, palms facing the camera.',
+        grip: 'Her left palm faces the camera with the thumb down. The back of her right hand faces the camera with the thumb up. Both index fingers point inward.',
+        spread: 'She keeps the two corner shapes and spreads her hands farther apart.',
+        release: 'She opens her left hand while the right still frames the lower corner.',
+        reverse: 'She holds the lower left corner with her left thumb up and the upper right with her right thumb down.',
+      },
+      link: 'Build a two-hand gesture',
+      title: 'Give each hand a corner.',
+      intro: 'New profiles include Resize Window. Open it in Gestures → Dynamics to see how each stage pairs the two hands. To create a variation, choose New gesture, select Resize window and use Add stage for each pair.',
+      pairs: 'Choose which corners to hold',
+      grip: 'Default grip',
+      reverse: 'Other diagonal',
+      preset: 'Want both diagonals in one gesture? In Dynamics, choose ⋯ → Add preset · Move and resize with both hands. It starts off.',
+      action: 'Action',
+      left: 'Left hand',
+      right: 'Right hand',
+      start: '01 · Start',
+      finish: '02 · Finish',
+      corners: {
+        grip: ['Upper left. Palm forward, thumb down.', 'Lower right. Back of hand forward, thumb up.'],
+        reverse: ['Lower left. Back of hand forward, thumb up.', 'Upper right. Palm forward, thumb down.'],
+      },
+      save: 'Check both locks on the finish stage. Select Accept, then Practice. When ready, switch your gesture On and select Turn on hand control.',
+      credit: 'AI-generated portraits. This guide never uses your camera.',
     },
     dialogs: {
       library: {
         title: 'Start a new gesture',
         alt: 'HandGI Gestures window with sound controls above the Dynamics library and a portrait in the preview.',
         notes: {
-          Statics: 'Use a single sign for sound. You can teach HandGI a new sign here.',
+          Statics: 'Use one sign for sound or page keys. You can teach HandGI a new sign here.',
           Dynamics: 'Choose New gesture to combine signs into a desktop shortcut.',
         },
       },
@@ -96,35 +132,60 @@ export const handgiCopy: Record<Lang, GuideCopy> = {
     },
   },
   es: {
-    tagline: 'Crea tus propios gestos.',
-    intro: 'Una seña es una posición de la mano. Este ejemplo personalizado incluye la seña de paz para minimizar una ventana. Puedes combinar señas de una mano o de ambas.',
+    tagline: 'Cambia el tamaño de una ventana con las dos manos.',
+    intro: 'Enmarca dos esquinas opuestas de la ventana activa. Separa las manos para ampliarla, acércalas para reducirla o mueve ambas en la misma dirección para desplazarla.',
     get: 'Descarga Tlachihuani',
     language: 'La interfaz de Tlachihuani y HandGI solo está en inglés.',
     editions: 'Tlamatini sí tiene ediciones en español e inglés.',
-    example: 'Ejemplo · Mano derecha',
+    example: 'Ejemplo personalizado · Mano derecha',
     equation: '3 señas → 1 gesto',
     capacity: 'Hasta 1,000 gestos · Hasta 100 etapas por gesto',
     result: 'Minimizar la ventana activa',
     photos: 'Retratos generados con IA. Las ventanas de Windows muestran imágenes fijas con la cámara apagada.',
     signs: { open: 'Mano abierta', peace: 'Seña de paz', fist: 'Puño cerrado' },
-    guide: 'Cómo crear este gesto en HandGI',
+    guide: 'Crea un atajo con una sola mano',
     path: 'Desde el icono XT de la bandeja',
     privacy: 'El control por gestos empieza en pausa. HandGI procesa las imágenes en tu computadora y requiere cámara y hardware compatible.',
     twoHands: {
-      kicker: 'Nuevo en Tlachihuani 1.8.0',
-      title: 'Sujeta una ventana con las dos manos.',
-      intro: 'Enmarca dos esquinas opuestas de la ventana activa. Mueve las manos juntas para moverla, sepáralas o acércalas para cambiar su tamaño y abre cualquiera para soltarla.',
-      heroAlt: 'Dos manos. Una ventana. Una mujer sonriente levanta la mano abierta junto a los tres pasos del gesto Resize Window: enmarca dos esquinas opuestas, sepáralas o acércalas para cambiar el tamaño y abre una mano para soltarla.',
-      howAlt: 'Así funciona Resize Window, en cinco dibujos: muestra las dos manos, enmarca dos esquinas opuestas, muévelas juntas, sepáralas o acércalas y abre una mano.',
-      signsAlt: 'Cuatro señas sujetan las cuatro esquinas de una ventana: Front Left Hand Frame la superior izquierda, Back Left la inferior izquierda, Front Right la superior derecha y Back Right la inferior derecha.',
-      credit: 'Retrato generado con IA. Las manos están dibujadas a partir de sus articulaciones, como las muestra HandGI.',
+      tour: 'Resize Window en cuatro imágenes',
+      steps: {
+        ready: { label: 'Inicio', caption: 'Muestra ambas manos. En el gesto predeterminado, tienes dos segundos para formar las esquinas desde que HandGI detecta las dos manos.' },
+        grip: { label: 'Sujeta', caption: 'Apunta los índices hacia el centro y dobla los otros tres dedos. Pulgar izquierdo hacia abajo y derecho hacia arriba. Un candado marca cada esquina.' },
+        spread: { label: 'Amplía', caption: 'Separa las manos. Deja una quieta para mover solo la esquina opuesta. Los cuadros de diálogo de tamaño fijo solo se desplazan.' },
+        release: { label: 'Suelta', caption: 'Abre cualquiera de las manos. La ventana conserva el tamaño y la posición que tenía cuando empezaste a soltarla.' },
+      },
+      alt: {
+        ready: 'Una mujer levanta las dos manos con las palmas hacia la cámara.',
+        grip: 'La palma izquierda mira a la cámara con el pulgar hacia abajo. Se ve el dorso de la mano derecha con el pulgar hacia arriba. Los índices apuntan al centro.',
+        spread: 'Separa las manos sin perder la forma de las esquinas.',
+        release: 'Abre la mano izquierda y mantiene la derecha en la esquina inferior.',
+        reverse: 'El pulgar izquierdo apunta hacia arriba en la esquina inferior izquierda y el derecho hacia abajo en la superior derecha.',
+      },
+      link: 'Crea un gesto con las dos manos',
+      title: 'Una esquina para cada mano.',
+      intro: 'Los perfiles nuevos incluyen Resize Window. Ábrelo en Gestures → Dynamics para ver cómo se coordinan las dos manos en cada etapa. Para crear una variante, elige New gesture, selecciona Resize window y añade cada par con Add stage.',
+      pairs: 'Elige las esquinas que quieres sujetar',
+      grip: 'Gesto inicial',
+      reverse: 'Otra diagonal',
+      preset: '¿Quieres usar ambas diagonales con el mismo gesto? En Dynamics, elige ⋯ → Add preset · Move and resize with both hands. El gesto empieza desactivado.',
+      action: 'Acción',
+      left: 'Mano izquierda',
+      right: 'Mano derecha',
+      start: '01 · Inicio',
+      finish: '02 · Final',
+      corners: {
+        grip: ['Superior izquierda. Palma hacia la cámara, pulgar abajo.', 'Inferior derecha. Dorso hacia la cámara, pulgar arriba.'],
+        reverse: ['Inferior izquierda. Dorso hacia la cámara, pulgar arriba.', 'Superior derecha. Palma hacia la cámara, pulgar abajo.'],
+      },
+      save: 'Marca los dos bloqueos en la etapa final. Guarda con Accept y ensaya con Practice. Para usar el gesto, marca On y pulsa Turn on hand control.',
+      credit: 'Retratos generados con IA. Esta guía no usa tu cámara.',
     },
     dialogs: {
       library: {
         title: 'Crea un gesto nuevo',
         alt: 'Ventana Gestures de HandGI con los controles de sonido, la biblioteca Dynamics y un retrato en la vista de cámara.',
         notes: {
-          Statics: 'Controla el sonido con una sola seña. Aquí puedes enseñarle una seña nueva a HandGI.',
+          Statics: 'Controla el sonido o cambia de página con una sola seña. Aquí puedes enseñarle una seña nueva a HandGI.',
           Dynamics: 'Elige New gesture para combinar señas y crear un atajo de escritorio.',
         },
       },

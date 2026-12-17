@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { HandGIExample, HandGILanguage, HandGIWalkthrough, HandGIWindow } from '@/components/HandGIShowcase';
+import { HandGITwoHands, ResizeTour } from '@/components/HandGIResize';
 import { LanguageContext } from '@/i18n/context';
 import type { Lang } from '@/i18n/editions';
 import { handgiCopy } from '@/i18n/handgi';
@@ -20,6 +21,26 @@ const labels = {
 };
 
 describe('HandGI visual guide', () => {
+  it.each(['en', 'es'] as const)('pairs the default grip with the editor in %s', lang => {
+    const copy = handgiCopy[lang].twoHands;
+    const tour = render(lang, ResizeTour);
+    const recipe = render(lang, HandGITwoHands);
+    expect(tour.match(/<button\b/g)).toHaveLength(4);
+    for (const step of Object.values(copy.steps)) expect(tour).toContain(step.label);
+    expect(tour).toContain(copy.steps.grip.caption);
+    expect(recipe).toContain('id="two-hands"');
+    expect(recipe.match(/>Present</g)).toHaveLength(2);
+    for (const name of ['Front Left Hand Frame', 'Back Right Hand Frame', 'Left lock', 'Right lock', 'Resize window', 'Accept', 'Practice']) {
+      expect(recipe).toContain(name);
+    }
+    for (const html of [tour, recipe]) {
+      expect(html).toContain('handgi-resize-grip.webp');
+      expect(html).toContain(copy.alt.grip);
+      expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
+      expect(html).not.toMatch(/<(?:video|canvas|form|input|iframe)\b/);
+    }
+  });
+
   it.each(['en', 'es'] as const)('illustrates one three-sign sequence in %s', lang => {
     const html = render(lang, HandGIExample);
     expect(exampleSigns.map(sign => sign.id)).toEqual(['open', 'peace', 'fist']);

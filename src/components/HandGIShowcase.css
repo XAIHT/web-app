@@ -1,12 +1,12 @@
 /* The Windows controls live entirely inside the stills. Callouts are a reading key. */
 .xt-hero.hg-hero {
-  padding: 110px 24px 56px;
+  padding: clamp(112px, 9vw, 144px) 24px 38px;
   border-bottom-color: #63ccb535;
   background:
     radial-gradient(ellipse at 12% 35%, #113531a3, transparent 50%),
     radial-gradient(ellipse at 91% 72%, #4d301841, transparent 52%), #0a1012;
 }
-.hg-mast, .hg-heading, .hg-example figcaption, .hg-layout {
+.hg-example figcaption, .hg-layout {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -18,9 +18,19 @@
 .hg-mast .xt-actions { margin: 0; }
 .hg-mast .xt-actions a { font-size: 15px; }
 .hg-mast .xaiht-btn { background: #e4c185; font-weight: 600; padding-inline: 18px; }
-.hg-heading { margin: 38px 0 20px; justify-content: flex-start; gap: clamp(32px, 5.2vw, 80px); }
+.hg-mast {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+  grid-template-areas: 'heading tour' 'links tour';
+  grid-template-rows: auto auto;
+  gap: 28px clamp(36px, 4.4vw, 70px);
+}
+.hg-heading { grid-area: heading; align-self: end; }
+.hg-links { grid-area: links; }
+.hg-hero .hg-language { padding-top: 22px; margin-top: 32px; border-top: 1px solid #b8d7d229; }
 .hg-heading h1 {
-  font-size: clamp(5.3rem, 8vw, 7.6rem);
+  font-size: clamp(4.5rem, 7.3vw, 6.5rem);
+  margin: 22px 0 18px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.052em;
@@ -28,26 +38,21 @@
   color: #f4faf8;
 }
 .hg-heading h1 span { color: #77e1cd; }
-.hg-heading h2 { font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.12; letter-spacing: -.04em; }
+.hg-heading h2 { text-wrap: balance; font-size: clamp(1.8rem, 2.85vw, 2.6rem); line-height: 1.12; letter-spacing: -.04em; }
 .hg-heading p { max-width: 66ch; margin-top: 12px; font-size: 17px; line-height: 1.55; color: #c2d1cd; }
-.hg-limits { display: block; font-size: 16px; color: #98e5d9; font-weight: 550; margin-top: 6px; }
 .hg-new {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 8px 14px;
-  border: 1px solid #e4c18570;
-  border-radius: 8px;
-  background: #e4c1851a;
-  color: #f5dfb9;
+  gap: 9px;
+  margin-top: 20px;
+  padding-block: 5px;
+  color: #90e6d6;
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.35;
   text-decoration: none;
 }
-.hg-new:hover, .hg-new:focus-visible { background: #e4c18533; color: #fff3dc; }
-.hg-new svg { flex: none; color: #e7c995; }
+.hg-new:hover { color: #d9fff8; }
+.hg-new svg { flex: none; }
 .hg-equation { font-size: 19px; letter-spacing: -.025em; color: #f1faf8; }
 .hg-language, .xt-heading > p.hg-language {
   display: flex;
@@ -60,7 +65,7 @@
 }
 .hg-language svg { color: #e7c995; margin-top: 2px; flex: none; }
 .hg-language strong { font-weight: 600; color: #eed9b5; }
-.hg-example { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid #c6ded12e; }
+.hg-example { margin: 36px 0 40px; padding-top: 24px; border-top: 1px solid #c6ded12e; }
 .hg-example figcaption { flex-wrap: wrap; gap: 8px 20px; margin-bottom: 18px; }
 .hg-kicker, .hg-portraits b {
   color: #96e2d5;
@@ -159,26 +164,13 @@
   font-size: clamp(9px, 1.8cqw, 14px);
   box-shadow: 0 0 0 2px #15191d, 0 0 0 4px #efc77952;
 }
-.xt-section.hg-two {
-  padding-block: 70px;
-  background: linear-gradient(#0c0e0f, #0f1515);
-  border-bottom: 1px solid #28312f;
-}
-.hg-two .xt-section-heading { max-width: 76ch; margin-bottom: 30px; }
-.hg-two .xt-section-heading h2 { margin-top: 10px; }
-.hg-two-gallery { display: grid; gap: 28px; }
-.hg-two-gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px #60756f85, 0 20px 48px #0005;
-}
 .hg-privacy { display: flex; align-items: flex-start; gap: 12px; color: #b6d6d1; font-size: 15px; line-height: 1.6; border-top: 1px solid #31403e; padding-top: 28px; }
 .hg-privacy svg { flex: none; margin-top: 2px; color: #91e4d1; }
 @media (max-width: 980px) {
   .hg-equation, .hg-result { font-size: 16px; }
-  .hg-heading h1 { font-size: clamp(4.25rem, 9.3vw, 5.5rem); }
+  .hg-mast { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px 28px; }
+  .hg-heading h1 { font-size: clamp(4rem, 7.7vw, 5rem); }
+  .hg-links .xt-actions { gap: 14px; }
   .hg-heading p { font-size: 16px; }
   .hg-layout { flex-direction: column; align-items: flex-start; gap: 32px; }
   .hg-home-window { width: 100%; max-width: 760px; }
@@ -188,20 +180,21 @@
 }
 @media (max-width: 720px) {
   .xt-hero.hg-hero { padding: 94px 18px 38px; }
-  .hg-hero > .xt-shell { display: flex; flex-direction: column; }
-  .hg-mast { display: contents; }
+  .hg-mast { display: flex; flex-direction: column; gap: 20px; }
+  .hg-hero .hg-language { margin-top: 16px; padding-top: 16px; }
   .hg-mast .xt-product-label { font-size: 16px; }
   .hg-mast .xt-mark { width: 32px; height: 32px; flex-basis: 32px; }
   .hg-mast .xt-mark img { width: 28px; height: 28px; }
-  .hg-heading { flex-direction: column; align-items: flex-start; gap: 12px; margin: 18px 0 0; }
+  .hg-heading { align-self: start; }
+  .hg-heading h1 { font-size: 3.6rem; margin: 14px 0 10px; }
   .hg-heading h2 { font-size: clamp(1.46rem, 5.6vw, 2rem); }
   .hg-heading p { margin-top: 10px; }
   .hg-language { margin-top: 16px; }
-  .xt-hero .hg-mast .xt-actions { order: 1; flex-direction: row-reverse; justify-content: flex-end; align-items: center; margin-top: 24px; gap: 12px 18px; }
+  .xt-hero .hg-mast .xt-actions { flex-direction: row; align-items: center; gap: 12px 18px; }
   .hg-mast .xt-actions a { font-size: 14px; }
   .hg-example { margin-top: 22px; padding-top: 18px; }
   .hg-example figcaption { margin-bottom: 14px; }
-  .hg-limits { font-size: 14px; }
+  .hg-new { margin-top: 12px; }
   .hg-example .hg-kicker { width: 100%; }
   .hg-example figcaption { gap: 5px 14px; }
   .hg-equation, .hg-result { font-size: 16px; }
@@ -212,8 +205,7 @@
   .hg-arrow { width: 14px; height: 14px; left: calc(100% + 8px); top: calc(50% - 24px); }
   .hg-portraits b { font-size: 11px; }
   .hg-credit { font-size: 12px; margin-top: 14px; }
-  .xt-section.hg-walk, .xt-section.hg-two { padding: 46px 18px; }
-  .hg-two-gallery { gap: 18px; }
+  .xt-section.hg-walk { padding: 46px 18px; }
   .hg-walk .xt-section-heading { margin-bottom: 22px; }
   .hg-dialog { padding: 28px 0; gap: 18px; }
   .hg-dialog h3 { margin-top: 6px; }

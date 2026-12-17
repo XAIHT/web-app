@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowDown, ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
-import { HandGIExample, HandGILanguage, HandGITwoHands, HandGIWalkthrough } from '@/components/HandGIShowcase';
+import { HandGILanguage, HandGIWalkthrough } from '@/components/HandGIShowcase';
+import { HandGITwoHands, ResizeTour } from '@/components/HandGIResize';
 import { handgiCopy } from '@/i18n/handgi';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -28,27 +29,26 @@ export default function Tlachihuani() {
         <section className="xt-hero hg-hero" id="handgi" aria-labelledby="xt-page-title">
           <div className="xt-shell">
             <div className="hg-mast">
-              <div className="xt-product-label"><XtMark />{c.title} <small>v{tlachihuaniRelease.version}</small></div>
-              <div className="xt-actions">
-                <Link className="xt-text-link" to={tlachihuaniRelease.guideUrl}>{c.guide}</Link>
-                <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}>
-                  {h.get}<ArrowUpRight size={17} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-            <header className="hg-heading">
-              <h1 id="xt-page-title">Hand<span>GI</span></h1>
-              <div>
+              <header className="hg-heading">
+                <div className="xt-product-label"><XtMark />{c.title} <small>v{tlachihuaniRelease.version}</small></div>
+                <h1 id="xt-page-title">Hand<span>GI</span></h1>
                 <h2>{h.tagline}</h2>
                 <p>{h.intro}</p>
-                <strong className="hg-limits">{h.capacity}</strong>
+              </header>
+              <ResizeTour />
+              <div className="hg-links">
+                <div className="xt-actions">
+                  <a href={tlachihuaniRelease.downloadUrl} className="xaiht-btn xaiht-btn-filled" target="_blank" rel="noopener noreferrer" data-track="download" data-version={`v${tlachihuaniRelease.version}`}>
+                    {h.get}<ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                  <Link className="xt-text-link" to={tlachihuaniRelease.guideUrl}>{c.guide}</Link>
+                </div>
                 <Link className="hg-new" to="/tlachihuani#two-hands">
-                  <ArrowDown size={16} aria-hidden="true" />{h.twoHands.kicker}: {h.twoHands.title}
+                  <ArrowDown size={16} aria-hidden="true" />{h.twoHands.link}
                 </Link>
               </div>
-            </header>
+            </div>
             <HandGILanguage />
-            <HandGIExample />
           </div>
         </section>
 

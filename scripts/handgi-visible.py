@@ -1,5 +1,5 @@
 # XAIHT — Created by Angela López Mendoza · @angelahack1
-"""Visible Chrome check for the static HandGI walkthrough. Build the website first.
+"""Visible Chrome check for the HandGI photo walkthrough. Build the website first.
 
 Run with Tlamatini's bundled Python from the visible development console. Inspect
 browser-waiting.png in the printed output folder, then create browser.confirmed.
@@ -82,9 +82,17 @@ def capture(page, out, name, selector=None):
         if selector.startswith('[data-window'):
             page.evaluate("window.scrollBy({top:-78, behavior:'instant'})")
         page.wait_for_timeout(300)
-        section.screenshot(path=out / (name + '.png'))
+        if selector in ('.hg-tour', '.hg-recipe'):
+            assert section.bounding_box()['y'] >= 65, (name, 'behind navigation')
+        section.screenshot(path=out / (name + '.png'), animations='disabled')
     else:
         page.screenshot(path=out / (name + '.png'))
+    photos.photograph(name + '-screen')
+    captures = sorted(out.glob('*-screen.png'))
+    (out / 'SUMMARY.html').write_text(
+        '<!doctype html><meta charset="utf-8"><title>HandGI</title>' +
+        ''.join(f'<h2>{img.stem}</h2><img loading="lazy" width="100%" src="{img.name}" alt="{img.stem}">' for img in captures),
+        encoding='utf-8')
     print('Captured', name, flush=True)
 
 
@@ -94,7 +102,7 @@ def check_layout(page, lang, width):
     page.wait_for_timeout(380)
     issues = page.evaluate("""() => {
       const bad = [];
-      const nodes = document.querySelectorAll('.hg-heading, .hg-mast a, .hg-portraits img, .hg-portraits li > span, .hg-frame, .hg-dialog dd, .hg-dialog dt, .hg-language, .hg-credit');
+      const nodes = document.querySelectorAll('.hg-heading, .hg-mast a, .hg-tour, .hg-tour figcaption, .hg-choices button, .hg-node, .hg-shot img, .hg-save, .hg-portraits img, .hg-portraits li > span, .hg-frame, .hg-dialog dd, .hg-dialog dt, .hg-language, .hg-credit');
       for (const node of nodes) {
         const box = node.getBoundingClientRect();
         if (box.left < -1 || box.right > innerWidth + 1 || box.width <= 0 || node.scrollWidth > node.clientWidth + 1) bad.push(node.className || node.tagName);
@@ -114,6 +122,53 @@ def check_layout(page, lang, width):
     }""")
     assert not issues, (width, lang, issues)
     print('Layout passed', lang, width, flush=True)
+
+
+def check_resize(page, out, lang, layout):
+    """Check photographs, the window preview, and both pairs in the editor guide."""
+    front(page)
+    tour = page.locator('.hg-tour')
+    buttons = tour.get_by_role('button')
+    expect(buttons).to_have_count(4)
+    sizes = {}
+    for index, pose in enumerate(('ready', 'grip', 'spread', 'release')):
+        front(page)
+        button = buttons.nth(index)
+        button.focus()
+        button.press('Enter')
+        expect(button).to_have_attribute('aria-pressed', 'true')
+        expect(tour.locator('[aria-pressed=true]')).to_have_count(1)
+        shot = tour.locator('img')
+        expect(shot).to_have_attribute('src', '/images/tlachihuani/handgi-resize-' + pose + '.webp')
+        shot.evaluate('img => img.decode()')
+        assert shot.get_attribute('alt')
+        expect(tour.locator('.hg-grip svg')).to_have_count(2 if pose in ('grip', 'spread') else 0)
+        page.wait_for_timeout(400)
+        sizes[pose] = tour.locator('.hg-pane').bounding_box()['width']
+        capture(page, out, f'{lang}-{layout}-{pose}', '.hg-tour')
+    assert sizes['ready'] == sizes['grip'] < sizes['spread'] == sizes['release'], sizes
+    buttons.nth(1).click()
+    page.locator('.hg-new').click()
+    page.wait_for_function("location.hash === '#two-hands'")
+    page.wait_for_timeout(1100)
+    assert 64 <= page.locator('#two-hands').bounding_box()['y'] <= 110
+    recipe = page.locator('.hg-recipe')
+    for i, pose, left, right in ((1, 'reverse', 'Back Left', 'Front Right'), (0, 'grip', 'Front Left', 'Back Right')):
+        front(page)
+        recipe.get_by_role('button').nth(i).click()
+        expect(recipe.locator('[aria-pressed=true]')).to_have_count(1)
+        expect(recipe.locator('.hg-finish strong')).to_have_text([left + ' Hand Frame', right + ' Hand Frame'])
+        expect(recipe.locator('.hg-finish span')).to_have_text(['Left lock', 'Right lock'])
+        markers = recipe.locator('.hg-grip span').evaluate_all("""items => items
+            .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+            .map(e => getComputedStyle(e).color)""")
+        lanes = recipe.locator('.hg-lanes > div').evaluate_all("items => items.map(e => getComputedStyle(e).color)")
+        assert len(set(lanes)) == 2 and markers == lanes, (pose, markers, lanes)
+        expect(recipe.locator('img')).to_have_attribute('src', '/images/tlachihuani/handgi-resize-' + pose + '.webp')
+        recipe.locator('img').evaluate('img => img.decode()')
+        capture(page, out, f'{lang}-{layout}-pair-{pose}', '.hg-recipe')
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    print('Resize portraits and both hand pairs passed', lang, layout, flush=True)
 
 
 def check(page, origin, out, lang):
@@ -157,7 +212,8 @@ def check(page, origin, out, lang):
         'href', 'https://github.com/XAIHT/Tlachihuani/releases')
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     page.wait_for_function("Array.from(document.querySelectorAll('.hg-hero img')).every(i=>i.naturalWidth>0)")
-    expect(page.locator('.hg-hero, .hg-walk').locator('button, select, video, input, canvas, iframe, form')).to_have_count(0)
+    expect(page.locator('.hg-hero, .hg-walk, .hg-two').locator('select, video, input, canvas, iframe, form')).to_have_count(0)
+    expect(page.locator('.hg-walk button')).to_have_count(0)
     expected = ['Open hand', 'Peace sign', 'Closed fist'] if lang == 'en' else ['Mano abierta', 'Seña de paz', 'Puño cerrado']
     expect(page.locator('.hg-portraits li')).to_contain_text(expected)
     expect(page.locator('.hg-language')).to_contain_text('only in English' if lang == 'en' else 'solo está en inglés')
@@ -165,6 +221,7 @@ def check(page, origin, out, lang):
     expect(page.locator('.hg-dialog')).to_have_count(4)
     photos.photograph(lang + '-desktop')
     capture(page, out, lang + '-hero')
+    check_resize(page, out, lang, 'desktop')
     for dialog in ('library', 'editor', 'practice', 'saved'):
         front(page)
         selector = '[data-window="' + dialog + '"]'
@@ -192,6 +249,7 @@ def check(page, origin, out, lang):
         check_layout(page, lang, width)
         if width == 390:
             capture(page, out, lang + '-phone')
+            check_resize(page, out, lang, 'phone')
             menu = page.locator('.site-menu-button')
             menu.click()
             expect(menu).to_have_attribute('aria-expanded', 'true')

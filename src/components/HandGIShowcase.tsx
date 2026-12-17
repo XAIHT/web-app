@@ -28,7 +28,7 @@ export function HandGIExample() {
       <ol className="hg-portraits">
         {exampleSigns.map(({ id, src }, index) => (
           <li key={id}>
-            <img src={src} width="1448" height="1086" alt="" />
+            <img src={src} loading="lazy" width="1448" height="1086" alt="" />
             <span><b>0{index + 1}</b>{t.signs[id]}</span>
             {index < exampleSigns.length - 1 && <ArrowRight className="hg-arrow" aria-hidden="true" />}
           </li>
@@ -36,44 +36,6 @@ export function HandGIExample() {
       </ol>
       <p className="hg-credit">{t.photos}</p>
     </figure>
-  );
-}
-
-// Campaign stills for Resize Window (Tlachihuani 1.8.0). Each language has its own
-// text inside the image; the portrait in the first still is the AI-generated model, unchanged.
-const twoHandsImages = {
-  en: {
-    hero: '/images/tlachihuani/two-hands/en/hero.webp',
-    how: '/images/tlachihuani/two-hands/en/how-it-works.webp',
-    signs: '/images/tlachihuani/two-hands/en/four-signs.webp',
-  },
-  es: {
-    hero: '/images/tlachihuani/two-hands/es/hero.webp',
-    how: '/images/tlachihuani/two-hands/es/how-it-works.webp',
-    signs: '/images/tlachihuani/two-hands/es/four-signs.webp',
-  },
-} as const;
-
-export function HandGITwoHands() {
-  const { lang } = useLanguage();
-  const t = handgiCopy[lang].twoHands;
-  const images = twoHandsImages[lang];
-  return (
-    <section className="xt-section hg-two" id="two-hands" aria-labelledby="hg-two-title">
-      <div className="xt-shell">
-        <header className="xt-section-heading">
-          <span className="hg-kicker">{t.kicker}</span>
-          <h2 id="hg-two-title">{t.title}</h2>
-          <p>{t.intro}</p>
-        </header>
-        <div className="hg-two-gallery">
-          <img src={images.hero} alt={t.heroAlt} width="1920" height="1080" loading="lazy" decoding="async" />
-          <img src={images.how} alt={t.howAlt} width="1920" height="1080" loading="lazy" decoding="async" />
-          <img src={images.signs} alt={t.signsAlt} width="1920" height="1080" loading="lazy" decoding="async" />
-        </div>
-        <p className="hg-credit">{t.credit}</p>
-      </div>
-    </section>
   );
 }
 
@@ -96,7 +58,7 @@ export function HandGIWalkthrough() {
     <section className="xt-section hg-walk" id="gesture-studio" aria-labelledby="hg-guide">
       <div className="xt-shell">
         <header className="xt-section-heading">
-          <span className="hg-kicker">HandGI · Quick minimize</span>
+          <span className="hg-kicker" lang="en">HandGI · Quick minimize</span>
           <h2 id="hg-guide">{t.guide}</h2>
           <p className="hg-path">
             <span>{t.path}</span>
@@ -105,6 +67,7 @@ export function HandGIWalkthrough() {
             ))}
           </p>
         </header>
+        <HandGIExample />
         {dialogGuide.map(({ id, src, width, height, labels }, index) => {
           const dialog = t.dialogs[id];
           const notes: Record<string, string> = dialog.notes;

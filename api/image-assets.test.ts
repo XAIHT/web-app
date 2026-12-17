@@ -30,8 +30,8 @@ describe('WebP delivery', () => {
   it('ships every raster image as WebP, without duplicate PNG/JPEG payloads', () => {
     const publicFiles = files('public/images');
     expect(publicFiles.filter((file) => /\.(png|jpe?g|gif|bmp|tiff?)$/i.test(file))).toEqual([]);
-    expect(manifest.assets).toHaveLength(52);
-    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(52);
+    expect(manifest.assets).toHaveLength(57);
+    expect(new Set(manifest.assets.map((asset) => asset.destination)).size).toBe(57);
     expect(publicFiles.filter((file) => file.endsWith('.webp')).sort())
       .toEqual(manifest.assets.map((asset) => asset.destination).sort());
     expect(manifest.outputBytes).toBeLessThan(manifest.sourceBytes * 0.5);
@@ -74,6 +74,12 @@ describe('WebP delivery', () => {
   it('delivers the original XT artwork with lossless encoding', () => {
     expect(manifest.assets.find((asset) => asset.destination === 'public/images/tlachihuani/xt.webp'))
       .toMatchObject({ source: 'assets/image-sources/tlachihuani/xt.png', width: 128, height: 128, lossless: true });
+  });
+
+  it('keeps all five resize portraits at the aspect ratio used for the lock markers', () => {
+    const poses = manifest.assets.filter(a => a.destination.includes('/handgi-resize-'));
+    expect(poses).toHaveLength(5);
+    for (const pose of poses) expect(pose.width * 2).toBe(pose.height * 3);
   });
 
   it('preserves all four HandGI dialog captures pixel for pixel', () => {

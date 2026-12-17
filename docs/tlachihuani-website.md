@@ -28,22 +28,25 @@ existing sign-in and access controls.
 
 **English.** The website explains HandGI in both languages. Tlachihuani and HandGI
 have an English-only Windows interface. Tlamatini has English and Spanish editions.
-Three still portraits show how a hand position becomes part of a gesture. The
-`#gesture-studio` link opens a static walkthrough of the real Windows dialogs.
-The `#two-hands` section shows the 1.8.0 Resize Window gesture in three stills:
-the portrait with the steps, the five moves and the four frame signs. A link under
-the HandGI heading jumps to it. Each language loads its own stills, converted from
-the campaign set in `campaign/assets/handgi-two-hands/`.
-The website does not request camera access or change Windows or HandGI settings.
+The Resize Window tour illustrates four moments with still portraits. Select a
+moment to see the matching photo, description and sample window. The actual
+gesture in a new profile uses **two** stages. At `#two-hands`, the first pairs
+Present with Present. The finish pairs Front Left Hand Frame with Back Right
+Hand Frame with both locks checked. Choose the other diagonal to see Back Left
+Hand Frame paired with Front Right Hand Frame. The separate preset accepts both
+pairs and starts off. The guide never uses the camera or changes Windows settings.
+The `#gesture-studio` walkthrough shows three one-hand portraits and four real
+Windows dialogs for the custom Quick minimize example.
 
-**Español.** La página explica HandGI en español e inglés. La interfaz de
-Tlachihuani y HandGI solo está en inglés. Tlamatini sí tiene ediciones en ambos
-idiomas. Tres imágenes fijas muestran cómo combinar señas para crear un gesto.
-La sección `#gesture-studio` identifica los controles de las ventanas reales de
-Windows. La sección `#two-hands` muestra el gesto Resize Window de la versión 1.8.0
-en tres imágenes: el retrato con los pasos, los cinco movimientos y las cuatro señas
-de marco. Un enlace bajo el título de HandGI lleva a ella. Cada idioma carga sus
-propias imágenes. La página no pide acceso a la cámara ni modifica el equipo.
+**Español.** La guía de Resize Window muestra cuatro momentos con retratos. Al
+elegir uno, cambian la imagen, la explicación y la ventana de ejemplo. El gesto
+inicial tiene **dos** etapas. En `#two-hands` ambas manos empiezan en Present.
+La etapa final combina Front Left Hand Frame y Back Right Hand Frame con ambos
+bloqueos activados. La otra diagonal combina Back Left Hand Frame y Front Right
+Hand Frame. El gesto predefinido que admite ambas diagonales empieza desactivado.
+La página no usa la cámara ni cambia la configuración de Windows. La sección
+`#gesture-studio` muestra tres señas de una mano y cuatro ventanas de Windows
+para crear el ejemplo personalizado Quick minimize.
 
 | Stage / Etapa | Left hand | Right hand | Seña de la mano derecha |
 | --- | --- | --- | --- |
@@ -55,13 +58,13 @@ propias imágenes. La página no pide acceso a la cámara ni modifica el equipo.
 New profiles include Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window.
 Minimize Window uses Present → Open hand → Closed fist with the right hand. A saved library takes priority. The
 installed editor supports up to 1,000 gestures, each with up to 100 stages using
-one or both hands. A custom sign learned in Statics controls sound. Dynamics uses
+one or both hands. A custom sign learned in Statics can control sound or press a page key. Dynamics uses
 the built-in signs and per-hand conditions.
 
 **Quick minimize** es un ejemplo para esta guía. La acción **Minimize window**
 minimiza la ventana activa. Los siete gestos iniciales son Minimize Window,
 Maximize-Window, Open Start, Move Window, Prev Page, Next Page y Resize Window. Minimize Window usa Present → Open hand → Closed fist con la mano derecha. La biblioteca guardada tiene prioridad. El editor admite hasta 1,000 gestos de hasta 100
-etapas con una o ambas manos. Las señas que enseñas en Statics controlan el sonido.
+etapas con una o ambas manos. Las señas que enseñas en Statics permiten controlar el sonido o cambiar de página.
 Dynamics usa las señas integradas y las condiciones de cada mano.
 
 In XT, follow **Show panel → Services… → Runtime → HandGI → Signs…**. In
@@ -105,6 +108,7 @@ hosted integration contract and operational test history.
 | English and Spanish companion copy | `src/i18n/tlachihuani.ts` |
 | Portrait order and native control coordinates | `src/lib/handgi.ts` |
 | HandGI copy and Windows steps | `src/i18n/handgi.ts` |
+| Two-hand guide and corner markers | `src/components/HandGIResize.tsx` and `src/components/HandGIResize.css` |
 | HandGI walkthrough and responsive styles | `src/components/HandGIShowcase.tsx` and `src/components/HandGIShowcase.css` |
 | Companion version and destinations | `src/lib/tlachihuani-release.ts` |
 | Public product page | `src/pages/Tlachihuani.tsx` |
@@ -130,7 +134,7 @@ direct download. Recheck actual asset URLs before replacing it with a direct ZIP
 
 ## Branding and image maintenance
 
-Three AI-generated still portraits illustrate the signs. The four camera-off
+Eight AI-generated portraits illustrate the signs and movements. The four camera-off
 Windows captures use lossless WebP. See [the image notes](../public/images/tlachihuani/README.md)
 for capture conditions and image sources. Lettered callouts live in the page and
 leave the original screenshot pixels intact.
@@ -169,7 +173,8 @@ The broader acceptance checklist for the website includes the following checks i
    browser title, description, icon, capability cards, questions, releases and support links.
 2. Check the open palm, V and fist in order, the language notice and the four
    Windows dialogs. Verify the control labels against the lettered callouts and
-   confirm the illustration has no camera, video or interactive gesture controls.
+   confirm the page never requests the camera. Check all four photos with the
+   keyboard and both diagonals with the pointer. Confirm the labels and locks change together.
 3. Follow the installation anchor and check that its heading clears the fixed nav.
 4. Expand and collapse a question with both pointer and keyboard.
 5. Switch languages, reload and return home. Check language persistence and titles.
