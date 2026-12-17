@@ -34,7 +34,7 @@ and its matching SHA-256 file.
 
 The English and Spanish editions distinguish spoken and typed messages, including corrections.
 Tlamatini can explain which of her 93 workflow agents to use and when Ask Execs requests approval.
-See the [14 December product notes](docs/tlamatini-2.2.0.md) for both editions. Tlachihuani's latest release is 1.7.1.
+See the [14 December product notes](docs/tlamatini-2.2.0.md) for both editions. Tlachihuani's latest release is 1.8.0.
 
 Both editions offer 131 editable prompts. The catalog selects the appropriate mode for each card.
 Canvas protects unsaved work if the file on disk changes. The six Kyber agents use separate
@@ -69,8 +69,8 @@ KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryp
 
 LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
 
-The companion **Tlachihuani 1.7.1** starts new users with hand control paused and six HandGI gestures
-(Minimize Window, Maximize-Window, Open Start and Move Window). Saved libraries take precedence.
+The companion **Tlachihuani 1.8.0** starts new users with hand control paused and seven HandGI gestures
+(Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window). Saved libraries take precedence.
 The custom Quick minimize tutorial uses a different sequence. Close the claw to grab the active
 window. Open it to release the window. **Try it → Last signs** lists the signs each hand made. Its links point to
 [XAIHT/Tlachihuani](https://github.com/XAIHT/Tlachihuani); the former
@@ -115,7 +115,7 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.7.1**,
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.8.0**,
 repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
 than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
 for publication and validation details.

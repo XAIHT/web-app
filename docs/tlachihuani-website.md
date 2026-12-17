@@ -45,15 +45,15 @@ Windows. La página no pide acceso a la cámara ni modifica el equipo.
 | 3 | Indifferent | Closed fist | Puño cerrado |
 
 **Quick minimize** is an example created for the guide. It uses **Minimize window**.
-New profiles include Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page and Next Page.
+New profiles include Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window.
 Minimize Window uses Present → Open hand → Closed fist with the right hand. A saved library takes priority. The
 installed editor supports up to 1,000 gestures, each with up to 100 stages using
 one or both hands. A custom sign learned in Statics controls sound. Dynamics uses
 the built-in signs and per-hand conditions.
 
 **Quick minimize** es un ejemplo para esta guía. La acción **Minimize window**
-minimiza la ventana activa. Los seis gestos iniciales son Minimize Window,
-Maximize-Window, Open Start, Move Window, Prev Page y Next Page. Minimize Window usa Present → Open hand → Closed fist con la mano derecha. La biblioteca guardada tiene prioridad. El editor admite hasta 1,000 gestos de hasta 100
+minimiza la ventana activa. Los siete gestos iniciales son Minimize Window,
+Maximize-Window, Open Start, Move Window, Prev Page, Next Page y Resize Window. Minimize Window usa Present → Open hand → Closed fist con la mano derecha. La biblioteca guardada tiene prioridad. El editor admite hasta 1,000 gestos de hasta 100
 etapas con una o ambas manos. Las señas que enseñas en Statics controlan el sonido.
 Dynamics usa las señas integradas y las condiciones de cada mano.
 
@@ -106,7 +106,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.7.1** and Tlamatini **2.2.0** retain their separate version
+Tlachihuani **1.8.0** and Tlamatini **2.2.0** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
