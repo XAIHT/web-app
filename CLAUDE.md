@@ -37,9 +37,9 @@ This is the authoritative onboarding document for any AI assistant (Claude Code,
 
 This checkout is the **XAIHT website**, built with React 19, Hono, tRPC and MySQL. Use [README.md](README.md) for its file layout and commands, and [the remote-prompt guide](docs/remote-prompts.md) for its integration contract. The desktop Django architecture, file paths, commands and inventories retained below are inherited **Tlamatini product reference**, not the website repository layout. Dated desktop descriptions are historical; the current English product inventory is recorded in [the campaign ledger](campaign/research/product_claims_ledger.md). Private-data, author-attribution and development-execution rules still apply.
 
-## Website agent catalog · 14 December 2026
+## Website agent catalog · 22 December 2026
 
-Both Tlamatini editions are at **2.2.0**. Tlachihuani is at **1.8.0**. [Current website notes](docs/tlamatini-2.2.0.md) cover the four firmware agents, installer names and matching checksums.
+Both Tlamatini editions are at **2.3.0**. Tlachihuani is at **1.10.0**. The [website notes](docs/tlamatini-2.3.0.md) cover account settings, reset options, installer names and checksums. See the [HandGI guide](docs/tlachihuani-website.md) for tilted signs, shortcuts and key locks.
 
 The [current inventory](README.md#local-file-protection) has 93 workflow agents, 74 chat launchers, 117 built-in tools and 29 skills. Keep the six file agents separate from LegacyBufferKeys and the two older buffer tools. Update both languages in `src/i18n/translations.ts`, the Home and Launch counts and `api/tlamatini-content.test.ts` together. The desktop notes below are historical.
 

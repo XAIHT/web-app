@@ -85,10 +85,10 @@ describe('link classification', () => {
   });
 
   it('counts a Tlachihuani download button only when the page marks it', () => {
-    const url = `${TLACHIHUANI}/releases/tag/v1.8.0`;
-    expect(classifyLink(url, { track: 'download', version: 'v1.8.0' })).toMatchObject({
+    const url = `${TLACHIHUANI}/releases/tag/v1.10.0`;
+    expect(classifyLink(url, { track: 'download', version: 'v1.10.0' })).toMatchObject({
       event: 'download_click',
-      params: { product: 'tlachihuani', edition: 'companion', version: 'v1.8.0', download_type: 'release_page' },
+      params: { product: 'tlachihuani', edition: 'companion', version: 'v1.10.0', download_type: 'release_page' },
     });
     expect(classifyLink(url)).toMatchObject({ event: 'github_click', params: { repository: 'XAIHT/Tlachihuani', link_kind: 'releases' } });
   });

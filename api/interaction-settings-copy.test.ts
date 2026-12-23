@@ -28,8 +28,15 @@ describe('current interaction settings marketing', () => {
     }
     expect(overview).toMatch(/changes no file and runs no command|no edita archivos ni ejecuta comandos/);
     expect(overview).toMatch(/next action|siguiente acción/);
-    expect(overview).toMatch(/Account behavior follows chat and both workflow panels|comportamiento sigue tu cuenta en chat y ambos paneles/);
-    expect(overview).toMatch(/appearance stays with this account in this browser|apariencia queda en este navegador/);
+    expect(overview).toMatch(/your account across chat and both workflow panels|en tu cuenta .*para el chat y ambos paneles/);
+    expect(overview).toMatch(/typing speeds and font sizes|velocidad de escritura y el tamaño de letra/);
+    expect(overview).toContain(lang === 'es' ? 'Restablecer todos los ajustes de la interfaz…' : 'Reset all interface settings…');
+    expect(overview).toMatch(/chats, files, flows and models|chats, archivos, flujos y modelos/);
+    const install = installationSteps(lang).install_tlamatini;
+    expect(install).toContain(lang === 'es' ? 'Acerca de → Buscar actualizaciones' : 'About → Check for updates');
+    expect(install).toContain(lang === 'es' ? 'todas las cuentas' : 'all accounts');
+    expect(install).toContain(lang === 'es' ? 'Tlamatini-Spanish.exe' : 'Tlamatini.exe');
+    expect(install).toContain('pkg.zip');
     expect(overview).toMatch(/Opening settings stops tutoring|Abrir ajustes detiene la tutoría/);
     const terminal = translations[lang].home.tools.items.find(item => item.id === 'browser_desktop')!.desc;
     expect(terminal).toMatch(/without killing the process|sin matar el proceso/);

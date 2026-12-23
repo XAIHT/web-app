@@ -5,10 +5,12 @@ import { tlachihuaniRelease } from '../lib/tlachihuani-release';
 export function installationSteps(lang: Lang): Record<string, string> {
   const edition = editions[lang];
   if (lang === 'en') return {
-    install_tlamatini: `1. [Download Tlamatini ${edition.installerTag} for Windows 11 x64](${edition.installerUrl}). Compare the SHA-256 of **${edition.installerName}** with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
+    install_tlamatini: `**Already using Tlamatini?** Choose **About → Check for updates** to keep your layout. The first account to open Tlamatini in this browser inherits the previous layout. Reinstalling with **Installer.exe** resets interface settings for **all accounts**.
+
+1. [Download Tlamatini ${edition.installerTag} for Windows 11 x64](${edition.installerUrl}). Compare the SHA-256 of **${edition.installerName}** with the [checksum file](${edition.checksumUrl}). [Release page](${edition.releaseUrl}).
 2. Right-click the ZIP and choose **Extract All**. Open the extracted folder and keep **pkg.zip** beside **Installer.exe**.
-3. Open **Installer.exe**, choose your installation folder, review, and click **Install**. Tlamatini installs exactly in the folder you choose; **Abort installation** stops it and undoes every change. Python is included; you do not need to install it separately.
-4. Launch Tlamatini from her shortcut. If the browser does not open, visit [Tlamatini on this computer](http://127.0.0.1:8000/). Sign in with **user** / **changeme** and change the password immediately.
+3. Open **Installer.exe**, choose your installation folder, review, and click **Install**. Tlamatini installs exactly in the folder you choose. During copying, **Abort installation** requests a rollback. Check the recovery report if it cannot finish. Python is included; you do not need to install it separately.
+4. The desktop shortcut opens **Tlamatini.exe** directly. If the browser does not open, visit [Tlamatini on this computer](http://127.0.0.1:8000/). On a fresh install, sign in with **user** / **changeme** and change the password immediately. Returning users can sign in with their existing credentials.
 
 Continue with Ollama below to connect your models. Tlamatini is free and open-source.`,
     install_ollama: `1. [Download Ollama for Windows](https://ollama.com/download/windows) and run its installer. Leave Ollama running.
@@ -47,7 +49,7 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 [Model guide](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Canvas guide](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
     configure_torrenter: `Torrenter is optional: **you do not need it to start chatting**. It uses the separately installed **Tlachihuani Jobs and XT** companion.
 
-1. Download Tlachihuani's complete Windows installation ZIP from its [Windows releases](${tlachihuaniRelease.downloadUrl}). Verify its [SHA-256](${tlachihuaniRelease.checksumUrl}), extract it, read **START-HERE.html**, and run **Installer.exe**. Services start **Stopped / Manual**; starting XT at sign-in starts only the tray icon.
+1. Download the complete Tlachihuani ${tlachihuaniRelease.tag} Windows ZIP from its [Windows releases](${tlachihuaniRelease.downloadUrl}). Verify its [SHA-256](${tlachihuaniRelease.checksumUrl}), extract it, read **START-HERE.html**, and run **Installer.exe**. Services start **Stopped / Manual**; starting XT at sign-in starts only the tray icon.
 2. Right-click **XT -> Start Services**, then open **Panels -> Torrenter Workspace** in Tlamatini. No pairing code is needed; use your normal account and enable Torrenter and Chat-Agent-Torrenter in Configure.
 3. Add a magnet or .torrent, inspect its metadata, choose files, and download. Extra metadata requests queue when all four slots are busy. Waiting is not completion.
 4. Check **Verified output** for the actual saved path and SHA-256. Files normally go to Windows Downloads/Torrenter, with this edition's content_generated/Torrenter as fallback. If both fail, delivery reports an error.
@@ -55,10 +57,12 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 Closing chat does not stop active downloads. **Remove record keeps files**; **Erase files** needs approval in XT. [Full Torrenter guide](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
   };
   return {
-    install_tlamatini: `1. [Descarga Tlamatini en español ${edition.installerTag} para Windows 11 x64](${edition.installerUrl}). Compara el SHA-256 de **${edition.installerName}** con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
-2. Haz clic derecho en el ZIP y elige **Extraer todo**. Abre la carpeta extraída y conserva **pkg.zip** junto a **Installer.exe**.
-3. Abre **Installer.exe**, elige la carpeta de instalación, revisa y pulsa **Instalar**. Tlamatini se instala justo en la carpeta que elijas; **Abortar instalación** la detiene y deshace cada cambio. Python viene incluido; no necesitas instalarlo por separado.
-4. Inicia Tlamatini desde su acceso directo. Si el navegador no se abre, visita [Tlamatini en este equipo](http://127.0.0.1:8000/). Entra con **user** / **changeme** y cambia la contraseña de inmediato.
+    install_tlamatini: `**¿Ya usas Tlamatini?** Con **Acerca de → Buscar actualizaciones**, la primera cuenta que uses en este navegador conserva la distribución anterior. Reinstalar con **Installer.exe** restablece la interfaz de **todas las cuentas**.
+
+1. [Descarga Tlamatini en español ${edition.installerTag} para Windows 11 x64](${edition.installerUrl}). Compara el SHA-256 de **${edition.installerName}** con el [archivo de verificación](${edition.checksumUrl}). [Página de la versión](${edition.releaseUrl}).
+2. Elige **Extraer todo** en el ZIP. Deja **pkg.zip** junto a **Installer.exe**.
+3. Abre **Installer.exe**, elige la carpeta, revisa y pulsa **Instalar**. Python viene incluido. Durante la copia, **Abortar instalación** solicita revertir los cambios. Si la recuperación queda incompleta, consulta el informe.
+4. El acceso directo abre **Tlamatini-Spanish.exe**. Si no se abre el navegador, visita [Tlamatini](http://127.0.0.1:8000/). Usa tu cuenta. En una instalación nueva, entra con **user** / **changeme** y cambia la contraseña de inmediato.
 
 Continúa con Ollama abajo para conectar tus modelos. Tlamatini es gratuita y de código abierto.`,
     install_ollama: `1. [Descarga Ollama para Windows](https://ollama.com/download/windows) y ejecuta su instalador. Deja Ollama abierto.
@@ -97,7 +101,7 @@ Usa **Step-by-Step** para avanzar con guía. El **micrófono junto a Enviar** di
 [Guía de modelos](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Guía del Canvas](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
     configure_torrenter: `Torrenter es opcional: **no lo necesitas para empezar a conversar**. Utiliza **Tlachihuani Jobs y XT**, un complemento que se instala por separado.
 
-1. Descarga el ZIP completo de Tlachihuani para Windows desde sus [versiones para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el [SHA-256](${tlachihuaniRelease.checksumUrl}), extrae todo, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**; iniciar XT con Windows sólo abre el icono de la bandeja.
+1. Descarga el ZIP completo de Tlachihuani ${tlachihuaniRelease.tag} para Windows desde sus [versiones para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el [SHA-256](${tlachihuaniRelease.checksumUrl}), extrae todo, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**; iniciar XT con Windows sólo abre el icono de la bandeja.
 2. Haz clic derecho en **XT -> Start Services** y abre **Paneles -> Descargas de Torrenter** en Tlamatini. Sin código de vinculación: usa tu cuenta habitual y activa Torrenter y Chat-Agent-Torrenter en Configurar.
 3. Agrega un magnet o .torrent, revisa sus metadatos, elige archivos y descarga. Si las cuatro solicitudes de metadatos están ocupadas, las demás esperan en cola. Esperar no es completar.
 4. Revisa **Verified output** para conocer la ruta real y SHA-256. El destino habitual es Descargas de Windows/Torrenter, con content_generated/Torrenter de esta edición como alternativa. Si ambos destinos fallan, se informa del error.

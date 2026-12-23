@@ -51,8 +51,8 @@ const copy = {
     platform: 'Explore Tlamatini',
     proof: ['Workflow agents', 'Multi-Turn tools', 'Inspectable skills', 'Product version'],
     shiftLabel: 'The product thesis',
-    shiftTitle: 'The next AI workspace must know the project and act across it.',
-    shiftBody: `Tlamatini controls Unreal Engine and Blender, works with STM32 and ESP32, speaks with Talker, and listens with Whisperer. In ${editions.en.tag}, talk with her like a person in Voice Mode, keep up to 32 documents open in the Canvas, choose the snapshots chat can use, and learn across files with Interactor. Follow verified downloads with Torrenter, keep Enter in your hands with Terminater, and bring 117 built-in Multi-Turn tools to your next idea.`,
+    shiftTitle: 'Your workspace is ready when you sign in.',
+    shiftBody: `Tlamatini controls Unreal Engine and Blender, works with STM32 and ESP32, speaks with Talker, and listens with Whisperer. In ${editions.en.tag}, every account keeps its chat layout, terminal size, voice settings and workflow zoom, even in the same browser. Talk with her in Voice Mode and learn across 32 Canvas documents with Interactor. Follow verified downloads with Torrenter, keep Enter in your hands with Terminater, and bring 117 built-in Multi-Turn tools to your next idea.`,
     capabilitiesLabel: 'One operator, six working surfaces',
     capabilitiesTitle: 'Built for the places where software becomes something real.',
     capabilityCopy: [
@@ -89,8 +89,8 @@ const copy = {
     platform: 'Explorar Tlamatini',
     proof: ['Agentes de flujo', 'Herramientas Multi-Turn', 'Skills inspeccionables', 'Versión actual'],
     shiftLabel: 'La tesis del producto',
-    shiftTitle: 'El próximo espacio de IA debe conocer el proyecto y actuar en todo él.',
-    shiftBody: `Tlamatini controla Unreal Engine y Blender, trabaja con STM32 y ESP32, habla con Talker y escucha con Whisperer. En ${editions.es.tag}, conversa con ella como con una persona en el Modo de voz, conserva hasta 32 documentos abiertos en el Canvas, elige las copias que el chat puede usar como contexto y aprende entre archivos con Interactor. Sigue descargas verificadas con Torrenter, conserva Enter con Terminater y pon 117 herramientas Multi-Turn al servicio de tu próxima idea.`,
+    shiftTitle: 'Tu espacio de trabajo te espera al iniciar sesión.',
+    shiftBody: `Tlamatini controla Unreal Engine y Blender, trabaja con STM32 y ESP32, habla con Talker y escucha con Whisperer. En ${editions.es.tag}, cada cuenta conserva la distribución del chat, el tamaño de las terminales, los ajustes de voz y el zoom de los flujos, incluso en el mismo navegador. Conversa con ella en el Modo de voz y aprende con Interactor en 32 documentos de Canvas. Sigue descargas verificadas con Torrenter, conserva Enter con Terminater y pon 117 herramientas Multi-Turn al servicio de tu próxima idea.`,
     capabilitiesLabel: 'Una operadora, seis superficies de trabajo',
     capabilitiesTitle: 'Hecha para los lugares donde el software se vuelve algo real.',
     capabilityCopy: [

@@ -24,6 +24,39 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
+## HandGI 1.10.0 · Signs and shortcuts / Señas y atajos
+
+**English.** Face your palm toward the camera with four straight fingers pointing up for **Open hand**
+(up to 12° from vertical). Spread the thumb and lean to either side by 18° to 100° for a tilted sign.
+The gap helps prevent accidental changes. A tilt ends an upright hold. **Try it → Last signs** shows the result.
+
+**Español.** Para **Open hand**, muestra la palma a la cámara y apunta los cuatro dedos rectos hacia
+arriba (hasta 12° respecto a la vertical). Separa el pulgar e inclina la mano de 18° a 100° hacia cualquier
+lado. El margen ayuda a evitar cambios involuntarios. Al inclinar la mano termina el bloqueo de la seña
+vertical. Comprueba la seña en **Try it → Last signs**.
+
+| Toward the camera / Hacia la cámara | Left / Izquierda | Right / Derecha |
+| --- | --- | --- |
+| Palm / Palma inclinada | Left tilted palm | Right tilted palm |
+| Back / Dorso inclinado | Left tilted back of hand | Right tilted back of hand |
+
+**English.** The four signs start off. Statics includes 16 signs and Dynamics offers 12 per hand.
+Assign Alt+Tab or Ctrl+Tab in Statics for a single shortcut. In Dynamics, set one start-and-finish
+stage with Open hand on the left and Right tilted palm on the right. Choose Alt+Tab and check Alt
+only under Left lock. Hold the left hand upright. Tilt, relax for at least 250 ms and repeat with
+the right hand. Release the left hand to select. Use Ctrl+Tab and Ctrl for tabs in supported apps.
+
+**Español.** Las cuatro señas empiezan desactivadas. Statics incluye 16 señas y Dynamics ofrece 12 por mano.
+Para enviar Alt+Tab o Ctrl+Tab una vez, usa Statics. En Dynamics, crea una sola etapa de inicio y fin
+con Open hand a la izquierda y Right tilted palm a la derecha. Elige Alt+Tab y marca solo Alt en Left lock.
+Mantén vertical la izquierda. Inclina la derecha, relájala al menos 250 ms y repite. Suelta la izquierda
+para elegir. Usa Ctrl+Tab y Ctrl para recorrer pestañas en las aplicaciones compatibles.
+
+Either hand may hold the key. Only one can own it in the finish stage. Indifferent and Not present
+cannot hold a key. Present requires a named sign in the path. Keep window locks separate. Practice
+sends no desktop keystrokes. Pausing control or losing the holding hand releases the key.
+[Desktop release guide](https://github.com/XAIHT/Tlachihuani/blob/v1.10.0/docs/releases/v1.10.0.md)
+
 ## HandGI in the browser / HandGI en el navegador
 
 **English.** The website explains HandGI in both languages. Tlachihuani and HandGI
@@ -58,13 +91,13 @@ para crear el ejemplo personalizado Quick minimize.
 New profiles include Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window.
 Minimize Window uses Present → Open hand → Closed fist with the right hand. A saved library takes priority. The
 installed editor supports up to 1,000 gestures, each with up to 100 stages using
-one or both hands. A custom sign learned in Statics can control sound or press a page key. Dynamics uses
+one or both hands. A sign in Statics can control sound, press a page key or send a Tab shortcut. Dynamics uses
 the built-in signs and per-hand conditions.
 
 **Quick minimize** es un ejemplo para esta guía. La acción **Minimize window**
 minimiza la ventana activa. Los siete gestos iniciales son Minimize Window,
 Maximize-Window, Open Start, Move Window, Prev Page, Next Page y Resize Window. Minimize Window usa Present → Open hand → Closed fist con la mano derecha. La biblioteca guardada tiene prioridad. El editor admite hasta 1,000 gestos de hasta 100
-etapas con una o ambas manos. Las señas que enseñas en Statics permiten controlar el sonido o cambiar de página.
+etapas con una o ambas manos. En Statics puedes asignar una seña al sonido, al cambio de página o a un atajo con Tab.
 Dynamics usa las señas integradas y las condiciones de cada mano.
 
 In XT, follow **Show panel → Services… → Runtime → HandGI → Signs…**. In
@@ -117,7 +150,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.8.0** and Tlamatini **2.2.0** retain their separate version
+Tlachihuani **1.10.0** and Tlamatini **2.3.0** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -128,11 +161,11 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.8.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.8.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.10.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.10.0`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
-or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.2.0.md#windows-11-x64)
+or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)
 apply to all three installers.
 
 On 7 December 2026, the public releases check of the former repository exposed v0.2.1

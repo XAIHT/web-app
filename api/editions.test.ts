@@ -7,8 +7,8 @@ import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 import { translations } from '@/i18n/translations';
 
 describe('language selects the application edition', () => {
-  it('advertises 2.2.0 as the one latest release for both editions', () => {
-    expect(LATEST_RELEASE).toBe('2.2.0');
+  it('advertises 2.3.0 as the one latest release for both editions', () => {
+    expect(LATEST_RELEASE).toBe('2.3.0');
     expect(editions.en.version).toBe(LATEST_RELEASE);
     expect(editions.es.version).toBe(LATEST_RELEASE);
     expect(readFileSync('index.html', 'utf8')).toContain(`Tlamatini ${LATEST_RELEASE}`);

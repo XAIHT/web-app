@@ -5,8 +5,8 @@
 #
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(2, 2, 0, 0),
-    prodvers=(2, 2, 0, 0),
+    filevers=(2, 3, 0, 0),
+    prodvers=(2, 3, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -22,12 +22,12 @@ VSVersionInfo(
           [
             StringStruct(u'CompanyName',      u'XAIHT'),
             StringStruct(u'FileDescription',  u'Tlamatini — Locally-deployed AI developer assistant'),
-            StringStruct(u'FileVersion',      u'2.2.0'),
+            StringStruct(u'FileVersion',      u'2.3.0'),
             StringStruct(u'InternalName',     u'Tlamatini'),
             StringStruct(u'LegalCopyright',   u'GPL-3.0'),
             StringStruct(u'OriginalFilename', u'Tlamatini.exe'),
             StringStruct(u'ProductName',      u'Tlamatini'),
-            StringStruct(u'ProductVersion',   u'2.2.0'),
+            StringStruct(u'ProductVersion',   u'2.3.0'),
           ],
         ),
       ],

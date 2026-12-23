@@ -455,7 +455,7 @@ describe('Tlamatini current release website truth contract', () => {
       for (const label of ['Config -> Mic', lang === 'es' ? 'Config -> Modelos -> Voz' : 'Config -> Models -> Speech', lang === 'es' ? 'Voz' : 'Voice', 'beam/VAD']) {
         expect(mic).toContain(label);
       }
-      expect(mic).toMatch(/this browser|este navegador/);
+      expect(mic).toMatch(/for your account|en tu cuenta/);
       expect(mic).toMatch(/next recording|próxima grabación/);
       expect(findTool('prompt_catalog')?.desc).toContain('Config -> Mic');
       expect(findTool('prompt_catalog')?.desc).toMatch(/automatic sending or an editable draft|envío automático o un borrador editable/);
@@ -869,7 +869,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(presence.desc).toMatch(/pointer or keyboard|puntero o teclado/);
       expect(presence.desc).toContain(lang === 'es' ? 'Vistas -> Canvas' : 'Views -> Canvas');
       expect(presence.spotlight.desc).toContain('Config -> Mic');
-      expect(copy.ascii.phrases.some((phrase) => phrase.includes('Reset Layout'))).toBe(true);
+      expect(copy.ascii.phrases.some((phrase) => phrase.includes(lang === 'es' ? 'Restablecer distribución' : 'Reset layout'))).toBe(true);
     }
   });
 
@@ -1049,7 +1049,7 @@ describe('Tlamatini current release website truth contract', () => {
       const control = copy.tlamatini.presence.panels.find((panel) => panel.id === 'control')?.desc ?? '';
       for (const term of (lang === 'es' ? ['Vistas -> Canvas', 'Vistas -> Restablecer distribución'] : ['Views -> Canvas', 'Views -> Reset layout'])) expect(control).toContain(term);
       expect(control).toMatch(/document, draft, history, or loaded context|documento, borrador, historial ni contexto/);
-      expect(control).toMatch(/per account in this browser|por cuenta en este navegador/);
+      expect(control).toMatch(/layout per account|distribución por cuenta/);
       expect(control).toMatch(/syncs tabs|sincroniza pestañas/);
       expect(control).toMatch(/Opening a file reveals the canvas|Abrir un archivo revela el lienzo/);
       expect(control).toMatch(/showing it keeps her docked|al mostrarlo sigue acoplada/);
@@ -1057,7 +1057,7 @@ describe('Tlamatini current release website truth contract', () => {
       const portrait = copy.tlamatini.presence.panels.find((panel) => panel.id === 'friendly')?.desc ?? '';
       expect(portrait).toMatch(/centered over the whole Mic-to-Send row|centrado sobre toda la fila de Mic a Enviar/);
       expect(portrait).toContain('120');
-      expect(copy.ascii.phrases.some((phrase) => phrase.includes('Reset Layout'))).toBe(true);
+      expect(copy.ascii.phrases.some((phrase) => phrase.includes(lang === 'es' ? 'Restablecer distribución' : 'Reset layout'))).toBe(true);
     }
   });
 
