@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/build-server.mjs",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "images:previews": "node scripts/build-preview-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "cross-env NODE_ENV=production node dist/boot.js",

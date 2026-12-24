@@ -667,6 +667,7 @@ One-off provisioning/operations live in `scripts/` (run on the VM):
 | `npm run dev` | Vite + Hono dev server on :3000. |
 | `npm run build` | Build the SPA and bundle the server into `dist/`. |
 | `npm run images:optimize` | Regenerate full-resolution WebP images and their size/hash manifest from preserved artwork. |
+| `npm run images:previews` | Regenerate the three 1200 × 630 JPEG link-preview pictures in `public/og/`. |
 | `npm start` | Run the production server (`dist/boot.js`). |
 | `npm run preview` | Preview the built SPA. |
 | `npm run check` | `tsc -b` — full type-check. |
@@ -684,6 +685,15 @@ then `npm test` and `npm run build`. Keep the generated images and
 `assets/image-manifest.json` together. Tiny SVG logos and MP4 videos retain their
 native formats. See [Image Optimization](docs/image-optimization.md) for the
 encoding policy, measured savings, and verification scope.
+
+Link previews are the one exception. A chat app (WhatsApp, Telegram, Slack,
+Discord) that receives a link asks the server for the page and reads its title,
+text and picture from the HTML, without running the app. The server therefore
+answers every page address with the app shell for every client and writes that
+page's own Open Graph tags into it, in English or, with `?lang=es`, in Spanish
+(`api/lib/page-preview.ts`; the text comes from `src/i18n/page-meta.ts`, which
+the browser uses too). The pictures are JPEG, because not every chat app reads
+WebP, and live in `public/og/`. A new page needs its address in `sitePages`.
 
 ---
 

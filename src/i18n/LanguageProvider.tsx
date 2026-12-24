@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LanguageContext } from './context';
-import { editions, isLang, localizePath, type Lang } from './editions';
-import { tlachihuaniCopy } from './tlachihuani';
+import { isLang, localizePath, type Lang } from './editions';
+import { pageMeta } from './page-meta';
 
 const STORAGE_KEY = 'xaiht-lang';
 
@@ -25,15 +25,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    const isCompanion = location.pathname === '/tlachihuani';
-    document.title = isCompanion
-      ? `XAIHT | Tlachihuani | ${tlachihuaniCopy[lang].label}`
-      : `XAIHT | Tlamatini | ${editions[lang].label}`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', isCompanion
-      ? tlachihuaniCopy[lang].intro
-      : lang === 'es'
-      ? `Tlamatini ${editions.es.tag} en español. Compila y verifica firmware para STM32 y ESP32, controla Unreal Engine y Blender o conversa con ella en el Modo de voz.`
-      : `Tlamatini ${editions.en.tag} in English. Build and verify STM32 and ESP32 firmware, control Unreal Engine and Blender, or talk with her in Voice Mode.`);
+    // The server writes the same text into the page for link previews.
+    const meta = pageMeta(location.pathname, lang);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
     try { window.localStorage.setItem(STORAGE_KEY, lang); } catch { /* Optional persistence. */ }
   }, [lang, location.pathname]);
 
