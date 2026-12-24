@@ -74,10 +74,12 @@ KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryp
 
 LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
 
-The companion **Tlachihuani 1.10.0** starts new users with hand control paused and seven HandGI gestures
+The companion **Tlachihuani 1.11.0** starts new users with hand control paused and seven HandGI gestures
 (Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window). Saved libraries take precedence.
 The [HandGI guide](docs/tlachihuani-website.md) covers the four tilted signs and the upright Open hand rule.
 Assign Alt+Tab or Ctrl+Tab once or hold the modifier with one hand and advance with the other.
+Since 1.11.0 a Move Window or Resize Window hold stays locked while the picture of a hand is unclear for a moment,
+and a hand the camera loses briefly continues the same hold when it returns.
 The custom Quick minimize tutorial uses a different sequence. Close the claw to grab the active
 window. Open it to release the window. **Try it → Last signs** lists the signs each hand made. Its links point to
 [XAIHT/Tlachihuani](https://github.com/XAIHT/Tlachihuani); the former
@@ -126,7 +128,7 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.10.0**,
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.11.0**,
 repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
 than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
 for publication and validation details.

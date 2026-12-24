@@ -73,6 +73,14 @@ describe('Tlachihuani public companion', () => {
     expect(copy.intro).toContain('Ctrl+Tab');
   });
 
+  it.each(['en', 'es'] as const)('explains that a held window survives an unclear picture in %s', lang => {
+    const answers = tlachihuaniCopy[lang].faq.items.map(item => item.answer).join(' ');
+    expect(answers).toContain('1.11.0');
+    expect(answers).toContain(lang === 'es' ? 'imagen poco clara' : 'unclear picture');
+    expect(answers).toContain(lang === 'es' ? '0.4 segundos' : '0.4 seconds');
+    expect(answers).toContain(lang === 'es' ? 'espera por mano perdida' : 'lost-hand wait');
+  });
+
   it('keeps the companion download separate from either Tlamatini installer', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
@@ -83,8 +91,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.10.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.10.0');
+  it('names Tlachihuani 1.11.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.11.0');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

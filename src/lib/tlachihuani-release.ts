@@ -1,6 +1,6 @@
 // Tlachihuani has its own release lifecycle and installer, shared by both website languages.
 // Use the verified public release list: never construct an unverified ZIP URL.
-const version = '1.10.0';
+const version = '1.11.0';
 
 const repository = 'Tlachihuani';
 const tag = `v${version}`;

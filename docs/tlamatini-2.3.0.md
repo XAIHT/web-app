@@ -1,6 +1,6 @@
-# Tlamatini 2.3.0 and Tlachihuani 1.10.0
+# Tlamatini 2.3.0 and Tlachihuani 1.11.0
 
-22 December 2026 · XAIHT · Angela López Mendoza
+22 December 2026 · Tlachihuani 1.11.0 added 23 December 2026 · XAIHT · Angela López Mendoza
 
 ## Your workspace
 
@@ -50,11 +50,12 @@ Ajusta el texto de la consola con Ctrl y la rueda o el panel táctil. Selecciona
 | --- | --- | --- |
 | English | [Tlamatini_Release_v2.3.0_Win11x64.zip](https://github.com/XAIHT/Tlamatini/releases/download/v2.3.0/Tlamatini_Release_v2.3.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini_Release_v2.3.0_Win11x64.zip.sha256) |
 | Español | [Tlamatini-Spanish_Release_v2.3.0_Win11x64.zip](https://github.com/XAIHT/Tlamatini-Spanish/releases/download/v2.3.0/Tlamatini-Spanish_Release_v2.3.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini-Spanish_Release_v2.3.0_Win11x64.zip.sha256) |
-| Tlachihuani | [Tlachihuani_Release_v1.10.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases/download/v1.10.0/Tlachihuani_Release_v1.10.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.10.0_Win11x64.zip.sha256) |
+| Tlachihuani | [Tlachihuani_Release_v1.11.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases/download/v1.11.0/Tlachihuani_Release_v1.11.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.11.0_Win11x64.zip.sha256) |
 
 The language selector changes the Tlamatini repository, source, ZIP and checksum together.
 Both languages share the English-only Windows companion. See [HandGI signs and shortcuts](tlachihuani-website.md)
 for the four tilts, one-shot shortcuts and held Alt and Ctrl examples.
+Tlachihuani 1.11.0 keeps a Move Window or Resize Window hold locked while the picture of a hand is unclear for a moment.
 
 Before deployment, check that each Windows link downloads the exact ZIP and compare its SHA-256
 with the response from the new website build. A source archive has a different hash.

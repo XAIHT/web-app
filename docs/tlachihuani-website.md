@@ -24,7 +24,7 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
-## HandGI 1.10.0 · Signs and shortcuts / Señas y atajos
+## HandGI 1.11.0 · Signs, shortcuts and holds / Señas, atajos y ventanas sostenidas
 
 **English.** Face your palm toward the camera with four straight fingers pointing up for **Open hand**
 (up to 12° from vertical). Spread the thumb and lean to either side by 18° to 100° for a tilted sign.
@@ -55,7 +55,31 @@ para elegir. Usa Ctrl+Tab y Ctrl para recorrer pestañas en las aplicaciones com
 Either hand may hold the key. Only one can own it in the finish stage. Indifferent and Not present
 cannot hold a key. Present requires a named sign in the path. Keep window locks separate. Practice
 sends no desktop keystrokes. Pausing control or losing the holding hand releases the key.
-[Desktop release guide](https://github.com/XAIHT/Tlachihuani/blob/v1.10.0/docs/releases/v1.10.0.md)
+[1.10.0 signs and shortcuts guide](https://github.com/XAIHT/Tlachihuani/blob/v1.10.0/docs/releases/v1.10.0.md)
+
+### Holds through an unclear picture / Ventanas que no se sueltan
+
+**English.** Tlachihuani 1.11.0, released 23 December 2026, keeps a **Move Window** or **Resize Window**
+hold locked when the picture of a hand turns unclear for a moment, for example while the hand passes
+in front of your face. The window waits where it is during the lost-hand wait, 0.4 seconds by default.
+Show the sign clearly again within that wait and the window follows your hand from its current position.
+A clear hand that returns near the place where it was lost, still making the sign, continues the same
+hold. A clear picture of a hand that stopped making the sign still releases the window. Gestures,
+per-sign settings and the seven supplied gestures are unchanged.
+
+**Español.** Tlachihuani 1.11.0, publicado el 23 de diciembre de 2026, mantiene fija la ventana de
+**Move Window** o **Resize Window** cuando la imagen de una mano se vuelve poco clara por un momento,
+por ejemplo cuando pasa frente a tu cara. La ventana espera donde está durante la espera por mano
+perdida, de 0.4 segundos de forma predeterminada. Vuelve a mostrar la seña con claridad dentro de esa
+espera y la ventana sigue a tu mano desde su posición actual. Una mano clara que regresa cerca del
+lugar donde se perdió, con la misma seña, continúa sin soltar la ventana. Una imagen clara de una mano
+que dejó de hacer la seña sí suelta la ventana. Los gestos, los ajustes por seña y los siete gestos
+incluidos no cambian.
+
+Both languages show this as a question in the companion page FAQ (`src/i18n/tlachihuani.ts`). The desktop
+checks ran with the camera off on a recorded session. A hand crossing the face in front of a live camera
+still needs a hands-on try.
+[Desktop release guide](https://github.com/XAIHT/Tlachihuani/blob/v1.11.0/docs/releases/v1.11.0.md)
 
 ## HandGI in the browser / HandGI en el navegador
 
@@ -150,7 +174,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.10.0** and Tlamatini **2.3.0** retain their separate version
+Tlachihuani **1.11.0** and Tlamatini **2.3.0** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -161,8 +185,8 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.10.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.10.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.11.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.11.0`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)
@@ -244,3 +268,14 @@ in to Google, send remote prompts, grant account access or deploy the website.
 - Headed Chrome against the production build: 46 checkpoints passed in both languages
   at 1400 and 390 CSS pixels, with no page script error. See
   [the 1.105.1 website refresh](tlamatini-1.105.1.md) for the full list.
+
+### Recorded result · 23 December 2026
+
+- Tlachihuani 1.11.0: the TypeScript check, the full test suite (409 passed, 13 skipped),
+  ESLint on the four changed source files and the production build passed.
+- Git whitespace check: clean on every changed line. `AGENTS.md` and `CLAUDE.md` keep their
+  CRLF line endings, which the check reports unless a CR at the end of a line is allowed.
+- GitHub release `v1.11.0` holds `Tlachihuani_Release_v1.11.0_Win11x64.zip` (214,337,982 bytes).
+  Its recorded SHA-256, `6a82eb56473b2994a3500b32b5aab997500a74e0d6e255fbc55b47151fae83b7`,
+  equals a local SHA-256 calculation of the built ZIP.
+- Headed Chrome acceptance was not run for this text and version change.
