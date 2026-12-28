@@ -49,6 +49,8 @@ describe('first-time installation guide', () => {
 
   it.each(['en', 'es'] as const)('retains optional developer and companion paths in %s', lang => {
     const developer = developerInstallation(lang);
+    const heading = lang === 'en' ? 'installation' : 'instalación';
+    expect(developer).toContain(`(${editions[lang].docsUrl}#${heading})`);
     expect(developer).toContain(editions[lang].sourceUrl);
     expect(developer).toContain('Python 3.12.10');
     expect(developer).toContain('python.exe Tlamatini/manage.py createsuperuser');

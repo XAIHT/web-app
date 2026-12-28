@@ -33,7 +33,7 @@ from prompt_flow_connections_visible import require_browser_foreground as front
 
 class Site(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if urlsplit(self.path).path in ('/', '/tlachihuani', '/tlamatini'):
+        if urlsplit(self.path).path.lower().rstrip('/') in ('', '/tlachihuani', '/tlamatini', '/launch'):
             self.path = '/index.html'
         super().do_GET()
 
@@ -291,6 +291,19 @@ def check(page, origin, out, lang):
     front(page)
     page.set_viewport_size({'width': 1440, 'height': 930})
     url = origin + '/tlachihuani?lang=' + lang
+    page.goto(origin + '/tlachihuani/?lang=' + lang, wait_until='domcontentloaded')
+    expect(page.locator('a.site-github')).to_have_attribute('href', 'https://github.com/XAIHT/Tlachihuani')
+    expect(page.locator('footer a[href$="#setup"]')).to_have_count(1)
+    page.goto(origin + '/Tlamatini/?lang=' + lang + '#agents', wait_until='domcontentloaded')
+    expect(page.locator('a.nav-link[href^="#"]')).to_have_count(4)
+    page.wait_for_function("() => Math.abs(document.getElementById('agents').getBoundingClientRect().top - 88) < 5")
+    front(page)
+    page.locator('a.nav-link[href*="/launch"]:visible').click()
+    page.wait_for_function('() => location.pathname === "/launch" && window.scrollY === 0')
+    page.locator('a[href$="#features"]:visible').first.click()
+    expect(page).to_have_url(origin + '/tlamatini?lang=' + lang + '#features')
+    expect(page.locator('#features')).to_be_focused()
+    page.wait_for_function("() => Math.abs(document.getElementById('features').getBoundingClientRect().top - 88) < 5")
     page.goto(origin + '/tlamatini?lang=' + lang, wait_until='domcontentloaded')
     expect(page.locator('#agents code')).to_have_count(94)
     agents = page.locator('#agents code').all_text_contents()

@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import { useLocation } from 'react-router';
 import Link from '@/components/LocalizedLink';
+import { sitePageFor } from '@/i18n/page-meta';
 import CompanionDownload from '@/components/CompanionDownload';
 import { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useT, useLanguage } from '@/i18n/context';
@@ -16,7 +17,7 @@ export default function Footer() {
   const { pathname } = useLocation();
   const { lang } = useLanguage();
   const analytics = useAnalyticsState();
-  const isCompanion = pathname === '/tlachihuani';
+  const isCompanion = sitePageFor(pathname) === '/tlachihuani';
   return (
     <footer style={{ background: '#111', borderTop: '1px solid #222' }}>
       {/* CTA Area */}
@@ -46,7 +47,7 @@ export default function Footer() {
           </a>
           <a href={edition.docsUrl} target="_blank" rel="noopener noreferrer" className="xaiht-btn xaiht-btn-outline">{t.edition.guide}</a>
         </div>
-        {pathname !== '/tlachihuani' && <CompanionDownload />}
+        {!isCompanion && <CompanionDownload />}
       </div>
 
       {/* Footer Row */}

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Github, Menu, X } from 'lucide-react';
 import Link from '@/components/LocalizedLink';
+import { sitePageFor } from '@/i18n/page-meta';
 import { useAuth } from '@/hooks/useAuth';
 import { useEdition, useLanguage, useT } from '@/i18n/context';
 import LanguageSwitch from '@/components/LanguageSwitch';
@@ -17,14 +18,15 @@ export default function Navigation({ dark = false }: NavigationProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  const page = sitePageFor(location.pathname);
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
   const t = useT();
   const { lang } = useLanguage();
   const edition = useEdition();
-  const isHome = location.pathname === '/';
-  const isTlamatini = location.pathname === '/tlamatini';
-  const isTlachihuani = location.pathname === '/tlachihuani';
+  const isHome = page === '/';
+  const isTlamatini = page === '/tlamatini';
+  const isTlachihuani = page === '/tlachihuani';
   const repositoryUrl = isTlachihuani ? tlachihuaniRelease.repoUrl : edition.repoUrl;
   const repositoryName = isTlachihuani ? 'Tlachihuani' : edition.repository;
 
@@ -56,19 +58,16 @@ export default function Navigation({ dark = false }: NavigationProps) {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         navigate(`${location.pathname}${location.search}${link.href}`, { preventScrollReset: true });
-        document.querySelector(link.href)?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-        });
       }}>{link.label}</a>)}
-      <Link to="/launch" onClick={closeMenu} className={`nav-link ${location.pathname === '/launch' ? 'active' : ''}`}>
+      <Link to="/launch" onClick={closeMenu} className={`nav-link ${page === '/launch' ? 'active' : ''}`}>
         {lang === 'es' ? 'Lanzamiento' : 'Launch'}
       </Link>
       <Link to="/tlamatini" onClick={closeMenu} className={`nav-link ${isTlamatini ? 'active' : ''}`}>{t.nav.tlamatini}</Link>
       <Link to="/tlachihuani" onClick={closeMenu} className={`nav-link ${isTlachihuani ? 'active' : ''}`} aria-current={isTlachihuani ? 'page' : undefined}>Tlachihuani</Link>
       {isAuthenticated && <Link to="/tlamatini-rc" onClick={closeMenu}
-        className={`nav-link ${location.pathname === '/tlamatini-rc' ? 'active' : ''}`}>{t.nav.remote}</Link>}
+        className={`nav-link ${page === '/tlamatini-rc' ? 'active' : ''}`}>{t.nav.remote}</Link>}
       {user?.isOwner && <Link to="/visits" onClick={closeMenu}
-        className={`nav-link ${location.pathname === '/visits' ? 'active' : ''}`}>{t.nav.visits}</Link>}
+        className={`nav-link ${page === '/visits' ? 'active' : ''}`}>{t.nav.visits}</Link>}
     </>
   );
   const account = isAuthenticated && user ? (

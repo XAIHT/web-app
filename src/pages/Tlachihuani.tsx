@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useLocation, useNavigationType } from 'react-router';
 import { ArrowDown, ArrowUpRight, Download, ShieldCheck } from 'lucide-react';
 import { HandGILanguage, HandGIWalkthrough } from '@/components/HandGIShowcase';
 import { HandGITwoHands, ResizeTour } from '@/components/HandGIResize';
@@ -15,16 +13,8 @@ import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 
 export default function Tlachihuani() {
   const { lang } = useLanguage();
-  const { hash } = useLocation();
-  const navigation = useNavigationType();
   const c = tlachihuaniCopy[lang];
   const h = handgiCopy[lang];
-  useEffect(() => {
-    const target = ['#handgi', '#two-hands', '#gesture-studio', '#setup', '#capabilities'].includes(hash) ? document.getElementById(hash.slice(1)) : null;
-    // Avoid animating past a direct link as the inline consent card loads above it.
-    if (target) target.scrollIntoView({ behavior: navigation === 'POP' ? 'instant' : 'auto' });
-    else window.scrollTo(0, 0);
-  }, [hash, navigation]);
   return (
     <div className="xt-page">
       <Navigation dark />
