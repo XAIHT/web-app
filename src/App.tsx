@@ -34,7 +34,10 @@ function useSectionNavigation() {
     if (!section?.matches('section')) return;
 
     // Wait for the destination page's layout effects, including pinned sections.
-    const frame = requestAnimationFrame(() => {
+    let cancelled = false;
+    const frame = requestAnimationFrame(async () => {
+      if (navigation !== 'PUSH' && document.fonts.status === 'loading') await document.fonts.ready;
+      if (cancelled) return;
       const activate = navigation === 'PUSH' && !queryOnly;
       if (activate) {
         if (!section.hasAttribute('tabindex')) section.tabIndex = -1;
@@ -43,7 +46,10 @@ function useSectionNavigation() {
       const smooth = activate && samePage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       section.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
     });
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [location, navigation]);
 }
 

@@ -116,6 +116,8 @@ function OverviewSection() {
             <img
               src="/images/tlamatini/torso-tlamatini.webp"
               alt="Tlamatini"
+              width={1024}
+              height={1024}
               className="w-full rounded-lg object-cover mb-6"
               style={{ maxHeight: '300px', border: '1px solid #222' }}
             />
@@ -294,7 +296,15 @@ function ArchitectureSection() {
       );
     });
 
+    // Web fonts can reflow every section above this one. A stale snap point
+    // pulls a direct link back to the previous section on narrow screens.
+    let mounted = true;
+    void document.fonts.ready.then(() => {
+      if (mounted) ScrollTrigger.refresh();
+    });
+
     return () => {
+      mounted = false;
       // Revert the pin before killing its timeline, including StrictMode remounts.
       tl.scrollTrigger?.kill();
       tl.kill();
@@ -506,6 +516,8 @@ function WorkflowSection() {
             <img
               src="/images/feature-workflow.webp"
               alt="Workflow Designer"
+              width={1344}
+              height={768}
               className="w-full rounded-lg object-cover"
               style={{ maxHeight: '280px', border: '1px solid #222' }}
             />

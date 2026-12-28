@@ -265,6 +265,8 @@ function TlamatiniOverview() {
           <img
             src="/images/tlamatini/realistic-tlamatini.webp"
             alt="Tlamatini RAG System"
+            width={2816}
+            height={1536}
             className="w-full rounded-lg object-cover"
             style={{ border: '1px solid #222', maxHeight: '400px' }}
           />

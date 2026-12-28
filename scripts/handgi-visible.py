@@ -289,8 +289,19 @@ def check_consent(browser, origin, out, errors):
 
 def check(page, origin, out, lang):
     front(page)
-    page.set_viewport_size({'width': 1440, 'height': 930})
     url = origin + '/tlachihuani?lang=' + lang
+    # The overview picture must reserve its space before the pinned stack measures the page.
+    page.set_viewport_size({'width': 390, 'height': 805})
+    page.goto(origin + '/?lang=' + lang + '#architecture', wait_until='load')
+    picture = page.locator('#overview img[src$="/torso-tlamatini.webp"]')
+    expect(picture).to_have_attribute('width', '1024')
+    expect(picture).to_have_attribute('height', '1024')
+    page.evaluate('document.fonts.ready')
+    # Observe the final position after the scroll animation, not the first frame at the target.
+    page.wait_for_timeout(650)
+    page.wait_for_function("() => Math.abs(document.getElementById('architecture').getBoundingClientRect().top - 88) < 5")
+    page.set_viewport_size({'width': 1440, 'height': 930})
+    front(page)
     page.goto(origin + '/tlachihuani/?lang=' + lang, wait_until='domcontentloaded')
     expect(page.locator('a.site-github')).to_have_attribute('href', 'https://github.com/XAIHT/Tlachihuani')
     expect(page.locator('footer a[href$="#setup"]')).to_have_count(1)
