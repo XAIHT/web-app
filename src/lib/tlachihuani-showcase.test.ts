@@ -94,6 +94,13 @@ describe('Tlachihuani public companion', () => {
     expect(answer).toContain(lang === 'es' ? 'no se puede deshacer' : 'cannot be undone');
   });
 
+  it.each(['en', 'es'] as const)('explains that several accounts stay connected in %s', lang => {
+    const answer = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('1.14.1'))?.answer ?? '';
+    expect(answer).toContain('Services… → xaiht.org → Connect…');
+    expect(answer).toContain(lang === 'es' ? 'ocho cuentas' : 'eight xaiht.org accounts');
+    expect(answer).toContain(lang === 'es' ? 'clave nueva' : 'new key');
+  });
+
   it('keeps the companion download separate from either Tlamatini installer', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
@@ -104,8 +111,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.14.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.14.0');
+  it('names Tlachihuani 1.14.1 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.14.1');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

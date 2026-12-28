@@ -5,7 +5,7 @@
 Both [Tlamatini 2.4.1 editions](../../docs/tlamatini-2.4.1.md) have 94 workflow agents,
 75 chat launchers among 118 built-in tools, 29 skills and 133 editable prompts.
 Tlamatini-Controller operates the live chat page. The standalone server exposes
-93 agents among 110 tools. The separate Windows companion [Tlachihuani 1.14.0](../../docs/tlachihuani-website.md)
+93 agents among 110 tools. The separate Windows companion [Tlachihuani 1.14.1](../../docs/tlachihuani-website.md)
 offers 22 built-in signs and 15 choices per hand.
 
 ## Research snapshot · 14 December 2026

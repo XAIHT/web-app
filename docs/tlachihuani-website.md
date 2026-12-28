@@ -24,10 +24,24 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
-## 1.14.0 · Old accounts / Cuentas viejas
+## 1.14.1 · Several accounts / Varias cuentas
 
-**Tlachihuani 1.14.0** is the latest release, dated 28 December 2026.
-**Tlachihuani 1.14.0** es la última versión publicada, del 28 de diciembre de 2026.
+**Tlachihuani 1.14.1** is the latest release, dated 28 December 2026.
+**Tlachihuani 1.14.1** es la última versión publicada, del 28 de diciembre de 2026.
+
+**English.** A computer and a phone can use different xaiht.org accounts at the same time.
+Before 1.14.1, connecting the second account disconnected the first. Each person creates a
+key with their own account and pastes it in **Services… → xaiht.org → Connect…**. An account
+that was disconnected this way needs a new key once.
+
+**Español.** La computadora y el celular pueden usar cuentas distintas de xaiht.org al mismo
+tiempo. Antes de la 1.14.1, conectar la segunda cuenta desconectaba la primera. Cada persona
+crea una clave con su propia cuenta y la pega en **Services… → xaiht.org → Connect…**. Una
+cuenta que se desconectó así necesita una clave nueva una sola vez.
+
+The answer is in the questions on `/tlachihuani`, in both languages. [Release notes](https://github.com/XAIHT/Tlachihuani/blob/v1.14.1/docs/releases/v1.14.1.md)
+
+## 1.14.0 · Old accounts / Cuentas viejas
 
 **English.** Remote-Controller erases an account that a newer one replaced after seven days
 without use. To clear closed accounts sooner, open Tlamatini, then choose **Services… →
@@ -211,7 +225,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.14.0** and Tlamatini **2.4.1** retain their separate version
+Tlachihuani **1.14.1** and Tlamatini **2.4.1** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -222,8 +236,8 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.14.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.14.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.14.1_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.14.1`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)
