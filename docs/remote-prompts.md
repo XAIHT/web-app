@@ -133,3 +133,18 @@ website and XT updates are deployed, complete a phone acceptance test: select th
 intended account, send a fresh harmless prompt, verify the full answer, reload,
 then check an approval denial and cancellation. Keep the original connection test
 available for diagnosis.
+
+## Phone tutor
+
+Signed-in people see **Guide me** (the moon) in the site bar, on the home page and on
+`/tlamatini-rc`. It opens `/guide`, in English and Spanish: one picture, one order and one
+button at a time, from asking for permission to talking to Tlamatini. The page follows the
+PC's connection by itself; the person confirms only what happens inside a window of the PC.
+The next step is decided in `src/lib/tutor.ts` and its words are in `src/i18n/tutor.ts`.
+
+A PC that connects with a new key erases its earlier connection and messages. The tutor also
+replaces its own keys that were never used, and offers to erase other old PCs after one yes.
+A PC that is only asleep is not old.
+
+`scripts/guide-visible.py` walks the whole tutor in headed Chrome with a pretend PC against
+`scripts/rc-multiuser-server.ts`. It does not cover Google sign-in, XT or a real phone.

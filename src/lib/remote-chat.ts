@@ -1,10 +1,7 @@
 // Tlamatini-RC — Angela López Mendoza · XAIHT
 // Decode untrusted relay results without executing returned HTML or URLs.
-export type JsonObject = Record<string, unknown>;
-export function object(value: unknown): JsonObject {
-  return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as JsonObject : {};
-}
-export function text(value: unknown): string { return typeof value === 'string' ? value : ''; }
+import { object, text, type JsonObject } from './untrusted';
+export { object, text, type JsonObject };
 /** The parsed-node shape inertText reads: a template's inert content, or plain objects in tests. */
 export type InertNode = { nodeType: number; nodeName: string; nodeValue: string | null; childNodes: ArrayLike<InertNode> };
 const BLOCK_TAGS = new Set(['ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'CAPTION', 'DD', 'DIV', 'DL', 'DT', 'FIELDSET',

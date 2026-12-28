@@ -128,6 +128,9 @@ export default function RemoteChat({ computer, computers, onComputerChange, onPe
     },
   });
   const accounts = accountQuery.data ?? [];
+  // With only one account to talk to, there is nothing to choose. This happens
+  // once, before anything is written.
+  if (!chosenBinding && !prompt && !attempt && accounts.length === 1 && accounts[0].application_state === 'ready') setBindingId(accounts[0].id);
   // A refresh/revocation must never silently retarget an existing draft.
   const bindingId = chosenBinding;
   const selected = accounts.find(account => account.id === bindingId);

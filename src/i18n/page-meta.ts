@@ -1,10 +1,11 @@
 import { editions, type Lang } from './editions';
 import { tlachihuaniCopy } from './tlachihuani';
+import { tutorCopy } from './tutor';
 
 // Every page address of the site. The server answers each of them with the app
 // shell for every client, so a chat app can build a link preview.
 export const sitePages = [
-  '/', '/tlamatini', '/tlachihuani', '/launch', '/login', '/tlamatini-rc', '/stats', '/visits',
+  '/', '/tlamatini', '/tlachihuani', '/launch', '/login', '/tlamatini-rc', '/guide', '/stats', '/visits',
 ] as const;
 export type SitePage = (typeof sitePages)[number];
 
@@ -22,6 +23,9 @@ export function pageMeta(pathname: string, lang: Lang): { title: string; descrip
       title: `XAIHT | Tlachihuani | ${tlachihuaniCopy[lang].label}`,
       description: tlachihuaniCopy[lang].intro,
     };
+  }
+  if (sitePageFor(pathname) === '/guide') {
+    return { title: `XAIHT | ${tutorCopy[lang].title}`, description: tutorCopy[lang].description };
   }
   return {
     title: `XAIHT | Tlamatini | ${editions[lang].label}`,

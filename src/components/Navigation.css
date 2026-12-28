@@ -29,3 +29,33 @@
   .site-github { display: none; }
   .site-navigation-actions { gap: 6px; }
 }
+.site-guide { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: #ffd84d; color: #14110a; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 0 18px #ffd84d66; }
+.site-guide:hover { background: #ffe37a; }
+.site-guide .tutor-moon { flex-shrink: 0; }
+.site-guide .tutor-moon > path { fill: #fff6d0; }
+/* Signed in, the bar holds more: it is wider, and turns into the menu sooner. */
+.site-navigation-row:has(.site-guide) { max-width: 1440px; }
+.site-navigation:has(.site-guide) .nav-link { white-space: nowrap; }
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .site-navigation:has(.site-guide) :is(.site-navigation-links, .site-account) { display: none; }
+  .site-navigation:has(.site-guide) .site-menu-button { display: grid; }
+  .site-navigation:has(.site-guide) .site-mobile-menu { display: block; max-height: calc(100dvh - 64px); overflow-y: auto; padding: 8px 24px 24px; border-top: 1px solid #292929; background: #111; }
+  .site-navigation:has(.site-guide) .site-mobile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+  .site-navigation:has(.site-guide) .site-mobile-links a { padding-block: 12px; }
+  .site-navigation:has(.site-guide) .site-mobile-product { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 18px; border-top: 1px solid #343024; margin-top: 12px; font-size: 13px; }
+  .site-navigation:has(.site-guide) .site-mobile-product a { display: flex; align-items: center; gap: 8px; }
+}
+/* On a phone the moon alone is the button, so the menu stays on the screen. */
+@media (max-width: 479px) {
+  .site-guide { padding: 6px; }
+  .site-guide span { display: none; }
+  .site-navigation-actions:has(.site-guide) .edition-switch > svg { display: none; }
+}
+@media (max-width: 389px) {
+  .site-navigation:has(.site-guide) .site-brand img { width: 72px; }
+  .site-navigation:has(.site-guide) .edition-switch-option { padding-inline: 7px; }
+}
+@media (max-width: 339px) {
+  .site-navigation:has(.site-guide) .site-brand img { width: 52px; }
+  .site-navigation:has(.site-guide) .site-navigation-row { padding-inline: 8px; gap: 4px; }
+}

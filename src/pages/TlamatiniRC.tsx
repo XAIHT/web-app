@@ -11,6 +11,7 @@ import { useT, useLanguage } from '@/i18n/context';
 import RemoteChat from '@/components/RemoteChat';
 import RcAccessGate from '@/components/RcAccessGate';
 import RcSetupGuide from '@/components/RcSetupGuide';
+import TutorBanner from '@/components/TutorBanner';
 import { trpc } from '@/lib/trpc';
 import {
   RC_LEVELS, RC_LIMITS, RC_TARGETS, RC_TTL_MINUTES, RC_TYPES, buildRcPayload,
@@ -62,8 +63,11 @@ function RcWorkspace() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const list = useMemo(() => computers.data ?? [], [computers.data]);
-  // Connectivity changes must never switch the computer behind an unsent draft.
-  const chosen = computerId === null ? list[0] ?? null : list.find((c) => c.id === computerId) ?? null;
+  // Start on a computer that is connected and keep that first pick: connectivity
+  // changes must never switch the computer behind an unsent draft.
+  const first = list.find((c) => c.online && !c.accessRevoked) ?? list[0] ?? null;
+  if (computerId === null && first) setComputerId(first.id);
+  const chosen = computerId === null ? first : list.find((c) => c.id === computerId) ?? null;
 
   const add = trpc.rc.addComputer.useMutation({
     onSuccess: async (data) => {
@@ -74,7 +78,7 @@ function RcWorkspace() {
     onError: (error) => setNotice(error.message),
   });
   const remove = trpc.rc.removeComputer.useMutation({
-    onSuccess: async () => { await utils.rc.invalidate(); },
+    onSuccess: async (_, { id }) => { await utils.rc.invalidate(); setComputerId(current => current === id ? null : current); },
     onError: (error) => setNotice(error.message),
   });
   const send = trpc.rc.send.useMutation({
@@ -111,6 +115,7 @@ function RcWorkspace() {
           ? 'Envía instrucciones a Tlamatini en tu computadora y recibe sus respuestas aquí. Elige una cuenta autorizada y conserva el control de las acciones que requieren tu permiso.'
           : 'Send prompts to Tlamatini on your computer and receive her answers here. Choose an approved account and stay in control of actions that need your permission.'}</p>
 
+        <TutorBanner />
         <RcSetupGuide />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <section className="flex flex-col gap-6">

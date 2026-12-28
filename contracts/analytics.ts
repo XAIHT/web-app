@@ -18,7 +18,7 @@ export interface AnalyticsConfig {
 export const SITE_TIME_ZONE = "America/Mexico_City";
 
 /** Addresses the single-page app answers itself. Keep in step with src/App.tsx. */
-export const SITE_PAGES = ["/", "/tlamatini", "/tlachihuani", "/launch", "/login", "/tlamatini-rc", "/stats", "/visits"] as const;
+export const SITE_PAGES = ["/", "/tlamatini", "/tlachihuani", "/launch", "/login", "/tlamatini-rc", "/guide", "/stats", "/visits"] as const;
 
 /** What was asked for: a page, an API call, a file of the site, a well-known file, or something this site does not have. */
 export type AccessKind = "page" | "api" | "asset" | "other" | "probe";

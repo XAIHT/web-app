@@ -7,7 +7,11 @@ import RcAdminPanel from './RcAdminPanel';
 import { useQueryClient } from '@tanstack/react-query';
 import { isRcPrivateQuery } from '@/lib/rc-query-cache';
 
-export default function RcAccessGate({ children }: { children: ReactNode }) {
+/** What a page needs to explain, in its own words, that access is not open yet. */
+export type RcWaiting = { revoked: boolean; asked: boolean; signInAgain: boolean; busy: boolean; failed: boolean; ask: () => void };
+
+/** `waiting` replaces the standard request page and leaves out the administrator tools. */
+export default function RcAccessGate({ children, waiting }: { children: ReactNode; waiting?: (state: RcWaiting) => ReactNode }) {
   const { lang } = useLanguage();
   const es = lang === 'es';
   const utils = trpc.useUtils();
@@ -45,6 +49,10 @@ export default function RcAccessGate({ children }: { children: ReactNode }) {
     <button className="xaiht-btn xaiht-btn-outline" onClick={() => void access.refetch()}>{es ? 'Reintentar' : 'Try again'}</button>
   </section>;
   const state = access.data;
+  if (waiting && state.status !== 'approved') return <>{waiting({
+    revoked: state.status === 'revoked', asked: !!state.requestedAt || request.isSuccess, signInAgain: state.requiresSignIn,
+    busy: request.isPending, failed: request.isError, ask: () => request.mutate(),
+  })}</>;
   if (state.status !== 'approved') return <main className="mx-auto max-w-xl px-6 pb-12 pt-28 text-[#eee]" data-testid="rc-access-gate">
     <span className="font-mono text-sm text-[#c9a96e]">TLAMATINI-RC</span>
     <h1 className="mt-3 text-3xl font-bold">{state.status === 'revoked'
@@ -68,5 +76,5 @@ export default function RcAccessGate({ children }: { children: ReactNode }) {
   return <div key={identity}>
     {access.error && <p role="status" className="mx-auto max-w-6xl px-6 pt-24 text-sm text-amber-200" data-testid="rc-access-stale">
       {es ? 'No se pudo actualizar tu estado de acceso; se reintentará en unos segundos.' : 'Your access status could not be refreshed; retrying in a few seconds.'}</p>}
-    {state.isAdmin && <RcAdminPanel maxMembers={state.maxMembers} />}{children}</div>;
+    {state.isAdmin && !waiting && <RcAdminPanel maxMembers={state.maxMembers} />}{children}</div>;
 }

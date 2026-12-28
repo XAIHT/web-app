@@ -11,6 +11,7 @@ import LiveEditorShowcase from '@/components/LiveEditorShowcase';
 import VoiceModeShowcase from '@/components/VoiceModeShowcase';
 import TlachihuaniShowcase, { TlachihuaniTeaser } from '@/components/TlachihuaniShowcase';
 import AsciiIntro from '@/components/AsciiIntro';
+import TutorBanner from '@/components/TutorBanner';
 import { EditionLabel } from '@/components/EditionDetails';
 import { useEdition, useT } from '@/i18n/context';
 
@@ -23,6 +24,7 @@ export default function Home() {
     <div className="min-h-screen" style={{ background: '#0a0a0a' }}>
       <Navigation />
       <AsciiIntro />
+      <TutorBanner />
       <OverviewSection />
       <TlachihuaniTeaser />
       <VoiceModeShowcase />

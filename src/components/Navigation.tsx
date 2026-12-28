@@ -6,6 +6,8 @@ import { sitePageFor } from '@/i18n/page-meta';
 import { useAuth } from '@/hooks/useAuth';
 import { useEdition, useLanguage, useT } from '@/i18n/context';
 import LanguageSwitch from '@/components/LanguageSwitch';
+import TutorMoon from '@/components/TutorMoon';
+import { tutorCopy } from '@/i18n/tutor';
 import './Navigation.css';
 import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 
@@ -88,6 +90,11 @@ export default function Navigation({ dark = false }: NavigationProps) {
         </Link>
         <div className="site-navigation-links">{pageLinks}</div>
         <div className="site-navigation-actions">
+          {isAuthenticated && <Link to="/guide" onClick={closeMenu} className="site-guide" data-testid="nav-guide"
+            aria-label={`${tutorCopy[lang].open} · ${tutorCopy[lang].title}`}
+            aria-current={page === '/guide' ? 'page' : undefined}>
+            <TutorMoon lit={0.62} size={22} /><span>{tutorCopy[lang].open}</span>
+          </Link>}
           <LanguageSwitch />
           <a href={repositoryUrl} target="_blank" rel="noopener noreferrer" className="site-github"
             aria-label={`GitHub · ${repositoryName}`} title={`XAIHT / ${repositoryName}`}>

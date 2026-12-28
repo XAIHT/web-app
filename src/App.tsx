@@ -9,6 +9,7 @@ import TlamatiniRC from './pages/TlamatiniRC';
 import NotFound from './pages/NotFound';
 import DownloadStats from './pages/DownloadStats';
 import Visits from './pages/Visits';
+import Guide from './pages/Guide';
 import AnalyticsConsent from './components/AnalyticsConsent';
 
 // Router links update history without the browser's native fragment scroll.
@@ -64,6 +65,7 @@ export default function App() {
         <Route path="/launch" element={<Launch />} />
         <Route path="/login" element={<Login />} />
         <Route path="/tlamatini-rc" element={<TlamatiniRC />} />
+        <Route path="/guide" element={<Guide />} />
         <Route path="/stats" element={<DownloadStats />} />
         <Route path="/visits" element={<Visits />} />
         <Route path="*" element={<NotFound />} />

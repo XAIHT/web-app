@@ -158,3 +158,46 @@ describe("Tlamatini-RC delivery", () => {
     await expect(caller(angela).send({ computerId: added.computer.id, target: "tlachihuani", type: "text", level: "info", subject: "", message: "x", ttlMinutes: 7 })).rejects.toThrow();
   });
 });
+
+describe("replaced computers", () => {
+  const from = (key: string, hostName: string) => ({ headers: { authorization: `Bearer ${key}`, "x-tlachihuani-computer": hostName, "x-tlachihuani-version": "1.13.0" } });
+  const names = async (who = angela) => (await caller(who).computers()).map(computer => computer.id);
+
+  it("erases the earlier connection of the same PC when its new key connects", async () => {
+    const hono = app();
+    const old = await caller(angela).addComputer({ name: "My PC" });
+    const office = await caller(angela).addComputer({ name: "Office" });
+    const theirs = await caller(other).addComputer({ name: "Theirs" });
+    await hono.request("/api/rc/poll?wait=0", from(old.key, "ANGELA-LAPTOP"));
+    await hono.request("/api/rc/poll?wait=0", from(office.key, "OFFICE"));
+    await hono.request("/api/rc/poll?wait=0", from(theirs.key, "ANGELA-LAPTOP"));
+    const fresh = await caller(angela).addComputer({ name: "My PC" });
+    expect(await names()).toEqual([old.computer.id, office.computer.id, fresh.computer.id]);
+    expect((await hono.request("/api/rc/poll?wait=0", from(fresh.key, "angela-laptop"))).status).toBe(200);
+    expect(await names()).toEqual([office.computer.id, fresh.computer.id]);
+    expect(await names(other)).toEqual([theirs.computer.id]);
+    expect((await hono.request("/api/rc/poll?wait=0", from(old.key, "ANGELA-LAPTOP"))).status).toBe(401);
+  });
+
+  it("never erases a connection that is open, or a newer one", async () => {
+    const hono = app();
+    const first = await caller(angela).addComputer({ name: "One" });
+    const second = await caller(angela).addComputer({ name: "Two" });
+    const open = hono.request("/api/rc/poll?wait=1", from(first.key, "ANGELA-LAPTOP"));
+    await new Promise(resolve => setTimeout(resolve, 30));
+    await hono.request("/api/rc/poll?wait=0", from(second.key, "ANGELA-LAPTOP"));
+    expect(await names()).toEqual([first.computer.id, second.computer.id]);
+    expect((await open).status).toBe(200);
+    await hono.request("/api/rc/poll?wait=0", from(first.key, "ANGELA-LAPTOP"));
+    expect(await names()).toEqual([first.computer.id, second.computer.id]);
+  });
+
+  it("replaces a key that was never used only when the tutor asks", async () => {
+    const lost = await caller(angela).addComputer({ name: "My PC" });
+    const another = await caller(angela).addComputer({ name: "Office" });
+    const kept = await caller(angela).addComputer({ name: "My PC" });
+    const fresh = await caller(angela).addComputer({ name: "My PC", replaceUnused: true });
+    expect(await names()).toEqual([another.computer.id, fresh.computer.id]);
+    expect([lost.computer.id, kept.computer.id]).not.toContain(fresh.computer.id);
+  });
+});

@@ -65,10 +65,18 @@ export const rcRouter = createRouter({
   }),
 
   addComputer: rcMutation
-    .input(z.object({ name: z.string().trim().min(1).max(RC_LIMITS.computerName) }))
+    .input(z.object({
+      name: z.string().trim().min(1).max(RC_LIMITS.computerName),
+      // The tutor makes a new key when the last one was lost before it was used.
+      replaceUnused: z.boolean().default(false),
+    }))
     .mutation(async ({ ctx, input }) => {
       const store = getRcStore();
-      const existing = await store.listComputers(ctx.user.id);
+      let existing = await store.listComputers(ctx.user.id);
+      if (input.replaceUnused) {
+        for (const unused of existing.filter(row => row.lastSeenAt === null && row.name === input.name)) await store.removeComputer(ctx.user.id, unused.id);
+        existing = await store.listComputers(ctx.user.id);
+      }
       if (existing.length >= RC_LIMITS.computersPerUser) {
         throw new TRPCError({ code: "BAD_REQUEST", message: `You can connect up to ${RC_LIMITS.computersPerUser} computers.` });
       }

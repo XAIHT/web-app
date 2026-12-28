@@ -9,7 +9,7 @@
 // Only outgoing HTTPS from the computer is needed, so it works on any network.
 import type { Context, Env, Hono } from "hono";
 import { RC_LIMITS } from "@contracts/rc";
-import { beginPoll, endPoll, waitForComputer } from "./hub";
+import { beginPoll, endPoll, isPolling, waitForComputer } from "./hub";
 import { hashComputerKey, keyFromAuthorization } from "./keys";
 import { getRcStore, type RcComputer } from "./store";
 import { getRcCommandStore } from "./command-store";
@@ -63,6 +63,24 @@ const unauthorized = (c: Context) => {
   return c.json({ error: "This computer key is not known. Create a new key on xaiht.org → Tlamatini-RC." }, 401);
 };
 
+const setupMs = 10 * 60_000;
+/**
+ * A PC that connects with a new key has replaced its earlier connection: erase
+ * the earlier one, with its messages, so it does not stay on the list for ever.
+ * It runs only while the new key is being set up and never touches a connection
+ * that is open right now.
+ */
+async function forgetReplaced(computer: RcComputer, hostName: string | null): Promise<void> {
+  const settingUp = computer.lastSeenAt === null || Date.now() - computer.createdAt.getTime() < setupMs;
+  if (!hostName || !settingUp) return;
+  const store = getRcStore();
+  for (const old of await store.listComputers(computer.userId)) {
+    if (old.id < computer.id && old.hostName?.toLowerCase() === hostName.toLowerCase() && !isPolling(old.id)) {
+      await store.removeComputer(computer.userId, old.id);
+    }
+  }
+}
+
 export function registerRcRoutes<E extends Env>(app: Hono<E>, options: { checkEveryMs?: number } = {}) {
   const checkEveryMs = options.checkEveryMs ?? 5000;
 
@@ -75,6 +93,7 @@ export function registerRcRoutes<E extends Env>(app: Hono<E>, options: { checkEv
     const deadline = Date.now() + wait * 1000;
     const signal = c.req.raw.signal;
     await store.touchComputer(computer.id, seen(c), new Date());
+    await forgetReplaced(computer, seen(c).hostName);
     beginPoll(computer.id);
     try {
       for (;;) {
