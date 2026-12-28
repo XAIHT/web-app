@@ -24,10 +24,24 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
-## HandGI 1.13.0 · Turn a page / Pasa de página
+## 1.14.0 · Old accounts / Cuentas viejas
 
-**Tlachihuani 1.13.0** is the latest release, dated 27 December 2026.
-**Tlachihuani 1.13.0** es la última versión publicada, del 27 de diciembre de 2026.
+**Tlachihuani 1.14.0** is the latest release, dated 28 December 2026.
+**Tlachihuani 1.14.0** es la última versión publicada, del 28 de diciembre de 2026.
+
+**English.** Remote-Controller erases an account that a newer one replaced after seven days
+without use. To clear closed accounts sooner, open Tlamatini, then choose **Services… →
+xaiht.org → Accounts… → Erase old accounts…** in XT. Erasing cannot be undone. Chats inside
+Tlamatini are not touched.
+
+**Español.** Remote-Controller borra una cuenta reemplazada por otra más nueva después de
+siete días sin uso. Para borrar antes las cuentas cerradas, abre Tlamatini y elige
+**Services… → xaiht.org → Accounts… → Erase old accounts…** en XT. No se puede deshacer.
+Los chats dentro de Tlamatini no se tocan.
+
+The answer is in the questions on `/tlachihuani`, in both languages. [Release notes](https://github.com/XAIHT/Tlachihuani/blob/v1.14.0/docs/releases/v1.14.0.md)
+
+## HandGI 1.13.0 · Turn a page / Pasa de página
 
 **English.** Keep your hand flat. In **Try it → Last signs**, turn your left palm from
 the ceiling toward the floor. In **Dynamics**, start **Page Down** with **Left-Palm-Up Hand**
@@ -197,7 +211,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.13.0** and Tlamatini **2.4.1** retain their separate version
+Tlachihuani **1.14.0** and Tlamatini **2.4.1** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -208,8 +222,8 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.13.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.13.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.14.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.14.0`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)

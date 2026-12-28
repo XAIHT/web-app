@@ -1,10 +1,10 @@
-# Tlamatini 2.4.1 and Tlachihuani 1.13.0
+# Tlamatini 2.4.1 and Tlachihuani 1.14.0
 
-27 December 2026 · XAIHT · Angela López Mendoza
+27 December 2026, updated 28 December 2026 · XAIHT · Angela López Mendoza
 
-**Latest releases** · Tlamatini 2.4.1 in English and Spanish · Tlachihuani 1.13.0
+**Latest releases** · Tlamatini 2.4.1 in English and Spanish · Tlachihuani 1.14.0
 
-**Últimas versiones publicadas** · Tlamatini 2.4.1 en inglés y español · Tlachihuani 1.13.0
+**Últimas versiones publicadas** · Tlamatini 2.4.1 en inglés y español · Tlachihuani 1.14.0
 
 ## Ask Tlamatini to change her chat page
 
@@ -41,6 +41,7 @@ MCP server offers 93 agent launchers and 17 additional tools.
 The optional [Windows companion](tlachihuani-website.md) adds four palm directions.
 Try turning your left hand over to advance a page. Its 22 signs include the two
 side hands. Each hand has 15 choices in Dynamics. The interface is in English.
+Version 1.14.0 also [erases old accounts](tlachihuani-website.md#1140--old-accounts--cuentas-viejas).
 
 ## Windows 11 x64
 
@@ -48,7 +49,7 @@ side hands. Each hand has 15 choices in Dynamics. The interface is in English.
 | --- | --- | --- |
 | English | [Tlamatini_Release_v2.4.1_Win11x64.zip](https://github.com/XAIHT/Tlamatini/releases/download/v2.4.1/Tlamatini_Release_v2.4.1_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini_Release_v2.4.1_Win11x64.zip.sha256) |
 | Español | [Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip](https://github.com/XAIHT/Tlamatini-Spanish/releases/download/v2.4.1/Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini-Spanish_Release_v2.4.1_Win11x64.zip.sha256) |
-| Tlachihuani | [Tlachihuani_Release_v1.13.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.13.0_Win11x64.zip.sha256) |
+| Tlachihuani | [Tlachihuani_Release_v1.14.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.14.0_Win11x64.zip.sha256) |
 
 Each checksum route uses the GitHub digest for that exact release asset. Verify
 the ZIP and digest together before deployment. [Checksum behavior](tlamatini-2.2.0.md#windows-11-x64)

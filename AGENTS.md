@@ -39,7 +39,7 @@ This checkout is the **XAIHT website**, built with React 19, Hono, tRPC and MySQ
 
 ## Website agent catalog · 27 December 2026
 
-The latest releases are **Tlamatini 2.4.1** in English and Spanish and **Tlachihuani 1.13.0**. The [site notes](docs/tlamatini-2.4.1.md) cover Tlamatini-Controller, the 133 editable prompts and edition downloads. The [HandGI guide](docs/tlachihuani-website.md) covers all four palm directions, side hands and adaptive noise filtering.
+The latest releases are **Tlamatini 2.4.1** in English and Spanish and **Tlachihuani 1.14.0**. The [site notes](docs/tlamatini-2.4.1.md) cover Tlamatini-Controller, the 133 editable prompts and edition downloads. The [HandGI guide](docs/tlachihuani-website.md) covers all four palm directions, side hands, adaptive noise filtering and the 1.14.0 cleanup of old accounts.
 
 The [current inventory](README.md#local-file-protection) has 94 workflow agents, 75 chat launchers, 118 built-in tools and 29 skills. Keep the six file agents separate from LegacyBufferKeys and the two older buffer tools. Update both languages in `src/i18n/translations.ts`, the Home and Launch counts and `api/tlamatini-content.test.ts` together. The desktop notes below are historical.
 

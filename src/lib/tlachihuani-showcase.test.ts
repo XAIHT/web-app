@@ -86,6 +86,14 @@ describe('Tlachihuani public companion', () => {
     expect(answers).toContain(lang === 'es' ? 'espera por mano perdida' : 'lost-hand wait');
   });
 
+  it.each(['en', 'es'] as const)('explains how old accounts are cleared in %s', lang => {
+    const answer = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('Erase old accounts…'))?.answer ?? '';
+    expect(answer).toContain('1.14.0');
+    expect(answer).toContain('Services… → xaiht.org → Accounts…');
+    expect(answer).toContain(lang === 'es' ? 'siete días' : 'seven days');
+    expect(answer).toContain(lang === 'es' ? 'no se puede deshacer' : 'cannot be undone');
+  });
+
   it('keeps the companion download separate from either Tlamatini installer', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
@@ -96,8 +104,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.13.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.13.0');
+  it('names Tlachihuani 1.14.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.14.0');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }
