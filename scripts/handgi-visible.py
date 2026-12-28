@@ -292,15 +292,20 @@ def check(page, origin, out, lang):
     page.set_viewport_size({'width': 1440, 'height': 930})
     url = origin + '/tlachihuani?lang=' + lang
     page.goto(origin + '/tlamatini?lang=' + lang, wait_until='domcontentloaded')
-    expect(page.locator('#agents code')).to_have_count(93)
+    expect(page.locator('#agents code')).to_have_count(94)
     agents = page.locator('#agents code').all_text_contents()
     assert {'Unrealer', 'Blenderer', 'STM32er', 'ESP32er', 'Talker', 'Whisperer'} <= set(agents)
     assert page.locator('#agents code').evaluate_all(
         "list => list.every(el => el.nextElementSibling?.textContent.trim().length > 0)")
-    for width in (390, 1440):
+    assert len(set(agents)) == 94 and 'Tlamatini-Controller' in agents
+    for width in (320, 390, 1440):
         front(page)
         page.set_viewport_size({'width': width, 'height': 930})
         page.wait_for_timeout(450)
+        clipped = page.locator('#agents code').evaluate_all(
+            "names => names.filter(e => e.parentElement.scrollWidth > e.parentElement.clientWidth + 1)"
+            ".map(e => e.textContent)")
+        assert not clipped, (lang, width, 'agent row overflow', clipped)
         assert page.evaluate("""() => {
           const blocks = document.querySelectorAll('#agents .xaiht-card, #features .xaiht-card');
           return [...blocks].every(e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1);

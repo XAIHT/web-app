@@ -48,7 +48,7 @@ type GuideCopy = {
 export const handgiCopy: Record<Lang, GuideCopy> = {
   en: {
     tagline: 'Resize a window with both hands.',
-    intro: 'Frame two corners to resize the active window. Set up Alt+Tab to hold Alt with one upright palm and tap Tab by tilting the other. Each new tilt moves you one app farther.',
+    intro: 'Spread your hands to enlarge a window. Bring them together to shrink it. For a one-hand shortcut, pair palm up with palm down and turn the page with a twist of your wrist.',
     get: 'Get Tlachihuani',
     language: 'Tlachihuani and HandGI are available only in English.',
     editions: 'Tlamatini has English and Spanish editions.',
@@ -133,7 +133,7 @@ export const handgiCopy: Record<Lang, GuideCopy> = {
   },
   es: {
     tagline: 'Cambia el tamaño de una ventana con las dos manos.',
-    intro: 'Enmarca dos esquinas para ajustar la ventana activa. Configura Alt+Tab para mantener Alt con una palma vertical y pulsar Tab al inclinar la otra. Cada nueva inclinación avanza una aplicación.',
+    intro: 'Separa las manos para ampliar la ventana y acércalas para reducirla. Para pasar de página con una sola mano, combina palma arriba y palma abajo en un giro de muñeca.',
     get: 'Descarga Tlachihuani',
     language: 'La interfaz de Tlachihuani y HandGI solo está en inglés.',
     editions: 'Tlamatini sí tiene ediciones en español e inglés.',

@@ -1,6 +1,16 @@
 # XAIHT / Tlamatini Product Claims Ledger
 
-Product documentation reviewed on 14 December 2026. External research retains its original dates.
+## Current public inventory · 27 December 2026
+
+Both [Tlamatini 2.4.1 editions](../../docs/tlamatini-2.4.1.md) have 94 workflow agents,
+75 chat launchers among 118 built-in tools, 29 skills and 133 editable prompts.
+Tlamatini-Controller operates the live chat page. The standalone server exposes
+93 agents among 110 tools. The separate Windows companion [Tlachihuani 1.13.0](../../docs/tlachihuani-website.md)
+offers 22 built-in signs and 15 choices per hand.
+
+## Research snapshot · 14 December 2026
+
+The tables below describe the 2.2.0 review. External research retains its original dates.
 
 Authoritative product root: `C:\Development\XAIHT\Tlamatini`
 
@@ -14,7 +24,7 @@ Website root: `C:\Development\XAIHT\web-app`
 4. README and Book for stable operator narrative.
 5. Website copy only after reconciliation with the sources above.
 
-## Approved current claims
+## Approved claims for the 2.2.0 review
 
 | Claim | Evidence | Qualification |
 | --- | --- | --- |
@@ -48,7 +58,7 @@ Website root: `C:\Development\XAIHT\web-app`
 | Plain-Python agents are inspectable | Agent source is shipped as readable Python | Readability does not guarantee safety |
 | MIT-licensed core | Repository `LICENSE` | Third-party tools, models, services, and connectors keep their own terms |
 
-## Current quantitative snapshot
+## Quantitative snapshot for the 2.2.0 review
 
 Source: `complete_project_docs.py::collect_facts()`, 14 December 2026. Counts include the current working tree; tracked-file totals remain explicitly tracked. Effective authored lines exclude vendored frontend code, comments, blanks and docstrings.
 

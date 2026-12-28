@@ -46,13 +46,13 @@ const copy = {
   en: {
     eyebrow: `XAIHT presents Tlamatini ${editions.en.tag}`,
     title: 'Command your work.',
-    lead: 'A local-first AI operator for builders whose software touches engines, devices, media, networks, and the physical world.',
+    lead: 'Use your own PC to direct Unreal Engine, build firmware, summarize videos and monitor networks with Tlamatini.',
     source: 'Download Source',
     platform: 'Explore Tlamatini',
     proof: ['Workflow agents', 'Multi-Turn tools', 'Inspectable skills', 'Product version'],
     shiftLabel: 'The product thesis',
-    shiftTitle: 'Your workspace is ready when you sign in.',
-    shiftBody: `Tlamatini controls Unreal Engine and Blender, works with STM32 and ESP32, speaks with Talker, and listens with Whisperer. In ${editions.en.tag}, every account keeps its chat layout, terminal size, voice settings and workflow zoom, even in the same browser. Talk with her in Voice Mode and learn across 32 Canvas documents with Interactor. Follow verified downloads with Torrenter, keep Enter in your hands with Terminater, and bring 117 built-in Multi-Turn tools to your next idea.`,
+    shiftTitle: 'Ask her to set up your chat.',
+    shiftBody: `Tlamatini controls Unreal Engine and Blender, builds firmware with STM32er and ESP32er, speaks with Talker, and listens with Whisperer. With ${editions.en.tag}, say “Hide your canvas” or type it. Tlamatini-Controller checks the change, even with every box off. Use a model that supports tools. Talk with her in Voice Mode and learn across 32 Canvas documents with Interactor. Follow verified downloads with Torrenter, keep Enter in your hands with Terminater, and bring 118 built-in Multi-Turn tools to your next idea.`,
     capabilitiesLabel: 'One operator, six working surfaces',
     capabilitiesTitle: 'Built for the places where software becomes something real.',
     capabilityCopy: [
@@ -61,7 +61,7 @@ const copy = {
       ['Embedded systems', 'Choose your STM32, ESP32, Arduino or ESPHome board. Check the build and upload separately, then verify the message your device sends back.'],
       ["Voice and media", "Talk with her like a person in Voice Mode: she answers in her own voice, waits while you finish a long request, pauses when you talk over her, and obeys spoken commands. Tlamatini speaks with Talker and listens and understands audio with Whisperer. Use the microphone beside Send for prompts or editable drafts; the Catalog of Prompts opens with Getting Started. Her avatar can keep reading while the page is covered or minimized. Browser speech comes first; a compatible Windows voice on the Tlamatini computer can take over if playback fails. Mute and microphone listening take priority. Optional narration guides lessons and commands. Image-Interpreter compares image lists; Video-Analyzer turns supported links into timestamped transcripts and summaries."],
       ['Human command', 'Terminater checks typed lines against the screen and flags unverified work. Use Esc to take over, or save I always press Enter to keep execution in your hands across chat and flows. Set 20–250 WPM, shell, advisor, and waits. Ask Execs, Step-by-Step, and Hard Cancel keep your choices explicit. With a compatible Tlachihuani installation, Remote-Controller adds account and device permissions with synchronized execution approvals. Enable it separately in Tlamatini and XT.'],
-      ['Reusable orchestration', 'Connect 93 agents in .flw or eight operations in .fpmt, including Terminater. Each prompt run keeps its own history; equals Decisions recognize the opening verdict even when an explanation follows. Recorded usage belongs to the run’s owner. Pass terminal output onward, collect User Input, and add static User Commentary. Unnamed flows show their filename in the tab. Opening never runs a flow; terminal sessions survive page closure until Tlamatini exits. Executer returns when the script launching a detached app ends; the app may stay open.'],
+      ['Reusable orchestration', 'Connect 94 agents in .flw or eight operations in .fpmt, including Terminater. Each prompt run keeps its own history; equals Decisions recognize the opening verdict even when an explanation follows. Recorded usage belongs to the run’s owner. Pass terminal output onward, collect User Input, and add static User Commentary. Unnamed flows show their filename in the tab. Opening never runs a flow; terminal sessions survive page closure until Tlamatini exits. Executer returns when the script launching a detached app ends; the app may stay open.'],
     ],
     commandLabel: 'Humanly tempered',
     commandTitle: 'Capability is not permission.',
@@ -79,18 +79,18 @@ const copy = {
       ['IEA', 'Data-centre electricity demand is projected to more than double by 2030.'],
     ],
     close: 'Build with the person still in command.',
-    closeBody: 'Open source, local-first, and designed for inspectable action across the whole workspace.',
+    closeBody: 'Tlamatini is open source. She works on your PC and lets you review each step.',
   },
   es: {
     eyebrow: `XAIHT presenta Tlamatini ${editions.es.tag}`,
     title: 'Comanda tu trabajo.',
-    lead: 'Una operadora de IA local-first para quienes construyen software que toca motores, dispositivos, medios, redes y el mundo físico.',
+    lead: 'Desde tu PC, pídele a Tlamatini que controle Unreal Engine, compile firmware, resuma videos o supervise redes.',
     source: 'Descargar código',
     platform: 'Explorar Tlamatini',
     proof: ['Agentes de flujo', 'Herramientas Multi-Turn', 'Skills inspeccionables', 'Versión actual'],
     shiftLabel: 'La tesis del producto',
-    shiftTitle: 'Tu espacio de trabajo te espera al iniciar sesión.',
-    shiftBody: `Tlamatini controla Unreal Engine y Blender, trabaja con STM32 y ESP32, habla con Talker y escucha con Whisperer. En ${editions.es.tag}, cada cuenta conserva la distribución del chat, el tamaño de las terminales, los ajustes de voz y el zoom de los flujos, incluso en el mismo navegador. Conversa con ella en el Modo de voz y aprende con Interactor en 32 documentos de Canvas. Sigue descargas verificadas con Torrenter, conserva Enter con Terminater y pon 117 herramientas Multi-Turn al servicio de tu próxima idea.`,
+    shiftTitle: 'Pídele que prepare tu chat.',
+    shiftBody: `Tlamatini controla Unreal Engine y Blender, prepara firmware con STM32er y ESP32er, habla con Talker y escucha con Whisperer. Con ${editions.es.tag}, di o escribe «Oculta tu canvas». Tlamatini-Controller verifica el cambio aunque no marques ninguna casilla. Elige un modelo compatible con herramientas. Conversa con ella en el Modo de voz y aprende con Interactor en 32 documentos de Canvas. Sigue descargas verificadas con Torrenter, conserva Enter con Terminater y pon 118 herramientas Multi-Turn al servicio de tu próxima idea.`,
     capabilitiesLabel: 'Una operadora, seis superficies de trabajo',
     capabilitiesTitle: 'Hecha para los lugares donde el software se vuelve algo real.',
     capabilityCopy: [
@@ -99,7 +99,7 @@ const copy = {
       ['Sistemas embebidos', 'Elige tu placa para STM32, ESP32, Arduino o ESPHome. Revisa la compilación y la carga por separado y comprueba el mensaje que devuelve el dispositivo.'],
       ["Voz y medios", "Conversa con ella como con una persona en el Modo de voz: responde con su propia voz, espera a que termines una petición larga, hace una pausa cuando le hablas encima y obedece comandos hablados. Tlamatini habla con Talker y escucha y comprende audio con Whisperer. Usa el micrófono junto a Enviar para prompts o borradores editables; el Catálogo de prompts empieza con Primeros pasos. Su avatar puede seguir leyendo con la página cubierta o minimizada. Primero usa la voz del navegador; una voz femenina compatible de Windows en español, en el equipo de Tlamatini, puede continuar si falla la reproducción. Silencio y micrófono tienen prioridad. La narración opcional guía lecciones y comandos. Image-Interpreter compara listas de imágenes; Video-Analyzer convierte enlaces compatibles en transcripciones y resúmenes con marcas de tiempo."],
       ['Mando humano', 'Terminater comprueba las líneas en pantalla y señala trabajo no verificado. Esc toma el mando; guarda Yo siempre presiono Enter para conservar la ejecución en tus manos en chat y flujos. Ajusta 20–250 WPM, shell, asesor y esperas. Ask Execs, Step-by-Step y Hard Cancel respetan tus decisiones. Con una instalación compatible de Tlachihuani, Remote-Controller añade permisos por cuenta y dispositivo y sincroniza las aprobaciones de ejecución. Habilítalo por separado en Tlamatini y XT.'],
-      ['Orquestación reutilizable', 'Conecta 93 agentes en .flw u ocho operaciones en .fpmt, incluido Terminater. Cada ejecución conserva su historial; las decisiones equals reconocen el veredicto inicial aunque siga una explicación. El uso registrado pertenece a su cuenta. Encadena salida de terminal, recoge User Input y añade notas User Commentary. Los flujos sin título muestran el archivo en su pestaña. Abrir nunca ejecuta; las terminales sobreviven al cierre de páginas hasta salir de Tlamatini. Executer devuelve el resultado al terminar el script que inicia una app independiente; la app puede seguir abierta.'],
+      ['Orquestación reutilizable', 'Conecta 94 agentes en .flw u ocho operaciones en .fpmt, incluido Terminater. Cada ejecución conserva su historial; las decisiones equals reconocen el veredicto inicial aunque siga una explicación. El uso registrado pertenece a su cuenta. Encadena salida de terminal, recoge User Input y añade notas User Commentary. Los flujos sin título muestran el archivo en su pestaña. Abrir nunca ejecuta; las terminales sobreviven al cierre de páginas hasta salir de Tlamatini. Executer devuelve el resultado al terminar el script que inicia una app independiente; la app puede seguir abierta.'],
     ],
     commandLabel: 'Humanamente templada',
     commandTitle: 'Capacidad no significa permiso.',
@@ -117,7 +117,7 @@ const copy = {
       ['IEA', 'La demanda eléctrica de centros de datos podría más que duplicarse para 2030.'],
     ],
     close: 'Construye con la persona todavía al mando.',
-    closeBody: 'Código abierto, local-first y diseñada para acción inspeccionable en todo el espacio de trabajo.',
+    closeBody: 'Tlamatini es de código abierto. Trabaja en tu equipo y te permite revisar cada paso.',
   },
 };
 
@@ -160,7 +160,7 @@ export default function Launch() {
 
         <section className="launch-proof" aria-label={lang === 'es' ? 'Capacidades verificadas del producto' : 'Verified product inventory'}>
           <div className="launch-shell launch-proof-grid">
-            {['93', '117', '29', edition.tag].map((value, index) => (
+            {['94', '118', '29', edition.tag].map((value, index) => (
               <div key={value}>
                 <strong>{value}</strong>
                 <span>{c.proof[index]}</span>

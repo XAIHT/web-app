@@ -19,7 +19,7 @@ const expectedAgentGroups = [
     'Video-Analyzer', 'NetSpeed-Calculator', 'J-Decompiler', 'De-Compresser',
     'Mover', 'Deleter', 'File-Creator', 'Shoter', 'Globber', 'Grepper', 'PDFer',
     'PPTXer', 'LaTeXer', 'Editor', 'Camcorder', 'Recorder', 'Whisperer', 'AudioPlayer',
-    'VideoPlayer', 'Talker', 'Mouser', 'Windower', 'Keyboarder',
+    'VideoPlayer', 'Talker', 'Mouser', 'Tlamatini-Controller', 'Windower', 'Keyboarder',
   ],
   [
     'Notifier', 'Emailer', 'RecMailer', 'Whatsapper', 'Telegrammer',
@@ -96,8 +96,8 @@ describe('Tlamatini current release website truth contract', () => {
       expect(tutor.desc).toMatch(/typing never saves or executes|escribir nunca guarda ni ejecuta/);
       expect(copy.ascii.phrases.some(phrase => phrase.includes('Interactor'))).toBe(true);
       expect(flattenAgentNames(lang).flat()).not.toContain('Interactor');
-      expect(flattenAgentNames(lang).flat()).toHaveLength(93);
-      expect(copy.home.architecture.multiTurn.desc).toContain('117');
+      expect(flattenAgentNames(lang).flat()).toHaveLength(94);
+      expect(copy.home.architecture.multiTurn.desc).toContain('118');
     }
     const launch = readFileSync(resolve('src/pages/Launch.tsx'), 'utf8');
     expect(launch.match(/Interactor/g)?.length).toBeGreaterThanOrEqual(4);
@@ -231,15 +231,15 @@ describe('Tlamatini current release website truth contract', () => {
     }
   });
 
-  it('keeps the exact 93-agent catalog in nine authoritative families', () => {
+  it('keeps the exact 94-agent catalog in nine authoritative families', () => {
     const english = flattenAgentNames('en');
     const spanish = flattenAgentNames('es');
 
     expect(english).toEqual(expectedAgentGroups);
     expect(spanish).toEqual(expectedAgentGroups);
-    expect(english.flat()).toHaveLength(93);
-    expect(new Set(english.flat()).size).toBe(93);
-    expect(english.map((group) => group.length)).toEqual([6, 4, 3, 58, 8, 3, 9, 1, 1]);
+    expect(english.flat()).toHaveLength(94);
+    expect(new Set(english.flat()).size).toBe(94);
+    expect(english.map((group) => group.length)).toEqual([6, 4, 3, 59, 8, 3, 9, 1, 1]);
   });
 
   it.each(['en', 'es'] as const)('keeps encryption, signatures and legacy buffers distinct in %s', lang => {
@@ -260,8 +260,8 @@ describe('Tlamatini current release website truth contract', () => {
     for (const name of ['Kyber-Cipher', 'Kyber-DeCipher', 'LegacyBufferKeys']) {
       expect(descriptions.get(name)).not.toMatch(/AES|ML-KEM|ML-DSA/);
     }
-    expect(copy.ascii.phrases.some(value => value.startsWith('74 '))).toBe(true);
-    expect(copy.ascii.phrases.some(value => value.startsWith('117 '))).toBe(true);
+    expect(copy.ascii.phrases.some(value => value.startsWith('75 '))).toBe(true);
+    expect(copy.ascii.phrases.some(value => value.startsWith('118 '))).toBe(true);
     expect(copy.ascii.phrases.some(value => /post-quantum|poscuántic/i.test(value))).toBe(true);
   });
 
@@ -285,10 +285,22 @@ describe('Tlamatini current release website truth contract', () => {
     }
   });
 
+  it.each(['en', 'es'] as const)('pairs page control with its own localized description in %s', lang => {
+    const copy = translations[lang];
+    const agents = copy.tlamatini.agents.groups.flatMap(group => group.agents);
+    const controller = agents.filter(agent => agent.name === 'Tlamatini-Controller');
+    expect(controller).toHaveLength(1);
+    expect(controller[0].desc).toContain(lang === 'es' ? 'voz o texto' : 'voice or text');
+    expect(copy.tlamatini.hero.desc).toContain('Tlamatini-Controller');
+    expect(copy.voiceMode.benefits.some(item => item.desc.includes(lang === 'es' ? 'Oculta tu canvas' : 'Hide your canvas'))).toBe(true);
+    const report = copy.home.tools.items.find(item => item.id === 'truthful_reports');
+    for (const state of ['RUNNING', 'STOPPED']) expect(report?.desc).toContain(state);
+  });
+
   it('advertises the current release and crown jewels', () => {
     const english = JSON.stringify(translations.en);
     for (const required of [
-      editions.en.tag, '93 agents', '117 built-in Multi-Turn tools', '29 skills',
+      editions.en.tag, '94 agents', '118 built-in Multi-Turn tools', '29 skills',
       'NetSpeed-Calculator', 'Blue-hat', 'WAL-safe', 'Googler', 'MCP Adder',
       'Unreal Engine', 'Blender', 'STM32er', 'ESP32er', 'Talker', 'Whisperer',
       'PPTXer', 'Context Governor', '256-call', 'Compact mode', 'Voice Mode',
@@ -324,13 +336,13 @@ describe('Tlamatini current release website truth contract', () => {
       expect(listening?.desc).toContain('300');
       expect(catalog?.desc).toMatch(/Getting Started|Primeros pasos/);
       expect(catalog?.desc).toMatch(/microphone beside Send|micrófono junto a Enviar/);
-      expect(catalog?.name).toContain('131');
+      expect(catalog?.name).toContain('133');
       expect(catalog?.desc).toMatch(/One-Shot.*Multi-Turn/);
       expect(catalog?.desc).toMatch(/available directories.*model loads|directorios disponibles.*carga el modelo/);
       expect(catalog?.desc).not.toMatch(/Voice Commands|Comandos de voz/);
       const canvasTool = translations[lang].home.tools.items.find(item => item.id === 'pdf_canvas');
       expect(canvasTool?.desc).toMatch(/changes on disk.*Save as|cambió en disco.*Guardar como/);
-      expect(translations[lang].tlamatini.overview.p2).toContain('131');
+      expect(translations[lang].tlamatini.overview.p2).toContain('133');
       expect(catalog?.desc).not.toContain('SPEAK YOUR PROMPT');
       expect(copy.tlamatini.presence.panels[0].desc).toContain('120');
       expect(JSON.stringify(copy.tlamatini)).toContain('Prompt Flow Panel');
@@ -370,9 +382,9 @@ describe('Tlamatini current release website truth contract', () => {
   it('keeps version and inventory claims consistent on the home and launch pages', () => {
     const home = readFileSync(resolve('src/pages/Home.tsx'), 'utf8');
     const launch = readFileSync(resolve('src/pages/Launch.tsx'), 'utf8');
-    expect(home).toContain("value: '93'");
+    expect(home).toContain("value: '94'");
     expect(home).toContain("value: edition.tag");
-    expect(launch).toContain("['93', '117', '29', edition.tag]");
+    expect(launch).toContain("['94', '118', '29', edition.tag]");
     expect(launch).toContain('PPTXer');
   });
 
@@ -400,7 +412,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(copy.home.workflow.desc).toContain('.fpmt');
       expect(copy.ascii.phrases.some((phrase) => phrase.includes('Prompt Flow Panel'))).toBe(true);
       expect(copy.tlamatini.features.items.find((feature) => feature.id === 'visual_workflows')?.description).toContain('.fpmt');
-      expect(copy.tlamatini.agents.groups.flatMap((group) => group.agents)).toHaveLength(93);
+      expect(copy.tlamatini.agents.groups.flatMap((group) => group.agents)).toHaveLength(94);
     }
   });
 
@@ -601,7 +613,7 @@ describe('Tlamatini current release website truth contract', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       const compact = copy.home.tools.items.find((item) => item.id === 'compact_mode')?.desc ?? '';
-      for (const term of ['Configure', 'System-Metrics', 'Files-Search', 'Current-Time', 'ON', 'OFF']) {
+      for (const term of ['Configure', 'System-Metrics', 'Files-Search', 'Current-Time', 'Tlamatini-Controller', 'ON', 'OFF']) {
         expect(compact).toContain(term);
       }
       expect(compact).toMatch(/really unticks|desmarca realmente/);
@@ -715,7 +727,7 @@ describe('Tlamatini current release website truth contract', () => {
     for (const lang of ['en', 'es'] as const) {
       const copy = translations[lang];
       const visual = copy.tlamatini.features.items.find((item) => item.id === 'visual_workflows')?.description ?? '';
-      for (const term of ['93', '.flw', '.fpmt', 'User Input', 'User Commentary', 'Run output', 'Windows']) expect(visual).toContain(term);
+      for (const term of ['94', '.flw', '.fpmt', 'User Input', 'User Commentary', 'Run output', 'Windows']) expect(visual).toContain(term);
       expect(visual).toMatch(/never model context|nunca contexto del modelo/);
       const canvas = copy.home.tools.items.find((item) => item.id === 'visual_workflows')?.desc ?? '';
       expect(canvas).toMatch(/Opening never runs|Abrir nunca ejecuta/);
@@ -883,7 +895,7 @@ describe('Tlamatini current release website truth contract', () => {
       expect(vision).toMatch(/existing filename containing a comma stays intact|respeta nombres de archivo existentes con comas/);
       for (const model of ['Mistral', 'Gemma', 'DeepSeek']) expect(vision).toContain(model);
       const agents = copy.tlamatini.agents.groups.flatMap((group) => group.agents);
-      expect(agents).toHaveLength(93);
+      expect(agents).toHaveLength(94);
       expect(agents.find((agent) => agent.name === 'Image-Interpreter')?.desc).toMatch(/without duplicates|sin duplicados/);
     }
   });

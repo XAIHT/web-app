@@ -24,6 +24,29 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
+## HandGI 1.13.0 · Turn a page / Pasa de página
+
+**Tlachihuani 1.13.0** is the latest release, dated 27 December 2026.
+**Tlachihuani 1.13.0** es la última versión publicada, del 27 de diciembre de 2026.
+
+**English.** Keep your hand flat. In **Try it → Last signs**, turn your left palm from
+the ceiling toward the floor. In **Dynamics**, start **Page Down** with **Left-Palm-Up Hand**
+and finish with **Left-Palm-Down Hand**. Set the right hand to **Indifferent** in both
+stages, connect them and try the turn in **Practice**. For the other hand, use
+**Right-Palm-Up Hand** and **Right-Palm-Down Hand**. All four start off in **Statics**.
+
+**Español.** Abre **Try it → Last signs** y gira la palma izquierda del techo hacia el
+suelo. En **Dynamics**, elige **Page Down**. Empieza con **Left-Palm-Up Hand** y termina
+con **Left-Palm-Down Hand**. Elige **Indifferent** para la derecha en las dos etapas,
+conéctalas y prueba el giro en **Practice**. Para la derecha, usa **Right-Palm-Up Hand**
+y **Right-Palm-Down Hand**. Las cuatro señas empiezan desactivadas en **Statics**.
+
+Both editions of the site describe 22 signs in Statics and 15 per hand in Dynamics.
+For **Left-side Hand** or **Right-side Hand**, keep the fingers upright and show the
+little-finger edge to the camera. Adaptive filtering removes specks from a copy of the
+picture used for recognition. It preserves the preview. Cropping and heavy grain can
+still hide a sign. [Release and replay evidence](https://github.com/XAIHT/Tlachihuani/blob/v1.13.0/docs/releases/v1.13.0.md)
+
 ## HandGI 1.11.0 · Signs, shortcuts and holds / Señas, atajos y ventanas sostenidas
 
 **English.** Face your palm toward the camera with four straight fingers pointing up for **Open hand**
@@ -174,7 +197,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.11.0** and Tlamatini **2.3.0** retain their separate version
+Tlachihuani **1.13.0** and Tlamatini **2.4.1** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -185,8 +208,8 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.11.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.11.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.13.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.13.0`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)

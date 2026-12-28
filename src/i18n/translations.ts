@@ -70,7 +70,7 @@ const en = {
       { title: 'Talk over her', desc: 'With her own voice, the microphone stays open while she speaks. Start talking and she pauses within about a quarter of a second; keep talking and she stops and listens. The chat keeps only what you actually heard.' },
       { title: 'Natural turns', desc: 'Smart Turn v3.2 can end a short question the moment it is sure you have finished. After 5 seconds of speech, only your preset’s sound-gate silence ends the turn (2.5 to 5 s), for up to three minutes. A quick “okay”, “mm-hm” or “yeah” lets her go on, while her own echo and stray sounds are ignored.' },
       { title: 'Spoken commands', desc: 'Say “Stop”, “Wait” or “Repeat that” as a whole sentence, in English or Spanish, and she does it instead of sending it to the chat. “Goodbye, Tlamatini” ends the conversation.' },
-      { title: 'Work by voice', desc: 'With Multi-Turn on, a spoken request runs her full chain of tools. Steer her by voice while she works and answer an Ask Execs question with a spoken yes or no. Prefer typing? Write and click Steer.' },
+      { title: 'Work by voice', desc: 'Say “Hide your canvas” with every box off. A model that supports tools can change the chat page and check the result. Turn on Multi-Turn for files and commands. Use Steer to guide her and answer Ask Execs yourself.' },
       { title: 'Fast and private', desc: 'With her voice files on an NVIDIA card, the Ear writes your words down on the graphics card: 78 ms instead of 782 ms for a 3-second sentence on an RTX 4070. No graphics card is ever required. Recognition runs on her computer, and audio is never written to disk.' },
     ],
     keysLabel: 'Voice Mode keys',
@@ -168,6 +168,7 @@ const en = {
       'eXtended Artificial Intelligence Humanly Tempered',
       '( XAIHT )',
       `Tlamatini ${editions.en.tag}`,
+      'Say “Hide your canvas” or type it in chat',
       'Torrenter: Your Downloads Keep Going After Chat',
       'Model Brain: Tuned to the Model You Choose',
       'Compact Mode: Your Tools, Their Token Cost',
@@ -194,10 +195,10 @@ const en = {
       'Terminater: Watch Every Command Take Shape',
       'About -> Usage: Credits, Tokens, and Models',
       '29 Skill Packages',
-      '93 Workflow Agents',
+      '94 Workflow Agents',
       'Post-Quantum File Encryption and Signatures',
-      '117 Built-In Multi-Turn Tools',
-      '74 Wrapped Chat-Agent Launchers',
+      '118 Built-In Multi-Turn Tools',
+      '75 Wrapped Chat-Agent Launchers',
       'Ask Execs Approval Gate',
       'Windows 11 x64 Release',
       '7 or 30 Days. Measured Chat Activity.',
@@ -278,7 +279,7 @@ const en = {
     overview: {
       label: 'Overview',
       title: 'Tlamatini — The AI Agentic Knowledge of a Senior Developer',
-      desc: `Tlamatini ${editions.en.tag} remembers your chat layout, terminal size and voice settings for each account, even on a shared PC. She controls Unreal Engine and Blender, programs STM32 and ESP32 boards, speaks with Talker and understands audio with Whisperer. Explore 32 Canvas tabs with Interactor, guide Terminater and verify downloads with Torrenter. Choose from 93 agents, 117 built-in Multi-Turn tools and 29 skills.`,
+      desc: `Tell Tlamatini ${editions.en.tag} “Hide your canvas” by voice or in chat. She checks the result, even with every checkbox off. She controls Unreal Engine and Blender, programs STM32 and ESP32 boards, speaks with Talker and listens with Whisperer. Explore 32 Canvas tabs with Interactor, guide Terminater and verify downloads with Torrenter. Choose from 94 agents, 118 built-in Multi-Turn tools and 29 skills.`,
       viewGithub: 'View on GitHub',
       documentation: 'Documentation',
       stats: {
@@ -344,7 +345,7 @@ const en = {
       multiTurn: {
         label: 'Multi-Turn',
         title: 'Context-Aware Orchestration',
-        desc: '117 tools. Model Brain. Your control.',
+        desc: '118 tools. Model Brain. Your control.',
         items: [
           {
             title: 'Context Governor',
@@ -360,7 +361,7 @@ const en = {
           },
           {
             title: 'Create Flow',
-            desc: 'Inspect .flw plans from all 93 agents.',
+            desc: 'Inspect .flw plans from all 94 agents.',
           },
         ],
       },
@@ -368,22 +369,22 @@ const en = {
     workflow: {
       label: 'Visual Orchestration',
       title: 'Design the Work. Shape the Conversation.',
-      desc: 'Unrealer, Blenderer, STM32er, and ESP32er lead 93 agents in the Agentic Control Panel, with Talker speaking and Whisperer listening. Terminater brings visible commands and human handover to chat, .flw workflows, and .fpmt prompt diagrams. Shape conversations, decisions, and User Input; add rich-text review notes that never execute.',
+      desc: 'Unrealer, Blenderer, STM32er, and ESP32er lead 94 agents in the Agentic Control Panel, with Talker speaking and Whisperer listening. Add Tlamatini-Controller to a flow to read Usage before choosing a model. Terminater brings visible commands and human handover to chat, .flw workflows, and .fpmt prompt diagrams. Shape conversations, decisions, and User Input; add rich-text review notes that never execute.',
     },
     tools: {
       label: 'Beyond Code',
       title: 'From One Prompt to Real-World Action',
       items: [
-        { id: 'visual_workflows', name: '93 Agents. A More Capable Canvas.', desc: 'Find any of 93 agents, configure it, and duplicate selections with settings and connections. Undo/redo, Starters, zoom/Fit, and examples support .flw design. Open .flw or .fpmt from chat or Windows, or drop either file onto a signed-in page to reach the right editor. The drop preview explains the destination; login keeps imports gated. Opening never runs a flow; unsaved work requires confirmation before replacement.', type: 'Canvas' },
+        { id: 'visual_workflows', name: '94 Agents. A More Capable Canvas.', desc: 'Find any of 94 agents, configure it, and duplicate selections with settings and connections. Undo/redo, Starters, zoom/Fit, and examples support .flw design. Open .flw or .fpmt from chat or Windows, or drop either file onto a signed-in page to reach the right editor. The drop preview explains the destination; login keeps imports gated. Opening never runs a flow; unsaved work requires confirmation before replacement.', type: 'Canvas' },
         { id: 'prompt_flow', name: 'Draw a Conversation. Trust the Next Branch.', desc: 'Prompt Flow Panel brings eight executable operations: Prompt, Programmed Prompt, Decision, Feed embeddings, Flush embeddings, Clean History, User Input, and Terminater. An equals Decision now reads the opening verdict, even with Markdown or an explanation after YES/NO; the preceding Prompt asks for the verdict first. Pass terminal output forward. User Commentary notes never execute. Multi-Turn and ACPX remain optional per prompt. Validate, then Play, Pause, or Stop.', type: 'Prompt Canvas' },
         { id: 'prompt_context', name: 'Your Flow. Its Own History.', desc: 'Pass answers forward with {{last_output}}. Each run uses only its own history and reference text, never another conversation. Recorded usage belongs to the account running it. Save .fpmt files and recover drafts; unnamed flows show their filename in the browser tab. Style static notes and give Run output 5–95% of the workspace; opening never runs a flow. Scheduled steps require the page and Tlamatini to remain open.', type: 'Prompt Flows' },
-        { id: 'multi_turn', name: '117 Tools, One Multi-Turn Mind', desc: 'Coordinate 117 tools with a 4,096-iteration ceiling and a 256-call hard ceiling. Model Brain retains supported models’ reasoning between tool calls within one answer, and the context gauge counts it. Ollama confirms main-chat token use in one-shot and Multi-Turn, separately for each user; estimates stay labeled.', type: 'Orchestration' },
+        { id: 'multi_turn', name: '118 Tools, One Multi-Turn Mind', desc: 'Coordinate 118 tools with a 4,096-iteration ceiling and a 256-call hard ceiling. Model Brain retains supported models’ reasoning between tool calls within one answer, and the context gauge counts it. Ollama confirms main-chat token use in one-shot and Multi-Turn, separately for each user; estimates stay labeled.', type: 'Orchestration' },
         { id: 'context_preview', name: 'Know Where Your Next Prompt Starts', desc: 'The main-chat baseline refreshes with history, including Drop, plus context, modes, skills, reconnects, and completed or cancelled work. Your next question, plan, and question-specific context are not included yet. Optional Ollama probes consume real tokens; unchanged requests reuse cached counts. Disable probing in config.json. Side-agent and ACPX child calls are excluded from the gauge.', type: 'Context Insight' },
-        { id: 'compact_mode', name: 'Compact Mode. Your Tools, Your Choice.', desc: 'The toolbar switch really unticks Configure rows, keeping System-Metrics, Files-Search, and Current-Time. Tick back only the agents, tools, and skills you need; External MCPs stay paused. Saved choices apply without a restart. A small model locks Compact ON. A larger model unlocks it but keeps your picks until you switch it OFF: this enables every row and restores previously active External MCPs. Two chat tabs on different models no longer trigger endless context rechecks.', type: 'Model Fit' },
+        { id: 'compact_mode', name: 'Compact Mode. Your Tools, Your Choice.', desc: 'The toolbar switch really unticks Configure rows, keeping System-Metrics, Files-Search, and Current-Time. Tlamatini-Controller can still adjust the chat page with a tool-capable model. Tick back only the agents, tools, and skills you need; External MCPs stay paused. Saved choices apply without a restart. A small model locks Compact ON. A larger model unlocks it but keeps your picks until you switch it OFF: this enables every row and restores previously active External MCPs. If she overlooks a selected agent, she tries once more. Two chat tabs on different models keep separate context checks.', type: 'Model Fit' },
         { id: 'human_control', name: 'You Keep the Final Say', desc: 'Ask Tlamatini which actions require approval. Ask Execs pauses for protected actions. Step-by-Step waits for your READY, and Hard Cancel keeps a stopped run from restarting. In the separate Remote-Controller integration, account consent and approved devices govern access; execution decisions synchronize with desktop chat.', type: 'Human Control' },
         { id: 'drop_message', name: 'Drop a Message. Keep the Conversation.', desc: 'Remove one saved message, yours or hers, from chat and the history she reads next. No reconnect; surrounding messages stay. Cancel is selected first, and Drop is blocked while she answers. Deletion cannot be undone. Drop both cards to remove an exchange; completed work and separate External MCP memory remain. Unsaved notices only clear from your screen.', type: 'Chat Control' },
-        { id: 'truthful_reports', name: 'Usage and Results You Can Verify', desc: 'About -> Usage stays available while she answers. Cloud credits, Chat activity, and Models separate configured Ollama balances from measured chat activity. Prompt Flow usage is now recorded for the account running it. Explore 7/30-day charts and per-model totals since recording began, not lifetime history or child-agent usage. Checking usage waits for real data; Connection details explains failures and automatic retries. Valid balances remain visible if only the account name is missing. Missing data is never zero; account snapshots are cached for one minute. Exec Report distinguishes completion from failed work; ACPX retains transcripts.', type: 'Evidence' },
-        { id: 'flowcreator', name: 'Describe It. Get a Real .flw.', desc: 'FlowCreator chooses from all 93 agents, checks branches, fields, and data mappings, and repairs invalid plans within limits before delivering a workflow for your review.', type: 'Flow' },
+        { id: 'truthful_reports', name: 'Usage and Results You Can Verify', desc: 'About -> Usage stays available while she answers. Cloud credits, Chat activity, and Models separate configured Ollama balances from measured chat activity. Prompt Flow usage is now recorded for the account running it. Explore 7/30-day charts and per-model totals since recording began, not lifetime history or child-agent usage. Checking usage waits for real data; Connection details explains failures and automatic retries. Valid balances remain visible if only the account name is missing. Missing data is never zero; account snapshots are cached for one minute. Exec Report shows RUNNING or STOPPED separately from the outcome. Tlamatini waits for active agents within their time limits. ACPX retains transcripts.', type: 'Evidence' },
+        { id: 'flowcreator', name: 'Describe It. Get a Real .flw.', desc: 'FlowCreator chooses from all 94 agents, checks branches, fields, and data mappings, and repairs invalid plans within limits before delivering a workflow for your review.', type: 'Flow' },
         { id: 'acpx', name: 'Let the Best Coding Agents Collaborate', desc: 'Coordinate Claude Code, Codex, Cursor, Gemini, Qwen, and other coding agents. Optional real-prompt checks reveal readiness; blocked permissions, authentication, configuration, or usage limits get clear explanations with transcripts retained.', type: 'Delegation' },
         { id: 'external_mcps', name: 'The MCP Ecosystem, Connected', desc: 'Drop an MCP JSON from Claude Desktop, VS Code, Zed, or opencode onto a signed-in page. Review the listed servers and program-launch warning before importing into External -> MCPs; importing does not activate them. Connect up to five servers over stdio, streamable HTTP, SSE, or WebSocket.', type: 'MCP' },
         { id: 'skills', name: '29 Skills That Teach Her How', desc: 'Reusable SKILL.md packages add guided flow making, reviews, security work, MCP onboarding, integrations, and specialist operating playbooks.', type: 'Skills' },
@@ -412,10 +413,10 @@ const en = {
         { id: 'messaging', name: 'Your Message. The Identity You Choose.', desc: 'Send and receive with Telegrammer, Whatsapper, and email agents. Telegrammer recognizes "using the bot" anywhere in the request outside quoted values; an explicit provider choice still wins. Bot delivery follows Telegram permissions. Choose business or personal identity where supported. Notifier keeps alerts close, and Instant Messaging Doctor checks messaging readiness.', type: 'Messaging' },
         { id: 'database', name: 'WAL-Safe Database Protection', desc: 'Backup and stage SQLite databases through the online backup API, verify integrity, and handle WAL/SHM sidecars without pretending a bare file is complete.', type: 'Data' },
         { id: 'torrenter', name: "Queue Your Downloads. Keep the Results.", desc: "Queue magnets or .torrent files and choose your files. When all four metadata slots are busy, extra requests wait in the queue. Sort, filter, and page through Torrenter Workspace; your signed-in account remembers the view. Follow progress, seeds, peers, saved paths, and clearer recovery details. Completed downloads keep their status. With the separately installed Tlachihuani Jobs service running, transfers continue after chat closes. Workflows can return on acceptance or wait for verified files; pausing, stopping, or cancelling the download ends its wait. Verified output shows the real path and SHA-256. Downloads -> Torrenter is the usual destination, with content_generated/Torrenter as fallback. Erasing files requires your approval in XT.", type: 'Downloads' },
-        {"id":"tlachihuani","name":"XT: Background Work on Your Terms","desc":"Install Tlachihuani separately for persistent downloads. XT appears gray with services stopped; Start Services brings the API online and restores its color. Stop Services stops the services and their workers while leaving XT available. Choose optional XT at Windows sign-in during setup; it never starts downloads. Start menu and Desktop shortcuts reopen the tray. Windows Installed apps provides the uninstaller.","type":"Windows services"},
+        {"id":"tlachihuani","name":"XT: Background Work on Your Terms","desc":"Install Tlachihuani separately. Turn a palm over with HandGI to change pages or use Torrenter for persistent downloads. XT appears gray with services stopped; Start Services brings the API online and restores its color. Stop Services stops the services and their workers while leaving XT available. Choose optional XT at Windows sign-in during setup; it never starts downloads. Start menu and Desktop shortcuts reopen the tray. Windows Installed apps provides the uninstaller.","type":"Windows services"},
         { id: 'windows_delivery', name: 'Your workspace after an update', desc: `Update from About to keep your layout. Reinstalling resets the interface for all accounts. Install ${editions.en.tag} with progress, Retry, Change folder, and a local log. It installs exactly in the folder you type. During copying, Abort installation requests a rollback. Check the recovery report for any remaining steps. The Uninstaller moves files into same-drive recovery, with rollback for reversible steps. Locked leftovers stay explicit with Retry cleanup. Agents and nonempty project folders are kept; other apps stay open. Shared runtime dependencies ship without duplicate media/browser libraries. Updates verify required files and replace Uninstaller.exe while preserving account data and the existing key vault. Public packages exclude private MCP catalogs and key vaults; private builds can carry your own configuration. The application log identifies Private or Public, and removal handles literal Windows browser-cache names.`, type: 'Windows' },
         { id: 'self_knowledge', name: 'Her Self-Knowledge. Your Choice.', desc: 'Self-modify is visible in source runs and builds carrying her self-modify snapshot, hidden otherwise. ON includes her guide to agents, menus, file paths and approval rules. OFF removes the self-knowledge token cost from each request and tells her not to read, edit, or rebuild her own code. A model that cannot hold it locks the switch OFF without erasing your choice; a larger model unlocks it. Optional sanitized source snapshots remain rebuildable.', type: 'Identity' },
-        { id: 'prompt_catalog', name: '131 prompts to get you started', desc: 'Ask her which of the 93 workflow agents fits your task, or open Getting Started in the Catalog of Prompts. Choose a card, fill in the marked fields and review the draft. Each card sets its own One-Shot or Multi-Turn mode. Ask for available directories even while the model loads. Dictate with the microphone beside Send. Choose automatic sending or an editable draft in Config -> Mic. Guided account creation opens Tlamatini’s own console, keeps passwords there, and verifies the administrator account before reporting success. Ask Execs still applies when enabled. An email field does not authorize sending a message.', type: 'Guidance' },
+        { id: 'prompt_catalog', name: '133 prompts to get you started', desc: 'Ask her which of the 94 workflow agents fits your task, or open Getting Started in the Catalog of Prompts. Choose a card, fill in the marked fields and review the draft. Each card sets its own One-Shot or Multi-Turn mode. Ask for available directories even while the model loads. Dictate with the microphone beside Send. Choose automatic sending or an editable draft in Config -> Mic. Guided account creation opens Tlamatini’s own console, keeps passwords there, and verifies the administrator account before reporting success. Ask Execs still applies when enabled. An email field does not authorize sending a message.', type: 'Guidance' },
         { id: 'mcp_adder', name: 'Add an External MCP with a Guarded Guide', desc: 'The onboarding skill classifies transport, separates secrets, diagnoses readiness, activates only on operator intent, and proves the remote tool before use.', type: 'MCP' },
         { id: 'dependable_runtime', name: 'Keep the Work Moving, Keep the Context Yours', desc: 'Executer returns captured output when a detached app’s launch script ends, while the app can stay open. Direct commands still wait for completion. When a model calls an enabled agent by its short name, such as terminater, Tlamatini resolves it to the bound tool instead of losing the step. Every chat chain loads the requesting account’s history; Prompt Flow keeps its own run history. Model Brain keeps reasoning continuous without restarting on a stall clock. Files-Search and System-Metrics have their own time limits. If a history summary fails, history is sent unsummarized. Ollama stop-sequence limits apply in chat and image analysis. Cancel stays in your hands; a cut answer carries a warning.', type: 'Reliability' },
       ],
@@ -424,7 +425,7 @@ const en = {
 
   footer: {
     ctaTitle: 'Run Tlamatini on Your Own Machine',
-    ctaDesc: `Tlamatini controls Unreal Engine and Blender, powers critical STM32er and ESP32er workflows, speaks with Talker, and listens with Whisperer. Talk with her like a person in Voice Mode and bring your documents together in ${editions.en.tag}: choose chat context, learn across files with Interactor, and keep Terminater execution in your hands. Put 93 agents, 117 built-in Multi-Turn tools, and 29 skills behind your next idea.`,
+    ctaDesc: `Tlamatini controls Unreal Engine and Blender, powers critical STM32er and ESP32er workflows, speaks with Talker, and listens with Whisperer. Talk with her like a person in Voice Mode and bring your documents together in ${editions.en.tag}: choose chat context, learn across files with Interactor, and keep Terminater execution in your hands. Put 94 agents, 118 built-in Multi-Turn tools, and 29 skills behind your next idea.`,
     viewSource: 'Download Source',
     documentation: 'Documentation',
     github: 'GitHub',
@@ -505,7 +506,7 @@ const en = {
     hero: {
       label: 'XAIHT / Projects',
       subtitle: `Self-Hosted, Cloud-Capable AI | ${editions.en.tag}`,
-      desc: `She controls Unreal Engine and Blender, programs STM32 and ESP32, speaks with Talker, and listens with Whisperer. In ${editions.en.tag}, sign back in to your own chat layout, toolbar, avatar and Voice Mode settings. Learn across 32 documents with Interactor and guide Terminater at your pace. Choose from 93 agents, 117 built-in Multi-Turn tools and 29 skills.`,
+      desc: `She controls Unreal Engine and Blender, programs STM32 and ESP32, speaks with Talker, and listens with Whisperer. In ${editions.en.tag}, say “Open Models in the Config menu” in Voice Mode. Tlamatini-Controller checks that the menu opened. Your account remembers your layout and voice settings. Learn across 32 documents with Interactor and guide Terminater at your pace. Choose from 94 agents, 118 built-in Multi-Turn tools and 29 skills.`,
     },
     presence: {
       label: 'Tlamatini Signal',
@@ -540,7 +541,7 @@ const en = {
       title: 'One Who Knows, One Who Can Act',
       p1Strong: 'Tlamatini',
       p1Rest: ' means "one who knows." She runs on your machine and connects Unreal Engine and Blender control, STM32 / ESP32 / ESPHome / Arduino firmware, Talker speech, and Whisperer listening with code-aware retrieval. Agent and prompt canvases offer complementary ways to orchestrate her. PDFer, PPTXer, and LaTeXer create deliverables; media, messaging, security, and opt-in delegation extend your reach.',
-      p2: `In ${editions.en.tag}, start with one of 131 ready-to-edit prompts. Keep up to 32 documents in the chat Canvas, choose their context snapshots, and learn across files with Interactor. Opening a tab does not share it; asterisks mark unsaved work. Save before leaving. Panels opens both workflow editors. Config -> Live Editor & Terminater brings Live Editor, Terminater, and Voice settings. Choose Standard or Guided learning; Preview changes no file and runs no command. Save applies preferences to your next action; Cancel or Escape discards the settings draft. Opening settings stops tutoring. Tlamatini saves typing speeds and font sizes for your account across chat and both workflow panels. Open Views in chat or View in a panel. Reset layout affects just that page. Reset all interface settings… asks first, then restores your account defaults. Your chats, files, flows and models stay intact.`,
+      p2: `In ${editions.en.tag}, start with one of 133 ready-to-edit prompts. Keep up to 32 documents in the chat Canvas, choose their context snapshots, and learn across files with Interactor. Opening a tab does not share it; asterisks mark unsaved work. Save before leaving. Panels opens both workflow editors. Config -> Live Editor & Terminater brings Live Editor, Terminater, and Voice settings. Choose Standard or Guided learning; Preview changes no file and runs no command. Save applies preferences to your next action; Cancel or Escape discards the settings draft. Opening settings stops tutoring. Tlamatini saves typing speeds and font sizes for your account across chat and both workflow panels. Open Views in chat or View in a panel. Reset layout affects just that page. Reset all interface settings… asks first, then restores your account defaults. Your chats, files, flows and models stay intact.`,
       viewSource: 'Download Source',
     },
     features: {
@@ -554,7 +555,7 @@ const en = {
         { id: 'voice_vision', title: 'She Sees, Speaks, Listens, and Understands', description: 'Talker gives Tlamatini her voice; Whisperer listens, understands audio, and turns speech into a prompt or editable draft. Her avatar can keep reading while you switch windows or minimize, with Windows voice recovery for interrupted playback. Mute and Stop remain yours. Image-Interpreter cross-checks image lists, while Video-Analyzer turns supported links into timestamped transcripts and audiovisual summaries.' },
         { id: 'documents', title: 'Multi-Document Canvas. From Lesson to Deliverable.', description: 'Work across 32 code, text, Markdown, and PDF tabs. Each keeps its edits and reading state; accepted context badges show which snapshots chat can use. Saving does not update context. Explain selected unsaved text or let Interactor guide a lesson across documents. Dirty asterisks and close checks help you protect every file; save before leaving. PDFer, PPTXer, and LaTeXer turn the work into polished deliverables.' },
         { id: 'multi_turn', title: 'Know Your Context. See Your Usage.', description: 'See Ollama counts for your main chat in one-shot and Multi-Turn: est. while pending, REAL when confirmed. CONTEXT-WINDOW shows OVER and CUT; a cut answer carries a warning. About -> Usage adds reported monthly/purchased balances, refill weeks/date, and separate 7/30-day charts. Your account remembers the date range. Model graphs cover recorded chat and Prompt Flow calls, not other apps or child agents. Ask Execs, Step-by-Step, Hard Cancel, Compact mode, and Drop keep you in command. Save a Create Flow download before dropping its message.' },
-        { id: 'visual_workflows', title: 'Two Canvases. Clearer Decisions. Your Control.', description: 'Both workflow panels remember your zoom and panel sizes. Your account also keeps the Agentic Control Panel dot grid and the Prompt Flow Panel Run output size. Connect 93 agents in .flw workflows or eight operations in .fpmt diagrams. Each prompt run keeps its own history; equals Decisions recognize a leading YES/NO verdict even when an explanation follows. Recorded usage belongs to the run’s owner. Terminater passes visible command output onward; User Input asks for a reply. User Commentary stays a static note, never model context. Resize Run output without changing canvas zoom; dialogs adjust from every edge and corner. Open from Windows, chat, or a file drop. Unsaved work gets confirmation; opening never runs a flow.' },
+        { id: 'visual_workflows', title: 'Two Canvases. Clearer Decisions. Your Control.', description: 'Both workflow panels remember your zoom and panel sizes. Your account also keeps the Agentic Control Panel dot grid and the Prompt Flow Panel Run output size. Connect 94 agents in .flw workflows or eight operations in .fpmt diagrams. Each prompt run keeps its own history; equals Decisions recognize a leading YES/NO verdict even when an explanation follows. Recorded usage belongs to the run’s owner. Terminater passes visible command output onward; User Input asks for a reply. User Commentary stays a static note, never model context. Resize Run output without changing canvas zoom; dialogs adjust from every edge and corner. Open from Windows, chat, or a file drop. Unsaved work gets confirmation; opening never runs a flow.' },
         { id: 'external_mcps', title: 'External MCPs, MCP Doctor, and MCP Adder', description: 'Bring an MCP JSON from Claude Desktop, VS Code, Zed, or opencode: review its servers before importing, then choose which to activate. Connect up to five over stdio, streamable HTTP, SSE, or WebSocket. MCP Doctor checks readiness; MCP Adder guides transport, secrets, diagnosis, activation, and a real tool test. Simple scalar mismatches can be repaired before a call is lost.' },
         { id: 'acpx_skills', title: 'ACPX Delegation + 29 Runtime Skills', description: 'Delegate to coding CLIs and expose Tlamatini tools to MCP clients. Optional readiness checks send a real prompt and may use model quota; clear delivery verdicts explain failures. Configure peer arguments, transport, and response timing without rebuilding, alongside 29 reusable skills.' },
         { id: 'research_rag', title: 'Resilient Research, Grounded in Your Project', description: 'Googler lists returned titles and URLs before sharing room among page excerpts, labeling shortened text for deeper reading with Crawler. Both recover text from malformed HTML and report fallback extraction. Deadlines and explicit outcomes keep web research accountable; FAISS + BM25 grounds answers in your project while filtering binary noise.' },
@@ -580,7 +581,7 @@ const en = {
     },
     agents: {
       label: 'Agent Ecosystem',
-      title: '93 Workflow-Agent Types',
+      title: '94 Workflow-Agent Types',
       kyber: {
         short: '6 post-quantum agents',
         label: '6 agents for Windows',
@@ -598,7 +599,7 @@ const en = {
         NIST: 'Prioritize high-risk systems in the public and private sectors.',
         legacy: 'Legacy test buffers',
       },
-      desc: 'Unrealer and Blenderer control Unreal Engine and Blender. STM32er and ESP32er build firmware. With Talker and Whisperer, Tlamatini speaks, listens and understands audio. Explore 93 agents across nine families. Other tools include Terminater for visible commands and Torrenter for downloads that outlast the conversation. PPTXer, PDFer, LaTeXer, and visual analysis turn knowledge into deliverables. Configure Agents remembers your choices and applies them to the matching chat tools.',
+      desc: 'Unrealer and Blenderer control Unreal Engine and Blender. STM32er and ESP32er build firmware. With Talker and Whisperer, Tlamatini speaks, listens and understands audio. Explore 94 agents across nine families. Use Tlamatini-Controller with a tool-capable model to adjust her chat page, even in Compact mode. You decide every Ask Execs request. Other tools include Terminater for visible commands and Torrenter for downloads that outlast the conversation. PPTXer, PDFer, LaTeXer, and visual analysis turn knowledge into deliverables. Configure Agents remembers your choices and applies them to the matching chat tools.',
       groups: [
         {
           category: 'Control Agents',
@@ -687,6 +688,7 @@ const en = {
             { name: 'VideoPlayer', desc: 'Plays video with sound on a chosen display' },
             { name: 'Talker', desc: 'Generates and speaks expressive female-voice audio' },
             { name: 'Mouser', desc: 'Moves, clicks, and drags using explicit screen, window, or screenshot coordinates' },
+            { name: 'Tlamatini-Controller', desc: 'Opens chat menus, reads Usage and changes models by voice or text' },
             { name: 'Windower', desc: 'Finds, focuses, moves, resizes, tiles, or closes windows' },
             { name: 'Keyboarder', desc: 'Sends Unicode text and shortcuts to a verified window, stopping on focus loss' },
           ],
@@ -709,7 +711,7 @@ const en = {
           agents: [
             { name: 'Parametrizer', desc: 'Validates every typed data mapping before handing results to the next agent' },
             { name: 'FlowBacker', desc: 'Backs up a completed session before cleanup' },
-            { name: 'FlowCreator', desc: 'Selects from all 93 agents and validates generated connections before publishing a workflow' },
+            { name: 'FlowCreator', desc: 'Selects from all 94 agents and validates generated connections before publishing a workflow' },
           ],
         },
         {
@@ -754,7 +756,7 @@ const en = {
         },
         {
           category: 'Agent & Workflow Platform',
-          items: ['93 visual workflow-agent types', '74 wrapped chat-agent launchers', '117 built-in Multi-Turn tools', '29 reusable SKILL.md packages', 'ACPX external-agent runtime', 'Flow Compiler + Agent Contracts + Parametrizer', 'Agentic Control Panel: .flw workflows', 'Prompt Flow Panel: eight operations in .fpmt', 'Interactor + Terminater + account-wide interaction settings'],
+          items: ['94 visual workflow-agent types', '75 wrapped chat-agent launchers', '118 built-in Multi-Turn tools', '29 reusable SKILL.md packages', 'ACPX external-agent runtime', 'Flow Compiler + Agent Contracts + Parametrizer', 'Agentic Control Panel: .flw workflows', 'Prompt Flow Panel: eight operations in .fpmt', 'Interactor + Terminater + account-wide interaction settings'],
         },
         {
           category: 'Protocols & Integrations',
@@ -830,7 +832,7 @@ const es: Translations = {
       { title: 'Háblale encima', desc: 'Con su propia voz, el micrófono sigue abierto mientras ella habla. Empieza a hablar y hace una pausa en un cuarto de segundo; si sigues hablando, se detiene y te escucha. El chat guarda solo lo que de verdad escuchaste.' },
       { title: 'Turnos naturales', desc: 'Smart Turn v3.2 puede terminar una pregunta corta en cuanto está seguro de que acabaste. Después de 5 segundos de voz, solo el silencio de la compuerta de sonido de tu ajuste termina el turno (de 2.5 a 5 s), hasta por tres minutos. Un «ajá», «sí» o «claro» corto la deja continuar, y su propio eco y los ruidos sueltos se ignoran.' },
       { title: 'Comandos hablados', desc: 'Di «Detente», «Espera» o «Repítelo» como oración completa, en español o en inglés, y ella lo hace en vez de mandarlo al chat. «Adiós, Tlamatini» termina la conversación.' },
-      { title: 'Trabaja con la voz', desc: 'Con Multi-Turn activado, una petición hablada recorre toda su cadena de herramientas. Guíala con la voz mientras trabaja y responde una pregunta de Ask Execs con un sí o un no. ¿Prefieres escribir? Escribe y haz clic en Guiar.' },
+      { title: 'Trabaja con la voz', desc: 'Di «Oculta tu canvas» con todas las casillas desmarcadas. Un modelo compatible con herramientas puede cambiar la página del chat y comprobar el resultado. Activa Multi-Turn para archivos y comandos. Usa Guiar para orientarla y responde tú a Ask Execs.' },
       { title: 'Rápida y privada', desc: 'Con los archivos de su voz en una tarjeta NVIDIA, el Ear escribe tus palabras en la tarjeta gráfica: 78 ms en vez de 782 ms para una oración de 3 segundos en una RTX 4070. Nunca hace falta una tarjeta gráfica. El reconocimiento corre en su computadora y el audio nunca se guarda en disco.' },
     ],
     keysLabel: 'Teclas del Modo de voz',
@@ -928,6 +930,7 @@ const es: Translations = {
       'Inteligencia Artificial eXtendida y Humanamente Templada',
       '( XAIHT )',
       `Tlamatini ${editions.es.tag}`,
+      'Di «Oculta tu canvas» o escríbelo en el chat',
       'Torrenter: Tus Descargas Siguen al Cerrar el Chat',
       'Model Brain: Ajustado al Modelo que Eliges',
       'Modo Compact: Tus Herramientas y sus Tokens',
@@ -954,10 +957,10 @@ const es: Translations = {
       'Terminater: Observa Cada Comando Cobrar Forma',
       'Acerca de -> Uso: Créditos, Tokens y Modelos',
       '29 Paquetes de Skills',
-      '93 Agentes de Flujo',
+      '94 Agentes de Flujo',
       'Cifrado y firmas poscuánticas de archivos',
-      '117 Herramientas Multi-Turn Integradas',
-      '74 Lanzadores de Agentes desde Chat',
+      '118 Herramientas Multi-Turn Integradas',
+      '75 Lanzadores de Agentes desde Chat',
       'Compuerta de Aprobación Ask Execs',
       'Release para Windows 11 x64',
       '7 o 30 Días. Actividad de Chat Medida.',
@@ -1039,7 +1042,7 @@ const es: Translations = {
     overview: {
       label: 'Resumen',
       title: 'Tlamatini — El Conocimiento Agéntico de IA de un Desarrollador Sénior',
-      desc: `Tlamatini ${editions.es.tag} recuerda la distribución del chat, el tamaño de las terminales y los ajustes de voz por cuenta, incluso en una computadora compartida. Controla Unreal Engine y Blender, programa placas STM32 y ESP32, habla con Talker y comprende el audio con Whisperer. Explora 32 pestañas de Canvas con Interactor, guía Terminater y verifica descargas con Torrenter. Elige entre 93 agentes, 117 herramientas Multi-Turn integradas y 29 skills.`,
+      desc: `Dile a Tlamatini ${editions.es.tag} «Oculta tu canvas» o escríbelo en el chat. Ella comprueba el resultado aunque todas las casillas estén desmarcadas. Controla Unreal Engine y Blender, programa placas STM32 y ESP32, habla con Talker y escucha con Whisperer. Explora 32 pestañas de Canvas con Interactor, guía a Terminater y verifica descargas con Torrenter. Elige entre 94 agentes, 118 herramientas Multi-Turn integradas y 29 skills.`,
       viewGithub: 'Ver en GitHub',
       documentation: 'Documentación',
       stats: {
@@ -1105,7 +1108,7 @@ const es: Translations = {
       multiTurn: {
         label: 'Multi-Turn',
         title: 'Orquestación Consciente del Contexto',
-        desc: '117 herramientas. Model Brain. Tu mando.',
+        desc: '118 herramientas. Model Brain. Tu mando.',
         items: [
           {
             title: 'Context Governor',
@@ -1121,7 +1124,7 @@ const es: Translations = {
           },
           {
             title: 'Crear Flujo',
-            desc: 'Revisa planes .flw de los 93 agentes.',
+            desc: 'Revisa planes .flw de los 94 agentes.',
           },
         ],
       },
@@ -1129,22 +1132,22 @@ const es: Translations = {
     workflow: {
       label: 'Orquestación Visual',
       title: 'Diseña el Trabajo. Guía la Conversación.',
-      desc: 'Unrealer, Blenderer, STM32er y ESP32er encabezan 93 agentes en Agentic Control Panel; Talker habla y Whisperer escucha. Terminater lleva comandos visibles y cesión del teclado al chat, flujos .flw y diagramas .fpmt. Diseña conversaciones, decisiones y User Input; añade notas enriquecidas que nunca se ejecutan.',
+      desc: 'Unrealer, Blenderer, STM32er y ESP32er encabezan 94 agentes en Agentic Control Panel; Talker habla y Whisperer escucha. Añade Tlamatini-Controller a un flujo para consultar Uso antes de elegir un modelo. Terminater lleva comandos visibles y cesión del teclado al chat, flujos .flw y diagramas .fpmt. Diseña conversaciones, decisiones y User Input; añade notas enriquecidas que nunca se ejecutan.',
     },
     tools: {
       label: 'Más Allá del Código',
       title: 'De un Prompt a la Acción en el Mundo Real',
       items: [
-        { id: 'visual_workflows', name: '93 Agentes. Un Lienzo Más Capaz.', desc: 'Busca entre 93 agentes, configura y duplica selecciones con ajustes y conexiones. Deshacer/rehacer, Starters, zoom/Fit y ejemplos facilitan crear .flw. Abre .flw o .fpmt desde chat o Windows, o suéltalo en una página con sesión para llegar a su editor. La vista de arrastre explica el destino; iniciar sesión sigue siendo necesario. Abrir nunca ejecuta; reemplazar trabajo sin guardar requiere confirmación.', type: 'Lienzo' },
+        { id: 'visual_workflows', name: '94 Agentes. Un Lienzo Más Capaz.', desc: 'Busca entre 94 agentes, configura y duplica selecciones con ajustes y conexiones. Deshacer/rehacer, Starters, zoom/Fit y ejemplos facilitan crear .flw. Abre .flw o .fpmt desde chat o Windows, o suéltalo en una página con sesión para llegar a su editor. La vista de arrastre explica el destino; iniciar sesión sigue siendo necesario. Abrir nunca ejecuta; reemplazar trabajo sin guardar requiere confirmación.', type: 'Lienzo' },
         { id: 'prompt_flow', name: 'Dibuja la Conversación. Aclara el Siguiente Paso.', desc: 'Prompt Flow Panel reúne ocho operaciones ejecutables: Prompt, Programmed Prompt, Decision, Feed embeddings, Flush embeddings, Clean History, User Input y Terminater. Una Decision con equals reconoce el veredicto inicial, incluso con Markdown o una explicación tras YES/NO; el Prompt anterior pide primero el veredicto. Pasa la salida de terminal al siguiente paso. Las notas User Commentary nunca se ejecutan. Multi-Turn y ACPX siguen opcionales por prompt. Valida y controla con Play, Pause o Stop.', type: 'Lienzo de Prompts' },
         { id: 'prompt_context', name: 'Tu Flujo. Su Propio Historial.', desc: 'Encadena respuestas con {{last_output}}. Cada ejecución usa sólo su historial y referencias, nunca otra conversación. El uso registrado pertenece a la cuenta que la ejecuta. Guarda .fpmt y recupera borradores; los flujos sin título muestran el nombre del archivo en la pestaña. Da formato a notas y reserva 5–95% del espacio a Run output; abrir nunca ejecuta. Programa pasos manteniendo abiertos la página y Tlamatini.', type: 'Flujos de Prompts' },
-        { id: 'multi_turn', name: '117 Herramientas, una Mente Multi-Turn', desc: 'Coordina 117 herramientas con techo de 4,096 iteraciones y 256 llamadas. Model Brain conserva el razonamiento de modelos compatibles entre llamadas dentro de una respuesta, y el indicador lo cuenta. Ollama confirma tokens del chat principal en one-shot y Multi-Turn por usuario; las estimaciones siguen identificadas.', type: 'Orquestación' },
+        { id: 'multi_turn', name: '118 Herramientas, una Mente Multi-Turn', desc: 'Coordina 118 herramientas con techo de 4,096 iteraciones y 256 llamadas. Model Brain conserva el razonamiento de modelos compatibles entre llamadas dentro de una respuesta, y el indicador lo cuenta. Ollama confirma tokens del chat principal en one-shot y Multi-Turn por usuario; las estimaciones siguen identificadas.', type: 'Orquestación' },
         { id: 'context_preview', name: 'Conoce el Punto de Partida de tu Próximo Prompt', desc: 'La base del chat principal se actualiza con historial, incluido Drop, contexto, modos, skills, reconexiones y trabajo terminado o cancelado. Aún excluye tu próxima pregunta, plan y contexto específico. Las consultas opcionales a Ollama consumen tokens reales; solicitudes iguales reutilizan conteos en caché. Desactívalas en config.json. Las llamadas de agentes secundarios e hijos ACPX quedan fuera del indicador.', type: 'Contexto Visible' },
-        { id: 'compact_mode', name: 'Modo Compact. Tus Herramientas, Tu Decisión.', desc: 'El interruptor desmarca realmente las filas de Configure, conservando System-Metrics, Files-Search y Current-Time. Reactiva sólo agentes, herramientas y skills necesarios; los MCPs externos siguen pausados. Aplica sin reiniciar. Un modelo pequeño bloquea Compact en ON. Uno mayor lo desbloquea y conserva tu selección hasta pasarlo a OFF: activa todas las filas y restaura los MCPs externos antes activos. Dos pestañas con modelos distintos ya no provocan mediciones interminables.', type: 'Ajuste al Modelo' },
+        { id: 'compact_mode', name: 'Modo Compact. Tus Herramientas, Tu Decisión.', desc: 'El interruptor desmarca realmente las filas de Configure, conservando System-Metrics, Files-Search y Current-Time. Con un modelo compatible con herramientas, Tlamatini-Controller puede seguir ajustando el chat. Reactiva sólo agentes, herramientas y skills necesarios; los MCPs externos siguen pausados. Aplica sin reiniciar. Un modelo pequeño bloquea Compact en ON. Uno mayor lo desbloquea y conserva tu selección hasta pasarlo a OFF: activa todas las filas y restaura los MCPs externos antes activos. Si pasa por alto un agente seleccionado, vuelve a intentarlo una vez. Dos pestañas con modelos distintos comprueban el contexto por separado.', type: 'Ajuste al Modelo' },
         { id: 'human_control', name: 'Tú Conservas la Última Palabra', desc: 'Pregúntale a Tlamatini qué acciones requieren permiso. Ask Execs pide autorización para las acciones protegidas. Step-by-Step espera tu READY y Hard Cancel evita que una ejecución detenida se reinicie. En la integración separada Remote-Controller, el consentimiento de la cuenta y los dispositivos aprobados controlan el acceso; las decisiones de ejecución se sincronizan con el chat de escritorio.', type: 'Control Humano' },
         { id: 'drop_message', name: 'Elimina un Mensaje, Conserva la Conversación', desc: 'Elimina un mensaje guardado, tuyo o suyo, del chat y del historial que ella leerá después. Sin reconectar; los mensajes alrededor permanecen. Cancel queda seleccionado y Drop se bloquea mientras responde. No se puede deshacer. Elimina ambas tarjetas para quitar un intercambio; el trabajo realizado y la memoria MCP externa permanecen. Los avisos sin guardar sólo se quitan de pantalla.', type: 'Control del Chat' },
-        { id: 'truthful_reports', name: 'Uso y Resultados que Puedes Verificar', desc: 'Acerca de -> Uso sigue disponible mientras ella responde. Cloud credits, Chat activity y Models separan saldos Ollama de actividad medida del chat. El uso de Prompt Flow se registra ahora para la cuenta que lo ejecuta. Explora gráficas de 7/30 días y totales por modelo desde el inicio del registro, no historial previo ni agentes secundarios. Checking usage espera datos reales; Connection details explica fallas y reintentos automáticos. Los saldos válidos siguen visibles si sólo falta el nombre de cuenta. Los datos faltantes no son cero; la cuenta usa caché de un minuto. Exec Report distingue éxito de fallo y ACPX conserva transcripciones.', type: 'Evidencia' },
-        { id: 'flowcreator', name: 'Descríbelo. Recibe un .flw Real.', desc: 'FlowCreator elige entre 93 agentes, comprueba ramas, campos y mapeos, y repara planes inválidos dentro de límites antes de entregarte un flujo para revisión.', type: 'Flujo' },
+        { id: 'truthful_reports', name: 'Uso y Resultados que Puedes Verificar', desc: 'Acerca de -> Uso sigue disponible mientras ella responde. Cloud credits, Chat activity y Models separan saldos Ollama de actividad medida del chat. El uso de Prompt Flow se registra ahora para la cuenta que lo ejecuta. Explora gráficas de 7/30 días y totales por modelo desde el inicio del registro, no historial previo ni agentes secundarios. Checking usage espera datos reales; Connection details explica fallas y reintentos automáticos. Los saldos válidos siguen visibles si sólo falta el nombre de cuenta. Los datos faltantes no son cero; la cuenta usa caché de un minuto. Exec Report separa el estado RUNNING o STOPPED del resultado. Tlamatini espera a los agentes activos dentro de sus límites de tiempo. ACPX conserva las transcripciones.', type: 'Evidencia' },
+        { id: 'flowcreator', name: 'Descríbelo. Recibe un .flw Real.', desc: 'FlowCreator elige entre 94 agentes, comprueba ramas, campos y mapeos, y repara planes inválidos dentro de límites antes de entregarte un flujo para revisión.', type: 'Flujo' },
         { id: 'acpx', name: 'Los Mejores Agentes Colaborando', desc: 'Coordina Claude Code, Codex, Cursor, Gemini, Qwen y otros agentes. Las pruebas opcionales con prompts reales comprueban preparación; permisos, autenticación, configuración o límites de uso se explican con transcripciones conservadas.', type: 'Delegación' },
         { id: 'external_mcps', name: 'Todo el Ecosistema MCP, Conectado', desc: 'Suelta un JSON MCP de Claude Desktop, VS Code, Zed u opencode en una página con sesión. Revisa servidores y el aviso de ejecución de programas antes de importar a External -> MCPs; importar no los activa. Conecta hasta cinco por stdio, streamable HTTP, SSE o WebSocket.', type: 'MCP' },
         { id: 'skills', name: '29 Skills que le Enseñan Cómo', desc: 'Paquetes SKILL.md reutilizables añaden creación guiada de flujos, revisiones, seguridad, incorporación de MCPs, integraciones y procedimientos especializados.', type: 'Skills' },
@@ -1173,10 +1176,10 @@ const es: Translations = {
         { id: 'messaging', name: 'Tu Mensaje. La Identidad que Eliges.', desc: 'Envía y recibe con Telegrammer, Whatsapper y agentes de email. Telegrammer reconoce "using the bot" en cualquier parte de la solicitud fuera de valores entre comillas; un provider explícito sigue teniendo prioridad. El envío como bot respeta los permisos de Telegram. Elige identidad empresarial o personal donde se admita. Notifier acerca las alertas e Instant Messaging Doctor comprueba la configuración.', type: 'Mensajería' },
         { id: 'database', name: 'Protección de Base de Datos WAL-Safe', desc: 'Respalda y prepara SQLite mediante la API de backup online, verifica integridad y trata sidecars WAL/SHM sin fingir que un archivo aislado está completo.', type: 'Datos' },
         { id: 'torrenter', name: "Descargas en Cola. Archivos que Conservas.", desc: "Encola magnets o archivos .torrent y elige tus archivos. Si las cuatro búsquedas de metadatos están ocupadas, las demás esperan en cola. Ordena, filtra y recorre Torrenter Workspace; tu cuenta recuerda la vista. Consulta progreso, semillas, pares, destinos y detalles claros de recuperación. Las descargas completadas conservan su estado. Con Tlachihuani Jobs instalado por separado y activo, las transferencias siguen al cerrar el chat. Los flujos pueden continuar al aceptar o esperar archivos verificados; pausar, detener o cancelar esa descarga termina la espera. Verified output muestra la ruta real y SHA-256. Descargas -> Torrenter es el destino habitual, con content_generated/Torrenter como alternativa. Borrar archivos exige tu aprobación en XT.", type: 'Descargas' },
-        {"id":"tlachihuani","name":"XT: Tú Decides Cuándo Trabajar en Segundo Plano","desc":"Instala Tlachihuani por separado para descargas persistentes. XT aparece gris con los servicios detenidos; Start Services activa la API y devuelve su color. Stop Services detiene servicios y procesos de trabajo, dejando XT disponible. Puedes elegir que XT aparezca al iniciar sesión en Windows; eso nunca inicia descargas. Los accesos de Inicio y Escritorio reabren la bandeja. Apps instaladas de Windows ofrece el desinstalador.","type":"Servicios Windows"},
+        {"id":"tlachihuani","name":"XT: Tú Decides Cuándo Trabajar en Segundo Plano","desc":"Instala Tlachihuani por separado. Gira la palma con HandGI para pasar de página o usa Torrenter para descargas persistentes. XT aparece gris con los servicios detenidos; Start Services activa la API y devuelve su color. Stop Services detiene servicios y procesos de trabajo, dejando XT disponible. Puedes elegir que XT aparezca al iniciar sesión en Windows; eso nunca inicia descargas. Los accesos de Inicio y Escritorio reabren la bandeja. Apps instaladas de Windows ofrece el desinstalador.","type":"Servicios Windows"},
         { id: 'windows_delivery', name: 'Tu espacio después de actualizar', desc: `Actualiza desde Acerca de para conservar tu distribución. Reinstalar restablece la interfaz de todas las cuentas. Instala ${editions.es.tag} con progreso, Retry, Change folder y un log local. Se instala justo en la carpeta que escribes. Durante la copia, Abortar instalación solicita revertir los cambios. Consulta el informe de recuperación si quedan pasos pendientes. Uninstaller mueve archivos a recuperación en la misma unidad y revierte pasos reversibles si fallan. Los restos bloqueados siguen visibles con Retry cleanup. Conserva agentes y carpetas con proyectos; otras apps quedan abiertas. El paquete comparte dependencias sin duplicar bibliotecas multimedia ni de navegador. Las actualizaciones verifican archivos requeridos y reemplazan Uninstaller.exe sin perder cuentas ni bóvedas de claves existentes. Los paquetes públicos excluyen catálogos MCP y claves privadas; los privados pueden llevar tu configuración. El log identifica Private o Public y la desinstalación maneja nombres literales de la caché de navegadores.`, type: 'Windows' },
         { id: 'self_knowledge', name: 'Su Autoconocimiento. Tu Decisión.', desc: 'Self-modify es visible al ejecutar desde código o en builds con su snapshot de automodificación, oculto en los demás. ON incluye su guía de agentes, menús, rutas y permisos. OFF elimina el costo de tokens del autoconocimiento por solicitud y le indica no leer, editar ni reconstruir su propio código. Un modelo sin capacidad lo bloquea en OFF sin borrar tu elección; uno mayor lo desbloquea. Los snapshots saneados opcionales siguen siendo reconstruibles.', type: 'Identidad' },
-        { id: 'prompt_catalog', name: '131 prompts para empezar', desc: 'Pregúntale cuál de los 93 agentes de flujo te conviene o abre Primeros pasos en el Catálogo de prompts. Elige una tarjeta, completa los campos marcados y revisa el borrador. Cada tarjeta activa su modo One-Shot o Multi-Turn. Puedes consultar los directorios disponibles mientras se carga el modelo. Dicta con el micrófono junto a Enviar. Elige envío automático o un borrador editable en Config -> Mic. La creación guiada de cuentas abre la consola propia de Tlamatini, conserva allí las contraseñas y verifica la cuenta administradora antes de informar éxito. Ask Execs sigue activo cuando lo habilitas. Un email no autoriza enviar mensajes.', type: 'Guía' },
+        { id: 'prompt_catalog', name: '133 prompts para empezar', desc: 'Pregúntale cuál de los 94 agentes de flujo te conviene o abre Primeros pasos en el Catálogo de prompts. Elige una tarjeta, completa los campos marcados y revisa el borrador. Cada tarjeta activa su modo One-Shot o Multi-Turn. Puedes consultar los directorios disponibles mientras se carga el modelo. Dicta con el micrófono junto a Enviar. Elige envío automático o un borrador editable en Config -> Mic. La creación guiada de cuentas abre la consola propia de Tlamatini, conserva allí las contraseñas y verifica la cuenta administradora antes de informar éxito. Ask Execs sigue activo cuando lo habilitas. Un email no autoriza enviar mensajes.', type: 'Guía' },
         { id: 'mcp_adder', name: 'Añade un MCP con una Guía Protegida', desc: 'La skill de incorporación clasifica transporte, separa secretos, diagnostica, activa sólo con intención y prueba la herramienta remota antes de usarla.', type: 'MCP' },
         { id: 'dependable_runtime', name: 'El Trabajo Avanza. El Contexto Sigue Siendo Tuyo.', desc: 'Executer devuelve la salida al terminar el script que inicia una app independiente, aunque la app siga abierta. Los comandos directos esperan su finalización. Si el modelo llama a un agente habilitado por su nombre corto, como terminater, Tlamatini lo resuelve a la herramienta vinculada sin perder el paso. Cada cadena de chat carga el historial de la cuenta solicitante; Prompt Flow conserva el de su ejecución. Model Brain conserva el razonamiento sin reiniciar por un reloj de espera. Files-Search y System-Metrics tienen sus propios plazos. Si falla el resumen del historial, envía el historial sin resumir. Respeta límites de secuencias de parada de Ollama en chat e imágenes. Cancel sigue bajo tu mando; una respuesta recortada lleva un aviso.', type: 'Confiabilidad' },
       ],
@@ -1185,7 +1188,7 @@ const es: Translations = {
 
   footer: {
     ctaTitle: 'Ejecuta Tlamatini en Tu Propia Máquina',
-    ctaDesc: `Tlamatini controla Unreal Engine y Blender, impulsa flujos críticos STM32er y ESP32er, habla con Talker y escucha con Whisperer. Conversa con ella como con una persona en el Modo de voz y reúne tus documentos en ${editions.es.tag}: elige el contexto del chat, aprende entre archivos con Interactor y conserva el mando de Terminater. Pon 93 agentes, 117 herramientas Multi-Turn integradas y 29 skills detrás de tu próxima idea.`,
+    ctaDesc: `Tlamatini controla Unreal Engine y Blender, impulsa flujos críticos STM32er y ESP32er, habla con Talker y escucha con Whisperer. Conversa con ella como con una persona en el Modo de voz y reúne tus documentos en ${editions.es.tag}: elige el contexto del chat, aprende entre archivos con Interactor y conserva el mando de Terminater. Pon 94 agentes, 118 herramientas Multi-Turn integradas y 29 skills detrás de tu próxima idea.`,
     viewSource: 'Descargar Código',
     documentation: 'Documentación',
     github: 'GitHub',
@@ -1266,7 +1269,7 @@ const es: Translations = {
     hero: {
       label: 'XAIHT / Proyectos',
       subtitle: `IA Autoalojada y Capaz de Usar la Nube | ${editions.es.tag}`,
-      desc: `Ella controla Unreal Engine y Blender, programa STM32 y ESP32, habla con Talker y escucha con Whisperer. En ${editions.es.tag}, al iniciar sesión recuperas tu distribución del chat, tu barra de herramientas, tu avatar y tus ajustes del Modo de voz. Aprende con Interactor en 32 documentos y guía Terminater a tu ritmo. Elige entre 93 agentes, 117 herramientas Multi-Turn integradas y 29 skills.`,
+      desc: `Ella controla Unreal Engine y Blender, programa STM32 y ESP32, habla con Talker y escucha con Whisperer. En ${editions.es.tag}, di «Abre Modelos en el menú Config» en el Modo de voz. Tlamatini-Controller comprueba que se abrió el menú. Tu cuenta recuerda la distribución del chat y los ajustes de voz. Aprende con Interactor en 32 documentos y guía Terminater a tu ritmo. Elige entre 94 agentes, 118 herramientas Multi-Turn integradas y 29 skills.`,
     },
     presence: {
       label: 'Señal Tlamatini',
@@ -1301,7 +1304,7 @@ const es: Translations = {
       title: 'La Que Sabe, La Que Puede Actuar',
       p1Strong: 'Tlamatini',
       p1Rest: ' significa «la que sabe». Se ejecuta en tu máquina y conecta control de Unreal Engine y Blender, firmware STM32 / ESP32 / ESPHome / Arduino, voz con Talker y comprensión de audio con Whisperer. Sus lienzos de agentes y prompts ofrecen formas complementarias de orquestarla. PDFer, PPTXer y LaTeXer crean entregables; medios, mensajería, seguridad y delegación opcional amplían tu alcance.',
-      p2: `En ${editions.es.tag}, elige uno de los 131 prompts editables. Reúne hasta 32 documentos en Canvas, elige capturas de contexto y aprende entre archivos con Interactor. Abrir una pestaña no la comparte; los asteriscos marcan cambios sin guardar. Guarda antes de salir. Paneles abre ambos editores de flujos. Config -> Live Editor & Terminater reúne Editor en vivo, Terminater y Voz. Elige Estándar o Aprendizaje guiado; Vista previa no edita archivos ni ejecuta comandos. Guardar aplica preferencias a la siguiente acción; Cancelar o Escape descarta el borrador de ajustes. Abrir ajustes detiene la tutoría. Tlamatini guarda en tu cuenta la velocidad de escritura y el tamaño de letra para el chat y ambos paneles de flujos. Abre Vistas en el chat o Ver en un panel. Restablecer distribución solo cambia esa página. Restablecer todos los ajustes de la interfaz… pide confirmación y recupera los valores iniciales de tu cuenta. Conservas chats, archivos, flujos y modelos.`,
+      p2: `En ${editions.es.tag}, elige uno de los 133 prompts editables. Reúne hasta 32 documentos en Canvas, elige capturas de contexto y aprende entre archivos con Interactor. Abrir una pestaña no la comparte; los asteriscos marcan cambios sin guardar. Guarda antes de salir. Paneles abre ambos editores de flujos. Config -> Live Editor & Terminater reúne Editor en vivo, Terminater y Voz. Elige Estándar o Aprendizaje guiado; Vista previa no edita archivos ni ejecuta comandos. Guardar aplica preferencias a la siguiente acción; Cancelar o Escape descarta el borrador de ajustes. Abrir ajustes detiene la tutoría. Tlamatini guarda en tu cuenta la velocidad de escritura y el tamaño de letra para el chat y ambos paneles de flujos. Abre Vistas en el chat o Ver en un panel. Restablecer distribución solo cambia esa página. Restablecer todos los ajustes de la interfaz… pide confirmación y recupera los valores iniciales de tu cuenta. Conservas chats, archivos, flujos y modelos.`,
       viewSource: 'Descargar Código',
     },
     features: {
@@ -1346,7 +1349,7 @@ const es: Translations = {
         {
           id: 'visual_workflows',
           title: 'Dos Lienzos. Decisiones Más Claras. Tu Control.',
-          description: 'Ambos paneles de flujos recuerdan el zoom y los tamaños de cada área. Tu cuenta también conserva la cuadrícula de puntos de Agentic Control Panel y el tamaño de Run output en Prompt Flow Panel. Conecta 93 agentes en .flw u ocho operaciones en .fpmt. Cada ejecución conserva su historial; las decisiones equals reconocen un veredicto YES/NO inicial aunque siga una explicación. El uso registrado pertenece a su cuenta. Terminater pasa la salida visible al siguiente paso; User Input pide una respuesta. User Commentary sigue como nota estática, nunca contexto del modelo. Ajusta Run output sin cambiar el zoom y los diálogos desde cada borde y esquina. Abre desde Windows, chat o arrastrando archivos. Confirma antes de reemplazar trabajo sin guardar; abrir nunca ejecuta.',
+          description: 'Ambos paneles de flujos recuerdan el zoom y los tamaños de cada área. Tu cuenta también conserva la cuadrícula de puntos de Agentic Control Panel y el tamaño de Run output en Prompt Flow Panel. Conecta 94 agentes en .flw u ocho operaciones en .fpmt. Cada ejecución conserva su historial; las decisiones equals reconocen un veredicto YES/NO inicial aunque siga una explicación. El uso registrado pertenece a su cuenta. Terminater pasa la salida visible al siguiente paso; User Input pide una respuesta. User Commentary sigue como nota estática, nunca contexto del modelo. Ajusta Run output sin cambiar el zoom y los diálogos desde cada borde y esquina. Abre desde Windows, chat o arrastrando archivos. Confirma antes de reemplazar trabajo sin guardar; abrir nunca ejecuta.',
         },
         {
           id: 'external_mcps',
@@ -1393,7 +1396,7 @@ const es: Translations = {
     },
     agents: {
       label: 'Ecosistema de Agentes',
-      title: '93 Tipos de Agentes de Flujo',
+      title: '94 Tipos de Agentes de Flujo',
       kyber: {
         short: '6 agentes poscuánticos',
         label: '6 agentes para Windows',
@@ -1411,7 +1414,7 @@ const es: Translations = {
         NIST: 'Dar prioridad a los sistemas de alto riesgo en los sectores público y privado.',
         legacy: 'Búferes de prueba antiguos',
       },
-      desc: 'Unrealer y Blenderer controlan Unreal Engine y Blender. STM32er y ESP32er preparan el firmware. Con Talker y Whisperer, Tlamatini habla, escucha y entiende el audio. Explora 93 agentes de nueve familias. Usa Terminater para supervisar comandos en pantalla y Torrenter para descargas que continúan al cerrar el chat. PPTXer, PDFer, LaTeXer y el análisis visual crean entregables. Configurar Agents recuerda tu selección y la aplica a las herramientas de chat correspondientes.',
+      desc: 'Unrealer y Blenderer controlan Unreal Engine y Blender. STM32er y ESP32er preparan el firmware. Con Talker y Whisperer, Tlamatini habla, escucha y entiende el audio. Explora 94 agentes de nueve familias. Con un modelo compatible con herramientas, Tlamatini-Controller ajusta la página del chat incluso en modo Compact. Tú decides cada solicitud de Ask Execs. Usa Terminater para supervisar comandos en pantalla y Torrenter para descargas que continúan al cerrar el chat. PPTXer, PDFer, LaTeXer y el análisis visual crean entregables. Configurar Agents recuerda tu selección y la aplica a las herramientas de chat correspondientes.',
       groups: [
         {
           category: 'Agentes de Control',
@@ -1500,6 +1503,7 @@ const es: Translations = {
             { name: 'VideoPlayer', desc: 'Reproduce video con sonido en una pantalla elegida' },
             { name: 'Talker', desc: 'Habla con voz femenina mexicana Piper y prepara nombres con su acento, sin cambiar cuentas ni textos guardados' },
             { name: 'Mouser', desc: 'Mueve, hace clic y arrastra en coordenadas explícitas de pantalla, ventana o captura' },
+            { name: 'Tlamatini-Controller', desc: 'Abre menús del chat, consulta Uso y cambia de modelo por voz o texto' },
             { name: 'Windower', desc: 'Encuentra, enfoca, mueve, redimensiona, acomoda o cierra ventanas' },
             { name: 'Keyboarder', desc: 'Envía Unicode y atajos a una ventana verificada y se detiene al perder foco' },
           ],
@@ -1522,7 +1526,7 @@ const es: Translations = {
           agents: [
             { name: 'Parametrizer', desc: 'Valida cada mapeo tipado antes de transferir resultados al siguiente agente' },
             { name: 'FlowBacker', desc: 'Respalda una sesión terminada antes de limpiarla' },
-            { name: 'FlowCreator', desc: 'Elige entre 93 agentes y valida conexiones antes de publicar un flujo' },
+            { name: 'FlowCreator', desc: 'Elige entre 94 agentes y valida conexiones antes de publicar un flujo' },
           ],
         },
         {
@@ -1567,7 +1571,7 @@ const es: Translations = {
         },
         {
           category: 'Plataforma de Agentes y Flujos',
-          items: ['93 tipos visuales de agentes de flujo', '74 lanzadores de agentes desde el chat', '117 herramientas Multi-Turn integradas', '29 paquetes SKILL.md reutilizables', 'Runtime ACPX para agentes externos', 'Flow Compiler + Agent Contracts + Parametrizer', 'Agentic Control Panel: flujos .flw', 'Prompt Flow Panel: ocho operaciones en .fpmt', 'Interactor + Terminater + preferencias de interacción por cuenta'],
+          items: ['94 tipos visuales de agentes de flujo', '75 lanzadores de agentes desde el chat', '118 herramientas Multi-Turn integradas', '29 paquetes SKILL.md reutilizables', 'Runtime ACPX para agentes externos', 'Flow Compiler + Agent Contracts + Parametrizer', 'Agentic Control Panel: flujos .flw', 'Prompt Flow Panel: ocho operaciones en .fpmt', 'Interactor + Terminater + preferencias de interacción por cuenta'],
         },
         {
           category: 'Protocolos e Integraciones',

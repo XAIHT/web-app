@@ -58,6 +58,8 @@ describe('Tlachihuani public companion', () => {
     const copy = tlachihuaniCopy[lang];
     const answers = copy.faq.items.map(item => item.answer).join(' ');
     for (const hand of ['Left', 'Right']) {
+      for (const direction of ['Up', 'Down']) expect(answers).toContain(`${hand}-Palm-${direction} Hand`);
+      expect(answers).toContain(`${hand}-side Hand`);
       expect(answers).toContain(`${hand} tilted palm`);
       expect(answers).toContain(`${hand} tilted back of hand`);
     }
@@ -66,7 +68,10 @@ describe('Tlachihuani public companion', () => {
       expect(answers).toContain(label);
     }
     expect(answers).toContain(lang === 'es' ? 'Relaja la izquierda' : 'Relax your left hand');
-    expect(answers).toContain(lang === 'es' ? '12 señas por mano' : '12 signs per hand');
+    expect(answers).toContain(lang === 'es' ? '15 señas por mano' : '15 signs per hand');
+    expect(answers).toContain(lang === 'es' ? '22 señas' : '22 built-in signs');
+    expect(answers).toContain(lang === 'es' ? 'vista previa' : 'preview');
+    expect(answers).toContain('Page Down');
     expect(copy.intro).toContain('HandGI');
     expect(copy.teaser).toContain('HandGI');
     expect(copy.intro).toContain('Alt+Tab');
@@ -91,8 +96,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.11.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.11.0');
+  it('names Tlachihuani 1.13.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.13.0');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

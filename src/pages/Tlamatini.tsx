@@ -522,7 +522,7 @@ function TlamatiniAgents() {
                 {group.agents.map((agent) => (
                   <div
                     key={agent.name}
-                    className="flex items-start gap-2"
+                    className="flex flex-wrap items-start gap-x-2 gap-y-0.5"
                   >
                     <code
                       className="text-[11px] shrink-0 mt-0.5"
@@ -533,7 +533,7 @@ function TlamatiniAgents() {
                     >
                       {agent.name}
                     </code>
-                    <span className="text-[11px] text-[#555]">{agent.desc}</span>
+                    <span className="min-w-0 grow basis-32 text-[11px] text-[#aaa] [overflow-wrap:anywhere]">{agent.desc}</span>
                   </div>
                 ))}
               </div>

@@ -152,12 +152,12 @@ def verify(page, origin, lang, width, route, rows, catalog):
     expect(page.locator('html')).to_have_attribute('lang', lang)
     if route == '/tlamatini':
         focus = page.locator('#kyber h3')
-        expect(page.locator('#agents code')).to_have_count(93)
+        expect(page.locator('#agents code')).to_have_count(94)
     elif route == '/launch':
         focus = page.locator('.launch-proof')
-        expect(focus.locator('strong')).to_have_text(['93', '117', '29', catalog['version']])
+        expect(focus.locator('strong')).to_have_text(['94', '118', '29', catalog['version']])
     else:
-        focus = page.locator('.xaiht-card .font-extrabold').filter(has_text='93').first
+        focus = page.locator('.xaiht-card .font-extrabold').filter(has_text='94').first
     expect(focus).to_be_attached()
     focus.evaluate("e => e.scrollIntoView({behavior:'instant', block:'center'})")
     page.evaluate('() => document.fonts.ready')
@@ -189,7 +189,7 @@ def verify(page, origin, lang, width, route, rows, catalog):
     expect(focus).to_be_in_viewport()
     if route == '/tlamatini':
         names = result['items']
-        assert len(set(names)) == 93
+        assert len(set(names)) == 94
         assert all(names.count(n) == 1 for n in NEW + OLD)
         assert 'Kyber-KeyGen' not in names
         assert names == catalog.setdefault('names', names)
@@ -268,7 +268,7 @@ def main():
                 assert not errors, errors
                 assert len(rows) == 12
                 report(rows, 'Passed')
-                print('PASS: 12 checks in real Chrome, 93 unique agents per catalog', flush=True)
+                print('PASS: 12 checks in real Chrome, 94 unique agents per catalog', flush=True)
                 if args.serve:
                     page.set_viewport_size({'width': 1400, 'height': 840})
                     for lang in ('es', 'en'):

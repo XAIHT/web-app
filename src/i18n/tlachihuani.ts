@@ -30,8 +30,8 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     label: 'HandGI · Windows companion for Tlamatini',
     title: 'Tlachihuani',
     headline: 'Control Windows with a gesture.',
-    intro: 'In HandGI, hold one hand steady and tilt the other to cycle through apps with Alt+Tab or tabs with Ctrl+Tab. Frame two corners to resize the active window.',
-    teaser: 'With HandGI, resize a window with both hands or tilt your palm to switch apps.',
+    intro: 'Turn your palm over to change pages with HandGI. Hold one sign and repeat another to switch apps with Alt+Tab or tabs with Ctrl+Tab. Resize a window with both hands.',
+    teaser: 'Use HandGI to turn a page with a twist of your wrist or resize a window with both hands.',
     explore: 'Explore Tlachihuani',
     download: 'View Windows releases',
     releases: 'Release notes',
@@ -43,10 +43,10 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'More ways to put your PC to work.',
     benefitsIntro: 'Tlachihuani also connects your phone to Tlamatini, keeps downloads running and launches saved workflows. Choose which tools to use from the XT tray.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: 'What can a tilt do?', desc: 'New profiles include seven gestures. Try Minimize Window with your right hand, Move Window with a claw or Resize Window with both hands. Check the four new tilted signs in Try it → Last signs before assigning Alt+Tab or Ctrl+Tab.' },
+      { id: 'gestures', name: 'HandGI', title: 'Turn your palm. Turn the page.', desc: 'Start with seven gestures, including Minimize Window with your right hand and Move Window with a claw. For a new shortcut, try the four palm signs in Try it → Last signs, then pair palm up with palm down for Page Down.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Your phone. Your Tlamatini.', desc: 'Send prompts and receive answers from Tlamatini running on your own PC. Connect with an approved Google account and choose exactly which local accounts may be accessed.' },
       { id: 'downloads', name: 'Torrenter', title: 'Close the chat. Keep downloading.', desc: 'Close the browser or Tlamatini while Jobs keeps transferring files. Follow progress in Torrenter. XT gives active downloads time to save their state when you stop services.' },
-      { id: 'flows', name: 'Flow Pills', title: 'Your workflows, ready to run.', desc: 'Launch saved agent and prompt flows from a dedicated desktop workspace. Follow live progress and respond when a workflow needs you.' },
+      { id: 'flows', name: 'Flow Pills', title: 'Your workflows, ready to run.', desc: 'Launch saved agent and prompt flows from a dedicated desktop workspace. Follow progress as it runs. Run flows that use Tlamatini-Controller inside Tlamatini with the chat open.' },
       { id: 'tray', name: 'XT tray', title: 'Your services. Your choice.', desc: 'Start, stop, and inspect the services from one XT icon. They install stopped and start when you choose; showing the tray at Windows sign-in does not start them.' },
     ],
     diagram: {
@@ -71,8 +71,11 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     faq: {
       title: 'Hand signs, shortcuts and setup.',
       items: [
+        { question: 'How can I turn a page with my left hand?', answer: 'Pause hand control and open Try it → Last signs. Hold your left hand flat, palm toward the ceiling, then turn it toward the floor. In Dynamics, choose Page Down. Start with Left-Palm-Up Hand and finish with Left-Palm-Down Hand. Set the right hand to Indifferent at both stages. Connect them, save and try the turn in Practice.' },
+        { question: 'Can I use my right hand instead?', answer: 'Yes. Choose Right-Palm-Up Hand and Right-Palm-Down Hand on the right and leave the left hand Indifferent. The names follow your hands even in a mirrored preview. Statics has 22 built-in signs. The four palm signs start off. Dynamics offers 15 signs per hand. Your saved gestures stay in place.' },
+        { question: 'What if HandGI misses a palm turn?', answer: 'Keep your thumb, wrist and fingertips in view. Hold each position for a second. If your fingers overlap, point them a little to the side. HandGI reduces specks and grain in the image it reads without changing the preview. Heavy noise or a cropped hand can still hide a sign.' },
         { question: 'How does HandGI tell an upright hand from a tilt?', answer: 'For Open hand, face your palm toward the camera with four straight fingers pointing up. HandGI accepts up to 12° from vertical. Spread your thumb and tilt the fingers 18° to 100° to either side. The gap helps prevent accidental switches. Tilting ends an Open hand hold.' },
-        { question: 'Which four signs can I add to a gesture?', answer: 'Show your palm for Left tilted palm or Right tilted palm. Turn the back of your hand toward the camera for Left tilted back of hand or Right tilted back of hand. Left and right follow your actual hand even if it crosses the picture. All four start off in Statics, which has 16 built-in signs. Dynamics offers 12 signs per hand.' },
+        { question: 'Which tilted signs can I use?', answer: 'Show your palm for Left tilted palm or Right tilted palm. Turn the back of your hand toward the camera for Left tilted back of hand or Right tilted back of hand. To show Left-side Hand or Right-side Hand, point your fingers straight up and turn the little-finger edge toward the camera.' },
         { question: 'How do I cycle through several apps with Alt+Tab?', answer: 'In Gestures → Dynamics, create an Alt+Tab gesture with one stage marked as both start and finish. Choose Open hand on the left and Right tilted palm on the right. Check only Alt under Left lock. Save, practice and enable the gesture and hand control. Keep your left palm upright. Tilt the right palm to advance, relax it for at least 250 ms, then tilt again. Relax your left hand to select the app.' },
         { question: 'Can I switch tabs or send a shortcut just once?', answer: 'For tabs, choose Ctrl+Tab and hold Ctrl instead of Alt. The active app decides the tab order. For a single Alt+Tab or Ctrl+Tab, assign the action in Gestures → Statics or leave both key locks clear in Dynamics. Practice sends no keystrokes to your desktop.' },
         { question: 'Which hand can hold Alt or Ctrl?', answer: 'Either hand can hold the key in the finish stage. Choose one hand and a named sign. Present also works if the path includes a named sign. Indifferent and Not present cannot hold a key. Keep window locks separate from key holds. Pausing hand control or losing track of the holding hand releases the key.' },
@@ -96,8 +99,8 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     label: 'HandGI · Complemento de Tlamatini para Windows',
     title: 'Tlachihuani',
     headline: 'Controla Windows con un gesto.',
-    intro: 'En HandGI, mantén una mano fija e inclina la otra para recorrer aplicaciones con Alt+Tab o pestañas con Ctrl+Tab. Enmarca dos esquinas para ajustar la ventana activa.',
-    teaser: 'Con HandGI, ajusta una ventana con ambas manos o inclina la palma para cambiar de aplicación.',
+    intro: 'Gira la palma para pasar de página con HandGI. Mantén una seña y repite otra para recorrer aplicaciones con Alt+Tab o pestañas con Ctrl+Tab. Ajusta una ventana con ambas manos.',
+    teaser: 'Gira la palma para pasar de página o ajusta una ventana con las dos manos. Prueba HandGI.',
     explore: 'Conocer Tlachihuani',
     download: 'Ver versiones para Windows',
     releases: 'Notas de la versión',
@@ -109,10 +112,10 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     benefitsTitle: 'Más formas de aprovechar tu computadora.',
     benefitsIntro: 'Tlachihuani también conecta tu celular con Tlamatini, mantiene las descargas activas y ejecuta flujos guardados. Elige qué herramientas usar desde el icono XT.',
     features: [
-      { id: 'gestures', name: 'HandGI', title: '¿Qué puedes hacer al inclinar la mano?', desc: 'Los perfiles nuevos incluyen siete gestos. Prueba Minimize Window con la mano derecha, Move Window al cerrar la mano en garra o Resize Window con ambas manos. Revisa las cuatro señas inclinadas en Try it → Last signs antes de asignar Alt+Tab o Ctrl+Tab.' },
+      { id: 'gestures', name: 'HandGI', title: 'Gira la palma y pasa de página.', desc: 'Empieza con siete gestos, como Minimize Window con la mano derecha y Move Window con la mano en garra. Prueba las cuatro señas de palma en Try it → Last signs y combina palma arriba y palma abajo para Page Down.' },
       { id: 'remote', name: 'Tlamatini-RC', title: 'Tu celular. Tu Tlamatini.', desc: 'Envía instrucciones y recibe respuestas de Tlamatini, ejecutándose en tu propia computadora. Conéctate con una cuenta de Google aprobada y elige exactamente qué cuentas locales tendrán acceso remoto.' },
       { id: 'downloads', name: 'Torrenter', title: 'Cierra el chat. Sigue descargando.', desc: 'Cierra el navegador o Tlamatini y Jobs seguirá descargando. Consulta el progreso en Torrenter. Al detener los servicios, XT da tiempo para guardar el estado de las descargas.' },
-      { id: 'flows', name: 'Flow Pills', title: 'Tus flujos, listos para ejecutarse.', desc: 'Ejecuta flujos guardados de agentes e instrucciones desde un espacio dedicado en el escritorio. Sigue su progreso en vivo y responde cuando un flujo necesite tu intervención.' },
+      { id: 'flows', name: 'Flow Pills', title: 'Tus flujos, listos para ejecutarse.', desc: 'Ejecuta flujos guardados de agentes e instrucciones desde un espacio dedicado en el escritorio. Sigue su progreso en vivo. Si un flujo usa Tlamatini-Controller, ejecútalo dentro de Tlamatini con el chat abierto.' },
       { id: 'tray', name: 'Bandeja XT', title: 'Tus servicios. Tú decides.', desc: 'Inicia, detén y consulta los servicios desde un solo icono XT. Se instalan detenidos y arrancan cuando tú lo decides; mostrar la bandeja al iniciar sesión en Windows no los inicia.' },
     ],
     diagram: {
@@ -137,8 +140,11 @@ export const tlachihuaniCopy: Record<Lang, TlachihuaniCopy> = {
     faq: {
       title: 'Señas, atajos e instalación.',
       items: [
+        { question: '¿Cómo paso de página con la mano izquierda?', answer: 'Pausa el control por gestos y abre Try it → Last signs. Extiende la mano izquierda con la palma hacia el techo y gírala hacia el suelo. En Dynamics, elige Page Down. Empieza con Left-Palm-Up Hand y termina con Left-Palm-Down Hand. Elige Indifferent para la derecha en ambas etapas. Conéctalas, guarda y prueba el giro en Practice.' },
+        { question: '¿Puedo hacerlo con la derecha?', answer: 'Sí. Elige Right-Palm-Up Hand y Right-Palm-Down Hand para la derecha y deja la izquierda en Indifferent. Los nombres corresponden a tus manos incluso en la vista en espejo. Statics incluye 22 señas y las cuatro de palma empiezan desactivadas. Dynamics ofrece 15 señas por mano. Tus gestos guardados se conservan.' },
+        { question: '¿Qué hago si HandGI no detecta el giro?', answer: 'Mantén a la vista el pulgar, la muñeca y las puntas de los dedos. Sostén cada postura un segundo. Si los dedos se tapan entre sí, oriéntalos un poco hacia un lado. HandGI reduce los puntos de ruido y el grano en la imagen que analiza sin alterar la vista previa. El ruido intenso o una mano fuera del encuadre pueden ocultar la seña.' },
         { question: '¿Cómo distingue HandGI una mano vertical de una inclinada?', answer: 'Para Open hand, muestra la palma a la cámara con los cuatro dedos rectos hacia arriba. HandGI admite hasta 12° respecto a la vertical. Separa el pulgar e inclina los dedos entre 18° y 100° hacia cualquier lado. El margen entre ambas posiciones evita cambios accidentales. Al inclinar la mano, sueltas el bloqueo de Open hand.' },
-        { question: '¿Cuáles son las cuatro señas nuevas?', answer: 'Muestra la palma inclinada para Left tilted palm o Right tilted palm. Muestra el dorso inclinado para Left tilted back of hand o Right tilted back of hand. Left y Right indican qué mano usas, aunque la cruces al otro lado de la imagen. Las cuatro empiezan desactivadas en Statics, que incluye 16 señas. Dynamics ofrece 12 señas por mano.' },
+        { question: '¿Qué señas inclinadas puedo usar?', answer: 'Muestra la palma inclinada para Left tilted palm o Right tilted palm. Muestra el dorso inclinado para Left tilted back of hand o Right tilted back of hand. Para Left-side Hand o Right-side Hand, apunta hacia arriba con los dedos juntos y muestra el canto de la mano del lado del meñique.' },
         { question: '¿Cómo recorro varias aplicaciones con Alt+Tab?', answer: 'En Gestures → Dynamics, crea un gesto Alt+Tab con una sola etapa de inicio y fin. Elige Open hand a la izquierda y Right tilted palm a la derecha. Marca solo Alt en Left lock. Guarda, practica y activa el gesto y el control por gestos. Mantén vertical la palma izquierda. Inclina la derecha para avanzar, relájala al menos 250 ms y vuelve a inclinarla. Relaja la izquierda para elegir la aplicación.' },
         { question: '¿Puedo cambiar de pestaña o enviar un atajo una sola vez?', answer: 'Para recorrer pestañas, elige Ctrl+Tab y mantén Ctrl en lugar de Alt. La aplicación activa determina el orden. Para enviar Alt+Tab o Ctrl+Tab una sola vez, asigna la acción en Gestures → Statics o deja ambos bloqueos de tecla desmarcados en Dynamics. Practice permite ensayar sin enviar pulsaciones al escritorio.' },
         { question: '¿Qué mano puede mantener pulsada la tecla Alt o Ctrl?', answer: 'En la etapa final, asigna la tecla a una sola mano, izquierda o derecha, con una seña concreta. Present también funciona si la secuencia incluye una seña con nombre. Indifferent y Not present no admiten teclas. Separa el bloqueo de tecla del bloqueo de ventana. Si pausas el control o HandGI pierde de vista la mano que sostiene la tecla, la suelta.' },
