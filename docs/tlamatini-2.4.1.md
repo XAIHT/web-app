@@ -2,9 +2,9 @@
 
 27 December 2026, updated 28 December 2026 · XAIHT · Angela López Mendoza
 
-**Latest releases** · Tlamatini 2.4.1 in English and Spanish · Tlachihuani 1.14.1
+Historical record: the latest released versions are now [Tlamatini 2.5.0 and Tlachihuani 1.15.0](tlamatini-2.5.0.md).
 
-**Últimas versiones publicadas** · Tlamatini 2.4.1 en inglés y español · Tlachihuani 1.14.1
+Registro histórico: las últimas versiones publicadas son [Tlamatini 2.5.0 y Tlachihuani 1.15.0](tlamatini-2.5.0.md).
 
 ## Ask Tlamatini to change her chat page
 

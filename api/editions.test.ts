@@ -7,8 +7,8 @@ import { tlachihuaniRelease } from '@/lib/tlachihuani-release';
 import { translations } from '@/i18n/translations';
 
 describe('language selects the application edition', () => {
-  it('advertises 2.4.1 as the one latest release for both editions', () => {
-    expect(LATEST_RELEASE).toBe('2.4.1');
+  it('advertises 2.5.0 as the one latest release for both editions', () => {
+    expect(LATEST_RELEASE).toBe('2.5.0');
     expect(editions.en.version).toBe(LATEST_RELEASE);
     expect(editions.es.version).toBe(LATEST_RELEASE);
     expect(readFileSync('index.html', 'utf8')).toContain(`Tlamatini ${LATEST_RELEASE}`);
@@ -18,7 +18,7 @@ describe('language selects the application edition', () => {
     const { voiceMode, home } = translations[lang];
     expect(voiceMode.intro).toContain('Mic');
     expect(voiceMode.intro).toMatch(lang === 'en' ? /Talk.*type.*aloud.*correct/ : /Hablar.*escribiste.*voz alta.*corregir/);
-    expect(home.tools.items.find(item => item.id === 'prompt_catalog')?.desc).toContain('94');
+    expect(home.tools.items.find(item => item.id === 'prompt_catalog')?.desc).toContain('95');
     expect(home.tools.items.find(item => item.id === 'human_control')?.desc).toMatch(/protected actions|acciones protegidas/);
     expect(installationSteps(lang).install_tlamatini).toContain('SHA-256');
   });

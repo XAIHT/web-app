@@ -101,6 +101,19 @@ describe('Tlachihuani public companion', () => {
     expect(answer).toContain(lang === 'es' ? 'clave nueva' : 'new key');
   });
 
+  it.each(['en', 'es'] as const)('says what Tlamatini can set up and what stays with the person in %s', lang => {
+    const answer = tlachihuaniCopy[lang].faq.items[0].answer;
+    for (const text of ['Tlamatini 2.5.0', 'Tlachihuani 1.15.0', 'Practice']) expect(answer).toContain(text);
+    expect(answer).toContain(lang === 'es' ? 'Tú pegas la clave' : 'You paste your computer key');
+    expect(answer).toContain(lang === 'es' ? 'siempre espera tu respuesta' : 'always waits for your answer');
+  });
+
+  it.each(['en', 'es'] as const)('explains a repeated palm gesture without promising it never happens in %s', lang => {
+    const answer = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('1.14.2'))?.answer ?? '';
+    expect(answer).toContain(lang === 'es' ? 'menos probable' : 'less likely');
+    expect(answer).toContain(lang === 'es' ? 'Todavía puede pasar' : 'It can still happen');
+  });
+
   it('keeps the companion download separate from either Tlamatini installer', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
@@ -111,8 +124,8 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.14.1 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.14.1');
+  it('names Tlachihuani 1.15.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.15.0');
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

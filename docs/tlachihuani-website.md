@@ -24,10 +24,39 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
+## 1.15.0 · Ask Tlamatini / Pídeselo a Tlamatini
+
+**Tlachihuani 1.15.0** is the latest release, dated 29 December 2026.
+**Tlachihuani 1.15.0** es la última versión publicada, del 29 de diciembre de 2026.
+
+**English.** With Tlamatini 2.5.0 on the same PC, people can ask in the chat how to connect a
+phone, make a hand gesture or write a flow. Her agent Tlachihuani-Controller answers with the
+real button names, one instruction at a time, and works HandGI, Flow Pills and XT. New gestures
+are saved switched off. Deleting a gesture or erasing old accounts asks in Tlachihuani's own
+window. People paste computer keys and allow accounts themselves.
+
+**Español.** Con Tlamatini 2.5.0 en la misma computadora, puedes preguntar en el chat cómo
+conectar el celular, crear un gesto o escribir un flujo. Su agente Tlachihuani-Controller
+responde con los nombres reales de los botones, una instrucción a la vez, y maneja HandGI,
+Flow Pills y XT. Los gestos nuevos se guardan apagados. Borrar un gesto o las cuentas viejas
+se confirma en la ventana de Tlachihuani. Cada persona pega su clave y autoriza sus cuentas.
+
+The answer is the first question on `/tlachihuani`, in both languages. [Release notes](https://github.com/XAIHT/Tlachihuani/blob/v1.15.0/docs/releases/v1.15.0.md)
+
+## 1.14.2 · Steadier palms / Palmas más estables
+
+**English.** A palm held down is less likely to run its shortcut twice, and HandGI tells a flat
+hand from an open claw more often. Repeats can still occur if the camera loses the hand.
+
+**Español.** Es menos probable que una palma hacia abajo ejecute dos veces su atajo, y HandGI
+distingue más veces una mano plana de una garra abierta. Todavía puede repetirse si la cámara
+pierde la mano.
+
+[Release notes](https://github.com/XAIHT/Tlachihuani/blob/v1.14.2/docs/releases/v1.14.2.md)
+
 ## 1.14.1 · Several accounts / Varias cuentas
 
-**Tlachihuani 1.14.1** is the latest release, dated 28 December 2026.
-**Tlachihuani 1.14.1** es la última versión publicada, del 28 de diciembre de 2026.
+Released 28 December 2026 · Publicada el 28 de diciembre de 2026.
 
 **English.** A computer and a phone can use different xaiht.org accounts at the same time.
 Before 1.14.1, connecting the second account disconnected the first. Each person creates a
@@ -225,7 +254,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.14.1** and Tlamatini **2.4.1** retain their separate version
+Tlachihuani **1.15.0** and Tlamatini **2.5.0** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
@@ -236,8 +265,8 @@ construct an unverified ZIP filename or point to a Tlamatini installer. The setu
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.14.1_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.14.1`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.15.0_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.15.0`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)

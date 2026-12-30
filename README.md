@@ -26,15 +26,20 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Tlamatini 2.4.1
+### Tlamatini 2.5.0
 
-The latest releases are **Tlamatini 2.4.1** in English and Spanish and **Tlachihuani 1.14.1**.
+The latest releases are **Tlamatini 2.5.0** in English and Spanish and **Tlachihuani 1.15.0**.
+
+Ask Tlamatini how to connect a phone, make a hand gesture or write a Flow Pills file.
+Tlachihuani-Controller answers from Tlachihuani's own guides, one instruction at a time, and
+works the companion on the same PC. New gestures are saved switched off. People paste their
+computer keys and allow accounts themselves. See [the bilingual guide](docs/tlamatini-2.5.0.md).
 
 Ask Tlamatini to open Models, hide Canvas or read Usage by voice or in writing.
 Tlamatini-Controller checks each step on the live chat page even with every box off.
 Chat needs a model that supports tools. Use Multi-Turn for files, commands and other
 agents. The controller also works in a flow inside Tlamatini. The standalone MCP server
-and Flow Pills have no live chat page. See [the bilingual guide](docs/tlamatini-2.4.1.md).
+and Flow Pills have no live chat page. See [the 2.4.1 guide](docs/tlamatini-2.4.1.md).
 
 Each account keeps its own chat, Canvas and terminal layout, toolbar, avatar, voice and microphone settings,
 Live Editor and Terminater preferences, workflow zoom and usage range. An in-app update keeps the layout.
@@ -46,10 +51,10 @@ Choose the board and framework before compiling. Both setup guides link to the e
 and its matching SHA-256 file.
 
 The English and Spanish editions distinguish spoken and typed messages, including corrections.
-Tlamatini can explain which of her 94 workflow agents to use and when Ask Execs requests approval.
+Tlamatini can explain which of her 95 workflow agents to use and when Ask Execs requests approval.
 The [14 December product notes](docs/tlamatini-2.2.0.md) cover firmware support in both editions.
 
-Both editions offer 133 editable prompts. The catalog selects the appropriate mode for each card.
+Both editions offer 136 editable prompts. The catalog selects the appropriate mode for each card.
 Canvas protects unsaved work if the file on disk changes. The six Kyber agents use separate
 encryption and signing keys. For the breaking change to direct tool calls, see
 [the migration notes](docs/tlamatini-2.0.0.md).
@@ -74,7 +79,7 @@ Launch pages open their showcases with the animated Voice Mode stage.
 
 [Catalog checks and reproduction steps](docs/verification/2026-12-12-pqc-catalog.md) · 12 December 2026
 
-Both languages list **94 workflow agents**, **75 chat-agent launchers**, **118 built-in Multi-Turn tools** and **29 skills**. The public catalog groups the same 94 names into nine categories. The desktop dossier groups them into thirteen.
+Both languages list **95 workflow agents**, **76 chat-agent launchers**, **119 built-in Multi-Turn tools** and **29 skills**. The public catalog groups the same 95 names into nine categories. The desktop dossier groups them into thirteen.
 
 Below the Home overview, **Explore agents** (Spanish **Ver agentes**) expands the three Kyber tasks to show all six agents and both migration guides. **View in catalog** and the Tlamatini shortcut lead to `/tlamatini?lang=en#kyber` or `/tlamatini?lang=es#kyber`, where the details are always visible. Both views use the [same catalog entries](src/lib/kyber.ts). The December 2026 NSA advisory concerns U.S. national security systems. NIST addresses public and private organizations.
 
@@ -82,9 +87,10 @@ KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryp
 
 LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
 
-The companion **Tlachihuani 1.14.1** keeps several xaiht.org accounts online at the same time, erases accounts that a newer one replaced and starts new users with hand control paused and seven HandGI gestures
+The companion **Tlachihuani 1.15.0** lets Tlamatini explain and work it, keeps several xaiht.org accounts online at the same time, erases accounts that a newer one replaced and starts new users with hand control paused and seven HandGI gestures
 (Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window). Saved libraries take precedence.
 The [HandGI guide](docs/tlachihuani-website.md) covers 22 signs, including four horizontal palms and two side hands. Use a left palm turn for Page Down. Dynamics offers 15 signs per hand.
+Since 1.14.2 a palm held down is less likely to run its shortcut twice.
 Assign Alt+Tab or Ctrl+Tab once or hold the modifier with one hand and advance with the other.
 Since 1.11.0 a Move Window or Resize Window hold stays locked while the picture of a hand is unclear for a moment,
 and a hand the camera loses briefly continues the same hold when it returns.
@@ -106,18 +112,18 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-2.4.1.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
+See [the website release notes](docs/tlamatini-2.5.0.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
 [1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
 and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish Tlamatini download controls use their respective **v2.4.1**
+The English and Spanish Tlamatini download controls use their respective **v2.5.0**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, SHA-256 file, tagged source ZIP and guide.
 Changing the website language changes these destinations together. Ángela manages
 the GitHub releases and their Windows packages. The site builds
 the `.zip.sha256` download from GitHub's SHA-256 digest for that exact ZIP.
 Before deploying a version change, compare both generated files with locally
-computed hashes of the [public ZIPs](docs/tlamatini-2.4.1.md#windows-11-x64).
+computed hashes of the [public ZIPs](docs/tlamatini-2.5.0.md#windows-11-x64).
 
 ### Approved Google users and remote access
 
@@ -136,7 +142,7 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.14.1**,
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.15.0**,
 repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
 than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
 for publication and validation details.
@@ -172,7 +178,7 @@ Tlachihuani and HandGI have a single English interface.
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **2.4.1**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **2.5.0**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.
@@ -216,7 +222,7 @@ header control, reload, Back/Forward, downloads, and scroll-driven sections.
 
 > Tlamatini's pitch is that **the toolbelt beats the parameter count.** The website has to make that pitch *felt*, not just read.
 >
-> So instead of a flat brochure, the front page is a scroll-driven walk through the architecture — five layers, 94 agents, 29 skills — rendered over living backgrounds. The medium is the message: a local-first tool deserves a site that does real work in your browser.
+> So instead of a flat brochure, the front page is a scroll-driven walk through the architecture — five layers, 95 agents, 29 skills — rendered over living backgrounds. The medium is the message: a local-first tool deserves a site that does real work in your browser.
 
 ### ⚡ Quickstart (local dev in 5 minutes)
 
@@ -479,7 +485,7 @@ Path aliases (see `vite.config.ts`): `@` → `src`, `@contracts` → `contracts`
 
 ### 4.1. Home (`/`)
 
-The landing page (`src/pages/Home.tsx`). A GSAP `ScrollTrigger` storyboard: an ASCII intro, an overview band with headline stats (94 agents, 29 skills, the current version, 4096 max iterations), a vision/mission/concept card grid, a scroll-stacked walk through the five-layer architecture, the agent-family workflow, a tools grid, and the footer — all over a live procedural background.
+The landing page (`src/pages/Home.tsx`). A GSAP `ScrollTrigger` storyboard: an ASCII intro, an overview band with headline stats (95 agents, 29 skills, the current version, 4096 max iterations), a vision/mission/concept card grid, a scroll-stacked walk through the five-layer architecture, the agent-family workflow, a tools grid, and the footer — all over a live procedural background.
 
 ### 4.2. Tlamatini (`/tlamatini`)
 

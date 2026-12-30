@@ -17,8 +17,8 @@ describe('Kyber file protection', () => {
     ]);
     const ordinary = groups.flatMap(group => group.agents);
     const displayed = [...featured.flatMap(pair => pair.agents), ...ordinary];
-    expect(ordinary).toHaveLength(88);
-    expect(new Set(displayed.map(agent => agent.name)).size).toBe(94);
+    expect(ordinary).toHaveLength(89);
+    expect(new Set(displayed.map(agent => agent.name)).size).toBe(95);
     expect(displayed).toEqual(expect.arrayContaining(catalog.groups.flatMap(group => group.agents)));
     const legacy = groups.find(group => group.category === catalog.kyber.legacy);
     expect(legacy?.agents.map(a => a.name).sort()).toEqual(['Kyber-Cipher', 'Kyber-DeCipher', 'LegacyBufferKeys']);

@@ -316,12 +316,12 @@ def check(page, origin, out, lang):
     expect(page.locator('#features')).to_be_focused()
     page.wait_for_function("() => Math.abs(document.getElementById('features').getBoundingClientRect().top - 88) < 5")
     page.goto(origin + '/tlamatini?lang=' + lang, wait_until='domcontentloaded')
-    expect(page.locator('#agents code')).to_have_count(94)
+    expect(page.locator('#agents code')).to_have_count(95)
     agents = page.locator('#agents code').all_text_contents()
     assert {'Unrealer', 'Blenderer', 'STM32er', 'ESP32er', 'Talker', 'Whisperer'} <= set(agents)
     assert page.locator('#agents code').evaluate_all(
         "list => list.every(el => el.nextElementSibling?.textContent.trim().length > 0)")
-    assert len(set(agents)) == 94 and 'Tlamatini-Controller' in agents
+    assert len(set(agents)) == 95 and {'Tlamatini-Controller', 'Tlachihuani-Controller'} <= set(agents)
     for width in (320, 390, 1440):
         front(page)
         page.set_viewport_size({'width': width, 'height': 930})

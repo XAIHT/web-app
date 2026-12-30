@@ -14,7 +14,7 @@ describe('current release copy and retained Prompt Flow contracts', () => {
     expect(new Set(content.match(/v\d+\.\d+\.\d+/g))).toEqual(new Set([editions[lang].tag]));
     expect(content).not.toMatch(/source[- ]only|source version|versión fuente/i);
     expect(copy.liveEditor.intro).not.toMatch(/New in|Nuevo en/);
-    expect(copy.tlamatini.agents.groups.flatMap(group => group.agents)).toHaveLength(94);
+    expect(copy.tlamatini.agents.groups.flatMap(group => group.agents)).toHaveLength(95);
   });
 
   it.each(['en', 'es'] as const)('explains the Prompt Flow patch without inventing new operations in %s', lang => {
