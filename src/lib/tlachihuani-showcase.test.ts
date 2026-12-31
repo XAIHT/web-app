@@ -108,6 +108,12 @@ describe('Tlachihuani public companion', () => {
     expect(answer).toContain(lang === 'es' ? 'siempre espera tu respuesta' : 'always waits for your answer');
   });
 
+  it.each(['en', 'es'] as const)('says which palm signs a new installation switches on in %s', lang => {
+    const answers = tlachihuaniCopy[lang].faq.items.map(item => item.answer).join(' ');
+    expect(answers).toContain(lang === 'es' ? 'la palma derecha sube el volumen' : 'your right palm turns the volume up');
+    expect(answers).not.toMatch(/four palm signs start off|cuatro de palma empiezan desactivadas/);
+  });
+
   it.each(['en', 'es'] as const)('explains a repeated palm gesture without promising it never happens in %s', lang => {
     const answer = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('1.14.2'))?.answer ?? '';
     expect(answer).toContain(lang === 'es' ? 'menos probable' : 'less likely');

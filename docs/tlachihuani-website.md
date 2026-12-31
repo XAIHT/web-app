@@ -33,13 +33,18 @@ existing sign-in and access controls.
 phone, make a hand gesture or write a flow. Her agent Tlachihuani-Controller answers with the
 real button names, one instruction at a time, and works HandGI, Flow Pills and XT. New gestures
 are saved switched off. Deleting a gesture or erasing old accounts asks in Tlachihuani's own
-window. People paste computer keys and allow accounts themselves.
+window. People paste computer keys and allow accounts themselves. In a new installation,
+**Right-Palm-Up Hand** and **Right-Palm-Down Hand** change the volume and **Peace and love**
+mutes it. The thumbs and the left palm signs start off. Hand control starts paused.
 
 **Español.** Con Tlamatini 2.5.0 en la misma computadora, puedes preguntar en el chat cómo
 conectar el celular, crear un gesto o escribir un flujo. Su agente Tlachihuani-Controller
 responde con los nombres reales de los botones, una instrucción a la vez, y maneja HandGI,
 Flow Pills y XT. Los gestos nuevos se guardan apagados. Borrar un gesto o las cuentas viejas
 se confirma en la ventana de Tlachihuani. Cada persona pega su clave y autoriza sus cuentas.
+En una instalación nueva, **Right-Palm-Up Hand** y **Right-Palm-Down Hand** cambian el volumen
+y **Peace and love** lo silencia. Los pulgares y las señas de la palma izquierda empiezan
+desactivados. El control por gestos empieza en pausa.
 
 The answer is the first question on `/tlachihuani`, in both languages. [Release notes](https://github.com/XAIHT/Tlachihuani/blob/v1.15.0/docs/releases/v1.15.0.md)
 
