@@ -37,9 +37,9 @@ This is the authoritative onboarding document for any AI assistant (Claude Code,
 
 This checkout is the **XAIHT website**, built with React 19, Hono, tRPC and MySQL. Use [README.md](README.md) for its file layout and commands, and [the remote-prompt guide](docs/remote-prompts.md) for its integration contract. The desktop Django architecture, file paths, commands and inventories retained below are inherited **Tlamatini product reference**, not the website repository layout. Dated desktop descriptions are historical; the current English product inventory is recorded in [the campaign ledger](campaign/research/product_claims_ledger.md). Private-data, author-attribution and development-execution rules still apply.
 
-## Website agent catalog · 30 December 2026
+## Website agent catalog · 31 December 2026
 
-The latest releases are **Tlamatini 2.5.0** in English and Spanish and **Tlachihuani 1.15.0**. The [site notes](docs/tlamatini-2.5.0.md) cover Tlachihuani-Controller, the 136 editable prompts and edition downloads. The [HandGI guide](docs/tlachihuani-website.md) covers all four palm directions, side hands, adaptive noise filtering, the 1.14.0 cleanup of old accounts, the 1.14.1 connections for several people on one PC, the steadier palms of 1.14.2 and what Tlamatini can do in 1.15.0.
+The latest releases are **Tlamatini 2.5.1** in English and Spanish and **Tlachihuani 1.15.0**. The [site notes](docs/tlamatini-2.5.1.md) cover the time limits for the programs that agents run and the edition downloads. The [2.5.0 notes](docs/tlamatini-2.5.0.md) cover Tlachihuani-Controller and the 136 editable prompts. The [HandGI guide](docs/tlachihuani-website.md) covers all four palm directions, side hands, adaptive noise filtering, the 1.14.0 cleanup of old accounts, the 1.14.1 connections for several people on one PC, the steadier palms of 1.14.2 and what Tlamatini can do in 1.15.0.
 
 The [current inventory](README.md#local-file-protection) has 95 workflow agents, 76 chat launchers, 119 built-in tools and 29 skills. Keep the six file agents separate from LegacyBufferKeys and the two older buffer tools. Update both languages in `src/i18n/translations.ts`, the Home and Launch counts and `api/tlamatini-content.test.ts` together. The desktop notes below are historical.
 

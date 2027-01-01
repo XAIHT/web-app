@@ -1,6 +1,6 @@
 # Website refresh — Tlamatini 1.105.1 and Tlachihuani 1.4.0
 
-Historical record of the December 2026 update. The current versions are [Tlamatini 2.5.0 and Tlachihuani 1.15.0](tlamatini-2.5.0.md).
+Historical record of the December 2026 update. The current versions are [Tlamatini 2.5.1 and Tlachihuani 1.15.0](tlamatini-2.5.1.md).
 
 ## Tlamatini 1.105.1
 
