@@ -23,7 +23,7 @@ function edition(repository: string, version: string, label: string, language: s
 }
 
 // The source tag, Windows ZIP and checksum always move together in both editions.
-export const LATEST_RELEASE = '2.5.2';
+export const LATEST_RELEASE = '2.5.3';
 export const editions = {
   en: edition('Tlamatini', LATEST_RELEASE, 'English edition', 'English'),
   es: edition('Tlamatini-Spanish', LATEST_RELEASE, 'Edición en español', 'Español'),

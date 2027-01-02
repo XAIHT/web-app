@@ -133,7 +133,7 @@ async function cover(pres, deckName, titleValue, subtitle, heroFile) {
   await image(slide, LOGO, 58, 54, 430, 76, 'XAIHT Tlamatini logo', 'contain');
   text(slide, titleValue, 58, 226, 610, 190, { size: 46, bold: true });
   text(slide, subtitle, 58, 438, 540, 84, { size: 18, color: '#D5D9D5' });
-  text(slide, 'DECEMBER 2026', 58, 633, 180, 22, { size: 10, bold: true, color: C.maize });
+  text(slide, 'JANUARY 2027', 58, 633, 180, 22, { size: 10, bold: true, color: C.maize });
   text(slide, deckName, 280, 633, 300, 22, { size: 10, color: C.muted });
   return slide;
 }
@@ -164,7 +164,7 @@ function addProductReview(p, deck) {
     cards.forEach(([label, body], i) =>
       card(slide, 56 + (i % 2) * 586, 216 + Math.floor(i / 2) * 194, 562, 164,
         label, body, [C.maize, C.cyan, C.jade, C.iris][i]));
-    source(slide, 'XAIHT / TLAMATINI  ·  2.2.0  ·  DOCUMENTATION REVIEW 14 DECEMBER 2026');
+    source(slide, 'XAIHT / TLAMATINI  ·  2.5.3  ·  DOCUMENTATION REVIEW 2 JANUARY 2027');
   }
 }
 
@@ -217,15 +217,15 @@ async function createInvestorDeck() {
   });
 
   s = p.slides.add();
-  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Tlamatini 2.2.0 product review, 14 December 2026.');
-  metric(s, 56, 230, 260, '93', 'workflow agents', C.maize);
-  metric(s, 342, 230, 260, '117', 'Multi-Turn tools', C.cyan);
+  header(s, deck, 6, 'Current product', 'The breadth is already real; the commercial wedge is the next proof.', 'Tlamatini 2.5.3 product review, 2 January 2027.');
+  metric(s, 56, 230, 260, '95', 'workflow agents', C.maize);
+  metric(s, 342, 230, 260, '119', 'Multi-Turn tools', C.cyan);
   metric(s, 628, 230, 260, '29', 'inspectable skills', C.jade);
-  metric(s, 914, 230, 310, '430,123', 'effective authored lines', C.iris);
+  metric(s, 914, 230, 310, '465,213', 'effective authored lines', C.iris);
   card(s, 56, 390, 360, 170, 'Local-first core', 'Django/Channels, SQLite, FAISS/BM25 retrieval, native project context, and MIT-licensed source.', C.jade);
   card(s, 444, 390, 360, 170, 'Cross-surface execution', 'Files, desktop, browser, engines, embedded toolchains, voice, media, messaging, and MCP.', C.cyan);
   card(s, 832, 390, 392, 170, 'Bounded operation', 'Ask Execs, Step-by-Step, execution reports, cancellation, and explicit user jurisdiction.', C.coral);
-  source(s, 'Source — collect_facts(), 14 December 2026. These figures measure the software inventory.');
+  source(s, 'Source — collect_facts(), 2 January 2027. These figures measure the software inventory.');
 
   s = p.slides.add();
   header(s, deck, 7, 'Crown jewels', 'Tlamatini reaches where software touches the real world.', 'Four high-value surfaces make the category concrete.');
@@ -438,7 +438,7 @@ async function createCompetitionDeck() {
 
   s = p.slides.add();
   header(s, deck, 8, 'Strengths', 'The current product already demonstrates unusual integration breadth.', 'These strengths become commercial only when packaged into reliable, repeatable outcomes.');
-  card(s,56,220,360,145,'BREADTH','93 agents and 117 built-in Multi-Turn tools across software, media, engines, devices, messaging, desktop, browser, and MCP.',C.cyan);
+  card(s,56,220,360,145,'BREADTH','95 agents and 119 built-in Multi-Turn tools across software, media, engines, devices, messaging, desktop, browser, and MCP.',C.cyan);
   card(s,444,220,360,145,'INSPECTABILITY','MIT core, readable Python agents, visible workflows, and source-grounded claims.',C.jade);
   card(s,832,220,392,145,'HUMAN COMMAND','Approval gates, Step-by-Step pacing, reports, cancellation, and explicit responsibility.',C.maize);
   card(s,56,395,360,145,'LOCAL-FIRST CONTEXT','Project retrieval and local application state reduce dependence on a single cloud surface.',C.iris);
@@ -554,7 +554,7 @@ async function main() {
     generated: new Date().toISOString(),
     investorSlides: investor.slides.items.length,
     competitionSlides: competition.slides.items.length,
-    claimsSnapshot: '2026-12-14 / Tlamatini v2.2.0 / 93 agents / 117 Multi-Turn tools / 29 skills',
+    claimsSnapshot: '2027-01-02 / Tlamatini v2.5.3 / 95 agents / 119 Multi-Turn tools / 29 skills',
   }, null, 2));
 }
 

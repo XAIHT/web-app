@@ -2,9 +2,9 @@
 
 1 January 2027 · XAIHT · Angela López Mendoza
 
-**Latest releases** · Tlamatini 2.5.2 in English and Spanish · Tlachihuani 1.15.1
+Historical record: the latest released versions are now [Tlamatini 2.5.3 and Tlachihuani 1.15.1](tlamatini-2.5.3.md).
 
-**Últimas versiones publicadas** · Tlamatini 2.5.2 en inglés y español · Tlachihuani 1.15.1
+Registro histórico: las últimas versiones publicadas son [Tlamatini 2.5.3 y Tlachihuani 1.15.1](tlamatini-2.5.3.md).
 
 ## Work that is still going on is never cut
 

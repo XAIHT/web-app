@@ -23,7 +23,7 @@ This position creates a credible wedge between coding agents, automation platfor
 - **Category:** Human-commanded AI operations.
 - **Company promise:** Intelligence under human command.
 - **Product promise:** Your machine. Your agents. Your command.
-- **Proof line:** 93 agents, 117 built-in Multi-Turn tools, 29 skills, visual workflows, local-first context, and direct engine/hardware bridges.
+- **Proof line:** 95 agents, 119 built-in Multi-Turn tools, 29 skills, visual workflows, local-first context, and direct engine/hardware bridges.
 
 ## Priority audiences
 
@@ -80,9 +80,9 @@ Local-first AI operations for software, creative engines, embedded hardware, and
 - Do not say Tlamatini is autonomous without stating operator controls and authorization.
 - Do not claim enterprise certifications, revenue, customers, market share, or benchmark leadership.
 - Do not claim all processing is local. The application and retrieval stack are local-first, while configured LLMs or connectors may be cloud services.
-- Do not claim the newest release is `v1.40.1`; the latest released version is `2.5.2`.
-- Do not repeat the stale `75 tools` total; the current inventory is 117 built-in Multi-Turn tools.
-- Use the verified inventory of 93 workflow agents.
+- Do not claim the newest release is `v1.40.1`; the latest released version is `2.5.3`.
+- Do not repeat the stale `75 tools` total; the current inventory is 119 built-in Multi-Turn tools.
+- Use the verified inventory of 95 workflow agents.
 - Do not use changing third-party subscription prices as the core value proposition.
 
 ## Offer design
@@ -125,7 +125,7 @@ The minimum 20-image gallery will use four images per chapter. Each image must b
 
 ### Phase 0 - Proof before promotion, days 0-14
 
-- Align website and campaign on `2.2.0`, 93 agents, 117 built-in Multi-Turn tools, and 29 skills.
+- Align website and campaign on `2.5.3`, 95 agents, 119 built-in Multi-Turn tools, and 29 skills.
 - Publish the claims ledger and security/responsibility boundary.
 - Package three reproducible hero demos: Unreal/Blender, embedded robotic loop, and project-to-workflow automation.
 - Capture proof artifacts: screen recordings, workflow files, build logs, and final outputs.
@@ -210,9 +210,9 @@ The investable thesis is not that XAIHT has already won a horizontal market. It 
 - A disciplined plan to discover the highest-value vertical rather than fabricated traction.
 - A scenario-based capital plan clearly labeled as an assumption.
 
-## Current product alignment · 23 November 2026
+## Current product alignment · 2 January 2027
 
-**Tlamatini 2.2.0** shipped on 14 December 2026 in English and Spanish. STM32er, ESP32er, Arduiner and ESPHomer report compilation, upload and device verification separately. **Tlachihuani 1.8.0** is the latest companion release (16 Dec 2026). Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the seven first-use gestures. File and line totals use the English 2.2.0 source inventory. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.5.3** is the latest release in English and Spanish (2 January 2027). It has 95 workflow agents, 119 built-in Multi-Turn tools, 29 skills and 136 editable prompts. Work that is still going on is never cut by a general time limit. Tlamatini-Controller works the chat page, and Tlachihuani-Controller explains and works the Windows companion on the same PC. **Tlachihuani 1.15.1** is the latest companion release. HandGI has 22 built-in signs in Statics and 15 choices per hand in Dynamics. File and line totals use the English 2.5.3 source inventory. The remote prompt evidence dates from 23 November 2026.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).
 

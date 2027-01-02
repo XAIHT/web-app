@@ -177,9 +177,9 @@ Investor proof:
 
 > XAIHT is building the human-commanded operations layer between frontier models and the tools, engines, and machines where work actually happens.
 
-## Current product alignment · 23 November 2026
+## Current product alignment · 2 January 2027
 
-**Tlamatini 2.2.0** shipped on 14 December 2026 in English and Spanish. STM32er, ESP32er, Arduiner and ESPHomer report compilation, upload and device verification separately. **Tlachihuani 1.8.0** is the latest companion release (16 Dec 2026). Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the seven first-use gestures. File and line totals use the English 2.2.0 source inventory. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.5.3** is the latest release in English and Spanish (2 January 2027). It has 95 workflow agents, 119 built-in Multi-Turn tools, 29 skills and 136 editable prompts. Work that is still going on is never cut by a general time limit. Tlamatini-Controller works the chat page, and Tlachihuani-Controller explains and works the Windows companion on the same PC. **Tlachihuani 1.15.1** is the latest companion release. HandGI has 22 built-in signs in Statics and 15 choices per hand in Dynamics. File and line totals use the English 2.5.3 source inventory. The remote prompt evidence dates from 23 November 2026.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).
 

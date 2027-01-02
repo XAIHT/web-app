@@ -1,31 +1,31 @@
 # XAIHT / Tlamatini Source and Documentation Audit
 
-Current reconciliation: 2026-12-14
+Current reconciliation: 2027-01-02
 
 ## Current reconciliation
 
-**Tlamatini 2.2.0** shipped on 14 December 2026 in English and Spanish. STM32er, ESP32er, Arduiner and ESPHomer report compilation, upload and device verification separately. **Tlachihuani 1.8.0** is the latest companion release (16 Dec 2026). Both editions distinguish voice and text for each request and correction. The updated guide covers 93 workflow agents and 131 editable prompts. Saved HandGI libraries take priority over the seven first-use gestures. File and line totals use the English 2.2.0 source inventory. The remote prompt evidence dates from 23 November.
+**Tlamatini 2.5.3** is the latest release in English and Spanish (2 January 2027). It has 95 workflow agents, 119 built-in Multi-Turn tools, 29 skills and 136 editable prompts. Work that is still going on is never cut by a general time limit. Tlamatini-Controller works the chat page, and Tlachihuani-Controller explains and works the Windows companion on the same PC. **Tlachihuani 1.15.1** is the latest companion release. HandGI has 22 built-in signs in Statics and 15 choices per hand in Dynamics. File and line totals use the English 2.5.3 source inventory. The remote prompt evidence dates from 23 November 2026.
 
 Multi-document Canvas supports explicit per-document context; merely opening a tab does not include it in a prompt. The signed-in website can send real prompts to a ready, locally approved account through XT and Remote-Controller. Phone prompt/answer, reload and approval display were confirmed for English. Denial/no-execution, cancellation, reconnect and other-edition phone acceptance remain unfinished. Ask Execs is selective; Netstat is exempt. The HTTPS website relay is not end-to-end or post-quantum encrypted and does not capture phone audio. See [remote behavior and evidence](../../docs/remote-prompts.md).
 
 | Metric | Current value |
 | --- | ---: |
-| Release | 2.2.0 |
-| Tracked files | 2,065 |
-| Effective authored lines | 430,123 |
-| Physical text lines | 688,768 |
-| Workflow agents | 93 |
-| Wrapped chat-agent tools | 74 |
+| Release | 2.5.3 |
+| Tracked files | 2,143 |
+| Effective authored lines | 465,213 |
+| Physical text lines | 732,427 |
+| Workflow agents | 95 |
+| Wrapped chat-agent tools | 76 |
 | Core Python tools | 21 |
 | ACPX/Skill tools | 12 |
 | MCP supervisor tools | 10 |
-| Total built-in Multi-Turn tools | 117 |
+| Total built-in Multi-Turn tools | 119 |
 | Skills | 29 |
 | Requirements | 264 |
-| Frontend JavaScript modules | 69 |
+| Frontend JavaScript modules | 71 |
 | Frontend CSS files | 33 |
 | Frontend HTML templates | 10 |
-| Django migrations | 230 |
+| Django migrations | 233 |
 
 ## Historical campaign audit — 15 July 2026
 

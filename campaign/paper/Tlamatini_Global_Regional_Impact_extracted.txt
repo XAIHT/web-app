@@ -8,7 +8,7 @@ of Applied AI
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 External research: 15 July 2026
-Product review: Tlamatini 2.2.0, 14 December 2026
+Product review: Tlamatini 2.5.3, 2 January 2027
 Status: scenarios and research hypotheses, not measured
 population-level outcomes
 
@@ -20,9 +20,9 @@ External research: 15 July 2026
 A prospective global and regional impact
 assessment of XAIHT Tlamatini
 Research paper and policy brief
-External research snapshot: 15 July 2026; product documentation refreshed 14 December 2026 Product
-snapshot — Tlamatini 2.2.0 with 93 workflow agents, 117 built-in Multi-Turn tools and 29 skills Status: Prospective
-analysis. Tlamatini has not yet produced measured population-level economic or social outcomes.
+External research snapshot: 15 July 2026; product documentation refreshed 2 January 2027 Product snapshot —
+Tlamatini 2.5.3 with 95 workflow agents, 119 built-in Multi-Turn tools and 29 skills Status: Prospective analysis.
+Tlamatini has not yet produced measured population-level economic or social outcomes.
 Abstract
 Agentic artificial intelligence is shifting the unit of value from generated content to bounded action
 across software, tools, and physical systems. This paper examines the possible global and regional
@@ -68,8 +68,8 @@ External research: 15 July 2026
 3
 action is unsafe, or the operator cannot inspect and stop the process. Conversely, a modest model can create value
 when paired with reliable tools, constrained workflows, domain knowledge, and clear responsibility.
-Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.2.0 offers 131 editable prompts,
-93 workflow agents including six for post-quantum files, 117 built-in Multi-Turn tools, and 29 skills. It combines hybrid
+Tlamatini represents a broad implementation of this operating-layer thesis. Version 2.5.3 offers 136 editable prompts,
+95 workflow agents including six for post-quantum files, 119 built-in Multi-Turn tools, and 29 skills. It combines hybrid
 project retrieval, file and development tools, visual workflows, explicit approval modes, hard cancellation, external
 Model Context Protocol (MCP) connectivity, delegation to external coding-agent command-line interfaces, direct
 Unreal Engine and Blender paths, STM32 and ESP32 toolchains, ESPHome and Arduino support, voice and audio,
@@ -100,32 +100,33 @@ Verified product snapshot
 Value
 Meaning
 Release
-2.2.0
+2.5.3
 Latest released version
 Workflow agents
-93
+95
 Plain-Python agent programs
 Multi-Turn tools
-117
-74 wrapped + 21 core + 12 ACPX + 10 MCP
+119
+76 wrapped + 21 core + 12 ACPX + 10 MCP
 Skills
 29
 Inspectable SKILL.md playbooks
 Effective authored lines
-430,123
+465,213
 Generator-derived source inventory
 Table 1. Product counts describe the current technical surface, not adoption or impact.
 Product claims are taken from the live Tlamatini repository and its documentation generator, with source code and
-executable inventories ranked above carried website copy. At the 14 December product review, the source inventory
-reports 2,065 tracked files, 430,123 effective authored lines, 93 workflow agents, 74 wrapped chat-agent tools, 21
+executable inventories ranked above carried website copy. At the 2 January 2027 product review, the source
+inventory reports 2,143 tracked files, 465,213 effective authored lines, 95 workflow agents, 76 wrapped chat-agent
 
 --- PAGE 4 ---
 XAIHT / TLAMATINI
 PROSPECTIVE IMPACT ASSESSMENT
 External research: 15 July 2026
 4
-core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 117-tool built-in total is not a count
-of customers, deployments or validated business processes. These figures describe the English release inventory.
+tools, 21 core Python tools, 12 ACPX/skill tools, 10 MCP supervisor tools and 29 skills. The 119-tool built-in total is
+not a count of customers, deployments or validated business processes. These figures describe the English release
+inventory.
 3.1.1 Current interaction and remote scope
 Multi-document Canvas keeps independent document buffers and explicitly selected context snapshots. Opening a
 document does not silently include it in a model request. Talker provides speech and Whisperer listening on the host;
@@ -632,5 +633,5 @@ United Nations Conference on Trade and Development. (2025). Technology and Innov
 Intelligence for Development. https://unctad.org/system/files/official-document/tir2025overview_en.pdf
 World Bank. (2025). Digital Progress and Trends Report 2025: Strengthening AI Foundations.
 https://www.worldbank.org/en/publication/dptr2025-ai-foundations/report
-XAIHT. (2026). Tlamatini 2.2.0 source repository and generated project dossier. Product inventory review, 14 December 2026.
+XAIHT. (2027). Tlamatini 2.5.3 source repository and generated project dossier. Product inventory review, 2 January 2027.
 https://github.com/XAIHT/Tlamatini
