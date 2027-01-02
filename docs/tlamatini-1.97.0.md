@@ -1,6 +1,6 @@
 # Website refresh — Tlamatini 1.97.0
 
-Historical record: the latest released version is now [Tlamatini 2.5.1](tlamatini-2.5.1.md).
+Historical record: the latest released version is now [Tlamatini 2.5.2](tlamatini-2.5.2.md).
 This refresh presented **1.97.0** in English and Spanish.
 The website uses one version with edition-specific release, installer, source
 archive and documentation links. Its existing design, components, imagery and

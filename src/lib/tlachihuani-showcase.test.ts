@@ -103,7 +103,7 @@ describe('Tlachihuani public companion', () => {
 
   it.each(['en', 'es'] as const)('says what Tlamatini can set up and what stays with the person in %s', lang => {
     const answer = tlachihuaniCopy[lang].faq.items[0].answer;
-    for (const text of ['Tlamatini 2.5.1', 'Tlachihuani 1.15.0', 'Practice']) expect(answer).toContain(text);
+    for (const text of ['Tlamatini 2.5.2', 'Tlachihuani 1.15.0', 'Practice']) expect(answer).toContain(text);
     expect(answer).toContain(lang === 'es' ? 'Tú pegas la clave' : 'You paste your computer key');
     expect(answer).toContain(lang === 'es' ? 'siempre espera tu respuesta' : 'always waits for your answer');
   });

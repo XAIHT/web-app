@@ -29,7 +29,7 @@ existing sign-in and access controls.
 **Tlachihuani 1.15.0** is the latest release, dated 29 December 2026.
 **Tlachihuani 1.15.0** es la última versión publicada, del 29 de diciembre de 2026.
 
-**English.** With Tlamatini 2.5.1 on the same PC, people can ask in the chat how to connect a
+**English.** With Tlamatini 2.5.2 on the same PC, people can ask in the chat how to connect a
 phone, make a hand gesture or write a flow. Her agent Tlachihuani-Controller answers with the
 real button names, one instruction at a time, and works HandGI, Flow Pills and XT. New gestures
 are saved switched off. Deleting a gesture or erasing old accounts asks in Tlachihuani's own
@@ -37,7 +37,7 @@ window. People paste computer keys and allow accounts themselves. In a new insta
 **Right-Palm-Up Hand** and **Right-Palm-Down Hand** change the volume and **Peace and love**
 mutes it. The thumbs and the left palm signs start off. Hand control starts paused.
 
-**Español.** Con Tlamatini 2.5.1 en la misma computadora, puedes preguntar en el chat cómo
+**Español.** Con Tlamatini 2.5.2 en la misma computadora, puedes preguntar en el chat cómo
 conectar el celular, crear un gesto o escribir un flujo. Su agente Tlachihuani-Controller
 responde con los nombres reales de los botones, una instrucción a la vez, y maneja HandGI,
 Flow Pills y XT. Los gestos nuevos se guardan apagados. Borrar un gesto o las cuentas viejas
@@ -259,7 +259,7 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.15.0** and Tlamatini **2.5.1** retain their separate version
+Tlachihuani **1.15.0** and Tlamatini **2.5.2** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 

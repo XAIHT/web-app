@@ -772,7 +772,10 @@ describe('Tlamatini current release website truth contract', () => {
       expect(loop).toMatch(/gauge counts it|indicador lo cuenta/);
       const runtime = copy.home.tools.items.find((item) => item.id === 'dependable_runtime')?.desc ?? '';
       expect(runtime).toMatch(/stall clock|reloj de espera/);
-      expect(runtime).toMatch(/a time limit you can set|un tiempo límite que tú puedes cambiar/);
+      expect(runtime).toMatch(/never cut while it works|nunca se corta mientras trabaja/);
+      expect(runtime).toMatch(/no work for three minutes|tres minutos sin trabajar/);
+      expect(runtime).toMatch(/A limit you name.*is exact|Un límite que tú dices.*es exacto/);
+      expect(runtime).toMatch(/which agent is working and for how long|qué agente está trabajando y cuánto lleva/);
       expect(runtime).toMatch(/stops the program and everything it started|detiene el programa y todo lo que inició/);
       expect(runtime).toMatch(/their own time limits|sus propios plazos/);
       const compact = copy.home.tools.items.find((item) => item.id === 'compact_mode')?.desc ?? '';

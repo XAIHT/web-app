@@ -80,7 +80,7 @@ Local-first AI operations for software, creative engines, embedded hardware, and
 - Do not say Tlamatini is autonomous without stating operator controls and authorization.
 - Do not claim enterprise certifications, revenue, customers, market share, or benchmark leadership.
 - Do not claim all processing is local. The application and retrieval stack are local-first, while configured LLMs or connectors may be cloud services.
-- Do not claim the newest release is `v1.40.1`; the latest released version is `2.5.1`.
+- Do not claim the newest release is `v1.40.1`; the latest released version is `2.5.2`.
 - Do not repeat the stale `75 tools` total; the current inventory is 117 built-in Multi-Turn tools.
 - Use the verified inventory of 93 workflow agents.
 - Do not use changing third-party subscription prices as the core value proposition.

@@ -26,14 +26,15 @@
 >
 > This repo is the **public-facing website** that tells the world what Tlamatini is, shows the demos, and walks visitors through installation. It is a fully-fledged fullstack app in its own right: a React front end, a typed RPC backend, Google sign-in, a MySQL database, and a one-command Docker deploy to Google Cloud.
 
-### Tlamatini 2.5.1
+### Tlamatini 2.5.2
 
-The latest releases are **Tlamatini 2.5.1** in English and Spanish and **Tlachihuani 1.15.0**.
+The latest releases are **Tlamatini 2.5.2** in English and Spanish and **Tlachihuani 1.15.0**.
 
-When an agent reaches its time limit, Tlamatini stops the program and everything it started,
-and keeps the text written so far. Three entries in `config.json` serve all the agents, and a
-person can name another limit for one run in the chat or in a flow. See
-[the bilingual guide](docs/tlamatini-2.5.1.md).
+A copy, a build or a download that is still working is never cut, even when it takes hours or
+days. A general time limit stops a program only when the limit has passed and the program has
+done no work for three minutes. A limit that a person names in the chat or in a flow is exact.
+While Tlamatini waits, the chat shows which agent is working and for how long. See
+[the bilingual guide](docs/tlamatini-2.5.2.md).
 
 Ask Tlamatini how to connect a phone, make a hand gesture or write a Flow Pills file.
 Tlachihuani-Controller answers from Tlachihuani's own guides, one instruction at a time, and
@@ -117,18 +118,18 @@ An asterisk marks unsaved work in every tab. Save before leaving: browser warnin
 help protect dirty documents, but open editors are not crash recovery. The direct
 microphone beside Send replaces the old Voice Commands catalog section. Continuous
 voice, visible terminals and account-owned Torrenter downloads remain included.
-See [the website release notes](docs/tlamatini-2.5.1.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
+See [the website release notes](docs/tlamatini-2.5.2.md), [the 2.0.0 migration](docs/tlamatini-2.0.0.md), the
 [1.103.0 refresh](docs/tlamatini-1.103.0.md), the [1.99.0 refresh](docs/tlamatini-1.99.0.md)
 and the [1.97.0 refresh](docs/tlamatini-1.97.0.md) for scope and validation.
 
-The English and Spanish Tlamatini download controls use their respective **v2.5.1**
+The English and Spanish Tlamatini download controls use their respective **v2.5.2**
 Windows release assets. The installation section links directly to each
 edition's release notes, installer, SHA-256 file, tagged source ZIP and guide.
 Changing the website language changes these destinations together. Ángela manages
 the GitHub releases and their Windows packages. The site builds
 the `.zip.sha256` download from GitHub's SHA-256 digest for that exact ZIP.
 Before deploying a version change, compare both generated files with locally
-computed hashes of the [public ZIPs](docs/tlamatini-2.5.1.md#windows-11-x64).
+computed hashes of the [public ZIPs](docs/tlamatini-2.5.2.md#windows-11-x64).
 
 ### Approved Google users and remote access
 
@@ -183,7 +184,7 @@ Tlachihuani and HandGI have a single English interface.
 | Español | [XAIHT/Tlamatini-Spanish](https://github.com/XAIHT/Tlamatini-Spanish) |
 
 `src/i18n/editions.ts` owns each edition's version, installer, source ZIP,
-repository, documentation, and issue links. Keep both editions on the latest released version, **2.5.1**, and preserve each
+repository, documentation, and issue links. Keep both editions on the latest released version, **2.5.2**, and preserve each
 edition’s own repository and asset names. Never copy an English download URL into a
 translated component. `useEdition()` selects the destinations; `useT()` selects
 the copy. Setup instructions live in `src/i18n/installation.ts`.

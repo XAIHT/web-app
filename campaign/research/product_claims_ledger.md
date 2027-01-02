@@ -1,8 +1,8 @@
 # XAIHT / Tlamatini Product Claims Ledger
 
-## Current public inventory · 31 December 2026
+## Current public inventory · 1 January 2027
 
-Both [Tlamatini 2.5.1 editions](../../docs/tlamatini-2.5.1.md) have 95 workflow agents,
+Both [Tlamatini 2.5.2 editions](../../docs/tlamatini-2.5.2.md) have 95 workflow agents,
 76 chat launchers among 119 built-in tools, 29 skills and 136 editable prompts.
 Tlamatini-Controller operates the live chat page. Tlachihuani-Controller explains and
 works the Windows companion on the same PC. The standalone server exposes
