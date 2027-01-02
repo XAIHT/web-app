@@ -28,7 +28,7 @@
 
 ### Tlamatini 2.5.2
 
-The latest releases are **Tlamatini 2.5.2** in English and Spanish and **Tlachihuani 1.15.0**.
+The latest releases are **Tlamatini 2.5.2** in English and Spanish and **Tlachihuani 1.15.1**.
 
 A copy, a build or a download that is still working is never cut, even when it takes hours or
 days. A general time limit stops a program only when the limit has passed and the program has
@@ -93,7 +93,13 @@ KyberKeyGen generates one ML-KEM-1024 or ML-DSA-87 key pair per run. KyberEncryp
 
 LegacyBufferKeys is the old generator for Kyber-Cipher and Kyber-DeCipher. Use disposable data only. Logs can include private keys or recovered text. The former name Kyber-KeyGen belongs only to saved-flow compatibility.
 
-The companion **Tlachihuani 1.15.0** lets Tlamatini explain and work it, keeps several xaiht.org accounts online at the same time, erases accounts that a newer one replaced and starts new users with hand control paused and seven HandGI gestures
+**Tlachihuani 1.15.1** · [Torrenter file review / Revisión de archivos de Torrenter](docs/tlachihuani-website.md#file-erasure)
+
+- **English.** **Remove record** keeps the files. **Erase files…** opens a two-minute review in XT. Check the paths and byte sizes of the working and delivered copies. Torrenter uses the recorded folder and preserves pre-existing files.
+- **Español.** **Remove record** conserva los archivos. **Erase files…** permite revisar la lista en XT durante dos minutos. Comprueba las rutas y los tamaños en bytes de las copias de trabajo y de las entregadas. Torrenter usa la carpeta registrada y conserva los archivos que ya estaban allí.
+
+Tlamatini can explain and control the companion. XT keeps several xaiht.org accounts online
+and lets you remove old account entries. New users start with hand control paused and seven HandGI gestures
 (Minimize Window, Maximize-Window, Open Start, Move Window, Prev Page, Next Page and Resize Window). Saved libraries take precedence.
 The [HandGI guide](docs/tlachihuani-website.md) covers 22 signs, including four horizontal palms and two side hands. Use a left palm turn for Page Down. Dynamics offers 15 signs per hand.
 Since 1.14.2 a palm held down is less likely to run its shortcut twice.
@@ -148,10 +154,10 @@ with administrator installation requirements, local account consent, setup steps
 and an accurate HTTPS privacy explanation. The original XT artwork is retained;
 the connection diagram is illustrative, not a live status display.
 
-Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.15.0**,
-repository `XAIHT/Tlachihuani`), independently of the two Tlamatini installers. They open the verified GitHub release list rather
-than guessing a ZIP URL. See [the companion page notes](docs/tlachihuani-website.md)
-for publication and validation details.
+Companion links are centralized in `src/lib/tlachihuani-release.ts` (version **1.15.1**,
+repository `XAIHT/Tlachihuani`). The product page links to GitHub Releases. The site
+uses the exact ZIP filename for the [checksum route](docs/tlachihuani-website.md#companion-downloads).
+Both languages use the same companion installer.
 
 Tlamatini-RC now has a database-backed approval list for a small group (20 approved
 members by default). Administrators approve email invitations or sign-in requests

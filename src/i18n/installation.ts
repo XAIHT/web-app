@@ -47,14 +47,17 @@ Use **Step-by-Step** for guided work. The **microphone beside Send** dictates pr
 **Try the Canvas:** open up to 32 documents in tabs. **Use as context** selects snapshots; **Chat context** confirms them. After edits, click **Update context**. Saving and updating context are separate. An asterisk marks unsaved work; save every document before closing.
 
 [Model guide](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Canvas guide](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
-    configure_torrenter: `Torrenter is optional: **you do not need it to start chatting**. It uses the separately installed **Tlachihuani Jobs and XT** companion.
+    configure_torrenter: `Torrenter is optional. You **do not need it to start chatting**. Install Tlachihuani separately to keep downloads running after you close the chat.
 
-1. Download the complete Tlachihuani ${tlachihuaniRelease.tag} Windows ZIP from its [Windows releases](${tlachihuaniRelease.downloadUrl}). Verify its [SHA-256](${tlachihuaniRelease.checksumUrl}), extract it, read **START-HERE.html**, and run **Installer.exe**. Services start **Stopped / Manual**; starting XT at sign-in starts only the tray icon.
-2. Right-click **XT -> Start Services**, then open **Panels -> Torrenter Workspace** in Tlamatini. No pairing code is needed; use your normal account and enable Torrenter and Chat-Agent-Torrenter in Configure.
-3. Add a magnet or .torrent, inspect its metadata, choose files, and download. Extra metadata requests queue when all four slots are busy. Waiting is not completion.
-4. Check **Verified output** for the actual saved path and SHA-256. Files normally go to Windows Downloads/Torrenter, with this edition's content_generated/Torrenter as fallback. If both fail, delivery reports an error.
+1. Download the [Tlachihuani ${tlachihuaniRelease.tag} Windows ZIP](${tlachihuaniRelease.downloadUrl}). Verify its [SHA-256](${tlachihuaniRelease.checksumUrl}), extract the ZIP, read **START-HERE.html** and run **Installer.exe**. Services start **Stopped / Manual**. Showing XT at sign-in only opens the tray icon.
+2. To start just the download service and engine, choose **XT → Show panel → Services… → Runtime → Torrent engine → Start**. **Start Services** can also turn on the HandGI camera.
+3. In Tlamatini, open **Panels -> Torrenter Workspace** with your usual account. No pairing code is needed. To request downloads in chat, enable **Torrenter** and **Chat-Agent-Torrenter** in Configure.
+4. Add a magnet link or .torrent and choose **Inspect metadata**. If all four metadata slots are busy, your request joins the queue. Waiting is not completion. When the list appears, select your files and click **Download selected files**.
+5. Check **Verified output** for the saved path and SHA-256. If Windows Downloads/Torrenter is unavailable, Torrenter can use this edition’s content_generated/Torrenter folder. If both fail, it reports a delivery error.
 
-Closing chat does not stop active downloads. **Remove record keeps files**; **Erase files** needs approval in XT. [Full Torrenter guide](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
+**Remove record keeps files** and takes the job off your list. To erase files permanently, keep the record. Select one job, stop it if active and wait for delivery to finish. Choose **Erase files…** and leave the workspace open.
+
+Within two minutes, open **XT → Show panel → Services… → Access → File erasure → Review erasure**. Check the job ID, full paths and sizes in bytes. Torrenter uses the original destination and skips any delivered copy it cannot prove it created. Choose **Authorize erasure** only if you want to delete every listed copy. [Full Torrenter guide](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
   };
   return {
     install_tlamatini: `**¿Ya usas Tlamatini?** Con **Acerca de → Buscar actualizaciones**, la primera cuenta que uses en este navegador conserva la distribución anterior. Reinstalar con **Installer.exe** restablece la interfaz de **todas las cuentas**.
@@ -99,14 +102,17 @@ Usa **Step-by-Step** para avanzar con guía. El **micrófono junto a Enviar** di
 **Prueba el Canvas:** abre hasta 32 documentos en pestañas. **Usar como contexto** elige copias; **Contexto del chat** confirma su aceptación. Tras editar, pulsa **Actualizar contexto**. Guardar y actualizar contexto son acciones independientes. Un asterisco marca cambios sin guardar; guarda todo antes de cerrar.
 
 [Guía de modelos](${edition.repoUrl}/blob/main/docs/model_configuration.md) · [Guía del Canvas](${edition.repoUrl}/blob/main/docs/canvas-editing.md).`,
-    configure_torrenter: `Torrenter es opcional: **no lo necesitas para empezar a conversar**. Utiliza **Tlachihuani Jobs y XT**, un complemento que se instala por separado.
+    configure_torrenter: `Torrenter es opcional y **no lo necesitas para empezar a conversar**. Instala Tlachihuani por separado para que las descargas continúen al cerrar el chat.
 
-1. Descarga el ZIP completo de Tlachihuani ${tlachihuaniRelease.tag} para Windows desde sus [versiones para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el [SHA-256](${tlachihuaniRelease.checksumUrl}), extrae todo, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**; iniciar XT con Windows sólo abre el icono de la bandeja.
-2. Haz clic derecho en **XT -> Start Services** y abre **Paneles -> Descargas de Torrenter** en Tlamatini. Sin código de vinculación: usa tu cuenta habitual y activa Torrenter y Chat-Agent-Torrenter en Configurar.
-3. Agrega un magnet o .torrent, revisa sus metadatos, elige archivos y descarga. Si las cuatro solicitudes de metadatos están ocupadas, las demás esperan en cola. Esperar no es completar.
-4. Revisa **Verified output** para conocer la ruta real y SHA-256. El destino habitual es Descargas de Windows/Torrenter, con content_generated/Torrenter de esta edición como alternativa. Si ambos destinos fallan, se informa del error.
+1. Descarga el [ZIP de Tlachihuani ${tlachihuaniRelease.tag} para Windows](${tlachihuaniRelease.downloadUrl}). Verifica el [SHA-256](${tlachihuaniRelease.checksumUrl}), extrae el ZIP, lee **START-HERE.html** y abre **Installer.exe**. Los servicios quedan **Detenidos / Manual**. Mostrar XT al iniciar sesión solo abre el icono de la bandeja.
+2. Para iniciar solo el servicio y el motor de descargas, elige **XT → Show panel → Services… → Runtime → Torrent engine → Start**. **Start Services** también puede encender la cámara de HandGI.
+3. En Tlamatini, abre **Paneles -> Descargas de Torrenter** con tu cuenta habitual. Sin código de vinculación. Para pedir descargas en el chat, activa **Torrenter** y **Chat-Agent-Torrenter** en Configurar.
+4. Agrega un enlace magnet o un .torrent y elige **Inspect metadata**. Si hay cuatro consultas de metadatos en curso, la tuya entra en cola. Esperar no es completar la descarga. Cuando aparezca la lista, elige tus archivos y pulsa **Download selected files**.
+5. Revisa la ruta y el SHA-256 en **Verified output**. Si Descargas/Torrenter no está disponible, Torrenter puede usar content_generated/Torrenter de esta edición. Si ambos destinos fallan, verás un error de entrega.
 
-Cerrar el chat no detiene descargas activas. **Remove record conserva archivos**; **Erase files** necesita aprobación en XT. [Guía completa de Torrenter](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
+**Remove record conserva archivos** y quita la descarga de la lista. Para borrar archivos de forma permanente, conserva el registro. Selecciona una sola descarga, detenla si sigue activa y espera a que termine la entrega. Elige **Erase files…** y deja abierto el espacio de descargas.
+
+Antes de que pasen dos minutos, abre **XT → Show panel → Services… → Access → File erasure → Review erasure**. Revisa el identificador de la descarga, las rutas completas y los tamaños en bytes. Torrenter usa el destino original y solo incluye una copia entregada si consta que la creó. Elige **Authorize erasure** solo si quieres borrar todas las copias de la lista. [Guía completa de Torrenter](${edition.repoUrl}/blob/main/docs/torrenter.md).`,
   };
 }
 

@@ -1,10 +1,10 @@
-# Tlamatini 2.5.2 and Tlachihuani 1.15.0
+# Tlamatini 2.5.2 and Tlachihuani 1.15.1
 
 1 January 2027 · XAIHT · Angela López Mendoza
 
-**Latest releases** · Tlamatini 2.5.2 in English and Spanish · Tlachihuani 1.15.0
+**Latest releases** · Tlamatini 2.5.2 in English and Spanish · Tlachihuani 1.15.1
 
-**Últimas versiones publicadas** · Tlamatini 2.5.2 en inglés y español · Tlachihuani 1.15.0
+**Últimas versiones publicadas** · Tlamatini 2.5.2 en inglés y español · Tlachihuani 1.15.1
 
 ## Work that is still going on is never cut
 
@@ -72,7 +72,20 @@ Las tres entradas de `config.json` de la 2.5.1 siguen iguales, y no hay entradas
 
 The catalog is the same as in [2.5.0](tlamatini-2.5.0.md): 95 workflow agents, 136 editable
 prompts, 76 chat launchers among 119 built-in tools, and 29 skills. Tlachihuani-Controller works
-as described there. The [companion notes](tlachihuani-website.md) describe Tlachihuani 1.15.0.
+as described there. The [companion notes](tlachihuani-website.md) describe Tlachihuani 1.15.1.
+
+## Torrenter · Tlachihuani 1.15.1
+
+**English.** **Remove record** keeps the files. **Erase files…** asks you to check each
+working and delivered copy in XT. Review the job ID, full paths and byte sizes within two
+minutes. Torrenter uses the recorded destination and skips delivered copies it cannot
+prove it created. [Review the list and check the result](tlachihuani-website.md#file-erasure).
+
+**Español.** **Remove record** conserva los archivos. **Erase files…** te pide revisar en XT
+cada copia de trabajo y cada copia entregada. Comprueba el ID, las rutas completas y los
+tamaños en bytes antes de que pasen dos minutos. Torrenter usa el destino registrado y
+conserva las copias entregadas que no puede demostrar que creó.
+[Revisa la lista y comprueba el resultado](tlachihuani-website.md#file-erasure).
 
 ## Windows 11 x64
 
@@ -80,9 +93,8 @@ as described there. The [companion notes](tlachihuani-website.md) describe Tlach
 | --- | --- | --- |
 | English | [Tlamatini_Release_v2.5.2_Win11x64.zip](https://github.com/XAIHT/Tlamatini/releases/download/v2.5.2/Tlamatini_Release_v2.5.2_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini_Release_v2.5.2_Win11x64.zip.sha256) |
 | Español | [Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip](https://github.com/XAIHT/Tlamatini-Spanish/releases/download/v2.5.2/Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini-Spanish_Release_v2.5.2_Win11x64.zip.sha256) |
-| Tlachihuani | [Tlachihuani_Release_v1.15.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases/download/v1.15.0/Tlachihuani_Release_v1.15.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.15.0_Win11x64.zip.sha256) |
+| Tlachihuani | [Tlachihuani_Release_v1.15.1_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.15.1_Win11x64.zip.sha256) |
 
-Each checksum route uses the GitHub digest for that exact release asset. Upload the three ZIP
-files to their GitHub releases and verify each digest before deploying this version of the site.
+Each checksum route uses the GitHub digest for that exact release asset. Compare the ZIP with the checksum for its exact filename before installing.
 [Checksum behavior](tlamatini-2.2.0.md#windows-11-x64) and [account settings](tlamatini-2.3.0.md)
 still apply.

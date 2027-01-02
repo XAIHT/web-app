@@ -172,7 +172,7 @@ function Tutor({ userId }: { userId: number }) {
     {step === 'programs' && <>
       <div className="guide-downloads">
         <a className="guide-plain" href={edition.installerUrl}>{c.getTlamatini}</a>
-        <a className="guide-plain" href={tlachihuaniRelease.installerUrl}>{c.getTlachihuani}</a>
+        <a className="guide-plain" href={tlachihuaniRelease.downloadUrl}>{c.getTlachihuani}</a>
         <Link className="guide-small" to="/tlachihuani#setup">{c.howInstall}</Link>
       </div>
       <button type="button" className="guide-yellow" onClick={() => mark({ programs: true })}>{copy.go}</button>

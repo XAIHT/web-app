@@ -6,8 +6,11 @@ Both [Tlamatini 2.5.2 editions](../../docs/tlamatini-2.5.2.md) have 95 workflow 
 76 chat launchers among 119 built-in tools, 29 skills and 136 editable prompts.
 Tlamatini-Controller operates the live chat page. Tlachihuani-Controller explains and
 works the Windows companion on the same PC. The standalone server exposes
-94 agents among 111 tools. The separate Windows companion [Tlachihuani 1.15.0](../../docs/tlachihuani-website.md)
-offers 22 built-in signs and 15 choices per hand.
+94 agents among 111 tools. The separate Windows companion [Tlachihuani 1.15.1](../../docs/tlachihuani-website.md)
+offers 22 built-in signs and 15 choices per hand. In Torrenter, XT lists each working and
+delivered copy with its full path and byte size before approval. Torrenter preserves files
+that predate delivery and any delivered copy it cannot prove it created. An interrupted
+erasure can leave a partial result. [Scope and checks](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md)
 
 ## Research snapshot · 14 December 2026
 

@@ -103,7 +103,7 @@ describe('Tlachihuani public companion', () => {
 
   it.each(['en', 'es'] as const)('says what Tlamatini can set up and what stays with the person in %s', lang => {
     const answer = tlachihuaniCopy[lang].faq.items[0].answer;
-    for (const text of ['Tlamatini 2.5.2', 'Tlachihuani 1.15.0', 'Practice']) expect(answer).toContain(text);
+    for (const text of ['Tlamatini 2.5.2', 'Tlachihuani 1.15.1', 'Practice']) expect(answer).toContain(text);
     expect(answer).toContain(lang === 'es' ? 'Tú pegas la clave' : 'You paste your computer key');
     expect(answer).toContain(lang === 'es' ? 'siempre espera tu respuesta' : 'always waits for your answer');
   });
@@ -120,6 +120,18 @@ describe('Tlachihuani public companion', () => {
     expect(answer).toContain(lang === 'es' ? 'Todavía puede pasar' : 'It can still happen');
   });
 
+  it.each(['en', 'es'] as const)('distinguishes keeping a download from authorizing erasure in %s', lang => {
+    const answer = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('Erase files…'))?.answer ?? '';
+    for (const term of ['Remove record', 'Review erasure', 'Authorize erasure', 'bytes']) {
+      expect(answer).toContain(term);
+    }
+    expect(answer).toContain(lang === 'es' ? 'dos minutos' : 'two minutes');
+    const copies = tlachihuaniCopy[lang].faq.items.find(item => item.answer.includes('content_generated'))?.answer ?? '';
+    expect(copies).toContain('Tlachihuani 1.15.1');
+    expect(copies).toContain(lang === 'es' ? 'si consta que la creó' : 'cannot prove it created');
+    expect(copies).toContain(lang === 'es' ? 'se interrumpe' : 'interruption');
+  });
+
   it('keeps the companion download separate from either Tlamatini installer', () => {
     const url = new URL(tlachihuaniRelease.downloadUrl);
     expect(url.protocol).toBe('https:');
@@ -130,8 +142,13 @@ describe('Tlachihuani public companion', () => {
     expect(tlachihuaniRelease.downloadUrl).not.toBe(editions.es.installerUrl);
   });
 
-  it('names Tlachihuani 1.15.0 and keeps every companion link in XAIHT/Tlachihuani', () => {
-    expect(tlachihuaniRelease.version).toBe('1.15.0');
+  it('names Tlachihuani 1.15.1 and keeps every companion link in XAIHT/Tlachihuani', () => {
+    expect(tlachihuaniRelease.version).toBe('1.15.1');
+    const filename = 'Tlachihuani_Release_v1.15.1_Win11x64.zip';
+    expect(tlachihuaniRelease.installerUrl).toBe(
+      `https://github.com/XAIHT/Tlachihuani/releases/download/v1.15.1/${filename}`,
+    );
+    expect(tlachihuaniRelease.checksumUrl).toBe(`/api/downloads/${filename}.sha256`);
     for (const link of [tlachihuaniRelease.repoUrl, tlachihuaniRelease.issuesUrl, tlachihuaniRelease.releaseUrl, tlachihuaniRelease.downloadUrl]) {
       expect(new URL(link).pathname.startsWith('/XAIHT/Tlachihuani')).toBe(true);
     }

@@ -2,9 +2,9 @@
 
 31 December 2026 · XAIHT · Angela López Mendoza
 
-Historical record: the latest released versions are now [Tlamatini 2.5.2 and Tlachihuani 1.15.0](tlamatini-2.5.2.md).
+Historical record: the latest released versions are now [Tlamatini 2.5.2 and Tlachihuani 1.15.1](tlamatini-2.5.2.md).
 
-Registro histórico: las últimas versiones publicadas son [Tlamatini 2.5.2 y Tlachihuani 1.15.0](tlamatini-2.5.2.md).
+Registro histórico: las últimas versiones publicadas son [Tlamatini 2.5.2 y Tlachihuani 1.15.1](tlamatini-2.5.2.md).
 
 ## When the time is over, the program stops
 
@@ -62,7 +62,7 @@ as described there. The [companion notes](tlachihuani-website.md) describe Tlach
 | --- | --- | --- |
 | English | [Tlamatini_Release_v2.5.1_Win11x64.zip](https://github.com/XAIHT/Tlamatini/releases/download/v2.5.1/Tlamatini_Release_v2.5.1_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini_Release_v2.5.1_Win11x64.zip.sha256) |
 | Español | [Tlamatini-Spanish_Release_v2.5.1_Win11x64.zip](https://github.com/XAIHT/Tlamatini-Spanish/releases/download/v2.5.1/Tlamatini-Spanish_Release_v2.5.1_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlamatini-Spanish_Release_v2.5.1_Win11x64.zip.sha256) |
-| Tlachihuani | [Tlachihuani_Release_v1.15.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases/download/v1.15.0/Tlachihuani_Release_v1.15.0_Win11x64.zip) | [SHA-256](https://xaiht.org/api/downloads/Tlachihuani_Release_v1.15.0_Win11x64.zip.sha256) |
+| Tlachihuani | [Tlachihuani_Release_v1.15.0_Win11x64.zip](https://github.com/XAIHT/Tlachihuani/releases/download/v1.15.0/Tlachihuani_Release_v1.15.0_Win11x64.zip) | [v1.15.0 assets and SHA-256](https://github.com/XAIHT/Tlachihuani/releases/tag/v1.15.0) |
 
 Each checksum route uses the GitHub digest for that exact release asset. Upload the three ZIP
 files to their GitHub releases and verify each digest before deploying this version of the site.

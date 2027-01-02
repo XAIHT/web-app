@@ -307,6 +307,7 @@ describe('Tlamatini current release website truth contract', () => {
     expect(copy.tlamatini.hero.desc).toContain('Tlachihuani-Controller');
     expect(copy.home.tools.items.find(item => item.id === 'compact_mode')?.desc).toContain('Tlachihuani-Controller');
     expect(JSON.stringify(copy)).toContain(lang === 'es' ? 'Desde la versión 1.15.0' : 'From version 1.15.0');
+    expect(copy.home.tools.items.find(item => item.id === 'tlachihuani')?.desc).toContain('1.15.1');
   });
 
   it('advertises the current release and crown jewels', () => {

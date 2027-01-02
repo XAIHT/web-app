@@ -56,6 +56,10 @@ describe('first-time installation guide', () => {
     expect(developer).toContain('python.exe Tlamatini/manage.py createsuperuser');
     expect(developer).toContain(`write_version_module(Path('Tlamatini/agent/_version.py'), '${editions[lang].version}')`);
     expect(installationSteps(lang).configure_torrenter).toMatch(/do not need it to start chatting|no lo necesitas para empezar a conversar/);
+    const downloads = installationSteps(lang).configure_torrenter;
+    for (const term of ['Torrent engine → Start', 'HandGI', 'Remove record', 'Erase files…', 'Review erasure', 'Authorize erasure']) {
+      expect(downloads).toContain(term);
+    }
   });
 
   it.each(['en', 'es'] as const)('introduces direct dictation and deliberate document context in %s', lang => {

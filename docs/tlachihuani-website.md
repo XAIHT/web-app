@@ -24,10 +24,45 @@ existing sign-in and access controls.
 - Its title, description, repository and support links identify Tlachihuani;
   navigating back restores the Tlamatini metadata.
 
+<a id="file-erasure"></a>
+
+## Tlachihuani 1.15.1 · Review each copy / Revisa cada copia
+
+**Latest release · 1 January 2027.** In Torrenter, choose **Remove record** to keep all files.
+To delete files, select one job, stop the transfer and wait for delivery to finish. Choose
+**Erase files…** and keep the workspace open. Within two minutes, open **XT → Show panel →
+Services… → Access → File erasure → Review erasure**. Check the job ID, full path and byte
+size of each working and delivered copy. Choose **Authorize erasure** only if you want to
+delete every listed copy.
+
+Torrenter checks the whole list before it starts. If it delivered to `content_generated`,
+it checks that folder even when Downloads becomes available again. It preserves pre-existing
+files and any delivered copies it cannot prove it created. Changes to a file or the destination
+stop the request. An interruption can leave some files erased. Check the operation result
+and request a fresh review before retrying.
+
+**Última versión publicada · 1 de enero de 2027.** En Torrenter, **Remove record** conserva
+todos los archivos. Para borrarlos, selecciona una sola descarga, detén la transferencia
+y espera a que termine la entrega. Elige **Erase files…** y deja abierta la ventana de
+descargas. Antes de que pasen dos minutos, abre **XT → Show panel → Services… → Access →
+File erasure → Review erasure**. Comprueba el ID de la descarga, la ruta completa y el tamaño
+en bytes de cada copia de trabajo y cada copia entregada. Elige **Authorize erasure** solo
+si quieres borrar toda la lista.
+
+Torrenter comprueba la lista completa antes de empezar. Si entregó los archivos en
+`content_generated`, revisa esa carpeta aunque Descargas vuelva a estar disponible. Conserva
+los archivos que ya estaban ahí y las copias entregadas que no puede demostrar que creó.
+Si detecta cambios en un archivo o en el destino, se detiene. Si el borrado se interrumpe,
+algunos archivos podrían haberse eliminado. Consulta el resultado y solicita otra revisión
+antes de volver a intentarlo.
+
+[Release notes / Notas de la versión](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/docs/releases/v1.15.1.md)
+· [English guide](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/src/Tlachihuani.Client/guides/en/downloads.md)
+· [Guía en español](https://github.com/XAIHT/Tlachihuani/blob/v1.15.1/src/Tlachihuani.Client/guides/es/downloads.md)
+
 ## 1.15.0 · Ask Tlamatini / Pídeselo a Tlamatini
 
-**Tlachihuani 1.15.0** is the latest release, dated 29 December 2026.
-**Tlachihuani 1.15.0** es la última versión publicada, del 29 de diciembre de 2026.
+**29 December 2026 · 29 de diciembre de 2026**
 
 **English.** With Tlamatini 2.5.2 on the same PC, people can ask in the chat how to connect a
 phone, make a hand gesture or write a flow. Her agent Tlachihuani-Controller answers with the
@@ -259,23 +294,32 @@ hosted integration contract and operational test history.
 | Optional installation/download callout | `src/components/CompanionDownload.tsx` |
 | Page-aware metadata | `src/i18n/LanguageProvider.tsx` |
 
-Tlachihuani **1.15.0** and Tlamatini **2.5.2** retain their separate version
+<a id="companion-downloads"></a>
+
+## Downloads and checksums / Descargas y sumas de verificación
+
+Tlachihuani **1.15.1** and Tlamatini **2.5.2** retain their separate version
 numbers. `tlachihuaniRelease.version` feeds the page badge, the navigation label and
 the Tlamatini-RC setup guide; the [13 December guide](tlamatini-2.1.1.md) explains the saved settings and upgrade steps.
 
 The companion repository is `XAIHT/Tlachihuani`. The former `angelahack1/Tlachihuani`
 repository was retired on 10 December 2026 and its links now return 404, so every
-companion link comes from `src/lib/tlachihuani-release.ts`. The HandGI and installation calls to action both open the release list. Do not
+companion link comes from `src/lib/tlachihuani-release.ts`. The HandGI, installation and phone guide links open the release list. Do not
 construct an unverified ZIP filename or point to a Tlamatini installer. The setup
 guide is the localized `/tlachihuani#setup` section, so visitors receive the current
 instructions in their selected language.
 
-The site serves `/api/downloads/Tlachihuani_Release_v1.15.0_Win11x64.zip.sha256`
-from the digest GitHub records for the exact uploaded ZIP on tag `v1.15.0`.
+The site serves `/api/downloads/Tlachihuani_Release_v1.15.1_Win11x64.zip.sha256`
+from the digest GitHub records for the exact uploaded ZIP on tag `v1.15.1`.
 Both languages share the endpoint. When updating the version, verify the asset
 name and compare the result with a local SHA-256 calculation. No static checksum
 or extra GitHub upload is required. The [cache and failure rules](tlamatini-2.3.0.md#windows-11-x64)
 apply to all three installers.
+
+**Español.** Las dos ediciones comparten el ZIP de Tlachihuani 1.15.1 para Windows 11 x64.
+Descarga el ZIP desde [GitHub Releases](https://github.com/XAIHT/Tlachihuani/releases)
+y compara su SHA-256 con el que ofrece el sitio para ese mismo archivo. Si no puedes
+verificarlo o las sumas no coinciden, no instales el programa.
 
 On 7 December 2026, the public releases check of the former repository exposed v0.2.1
 but no v1.2.1 release asset. The neutral releases-index CTA deliberately avoids promising a nonexistent
